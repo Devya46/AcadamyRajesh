@@ -1,0 +1,2688 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Options Trading & Unique Hedging Strategies | Rajesh Academy</title>
+    <link
+      rel="icon"
+      href="Photos/rajesh-logo-favicon.png"
+      type="image/x-icon"
+    />
+  </head>
+  <body></body>
+</html>
+
+<!-- ------header------ -->
+<div id="header-container"></div>
+<script src="/load-header.js"></script>
+
+<!-- ----- hero ----  -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Options Trading & Unique Hedging Strategies</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome 6 (free) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <style>
+      :root {
+        --navy: #061d30;
+        --navy-light: #102c43;
+        --orange: #f45b08;
+        --text: #405a78;
+        --heading: #102a45;
+        --muted: #8796ad;
+        --border: #e5eaf0;
+        --white: #ffffff;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: #f3f6fa;
+        color: var(--text);
+      }
+
+      /* MAIN COURSE SECTION */
+
+      .course-section {
+        position: relative;
+        width: 100%;
+        overflow: clip;
+        background: #f3f6fa;
+      }
+
+      /* DARK HERO BACKGROUND */
+
+      .course-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 590px;
+        background:
+          radial-gradient(
+            ellipse at 95% 0%,
+            rgba(130, 69, 37, 0.28),
+            transparent 28%
+          ),
+          radial-gradient(
+            ellipse at 15% 100%,
+            rgba(0, 90, 130, 0.15),
+            transparent 40%
+          ),
+          linear-gradient(120deg, #031a2d, #001729 70%, #071a2a);
+        z-index: 0;
+      }
+
+      .course-section::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 770px;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.018) 1px,
+            transparent 1px
+          );
+        background-size: 55px 55px;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* ===== COMPACT LAYOUT OVERRIDES (from second file) ===== */
+
+      /* MAIN CONTAINER */
+      .course-container {
+        position: relative;
+        z-index: 1;
+        max-width: 1260px;
+        width: calc(100% - 48px);
+        padding: 165px 0 70px;
+        margin: auto;
+      }
+
+      /* TWO COLUMN LAYOUT */
+      .course-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 390px;
+        gap: 32px;
+        align-items: stretch;
+      }
+
+      /* HERO */
+      .course-hero {
+        min-height: 490px;
+        color: white;
+      }
+
+      .course-title {
+        /* font-family: "Playfair Display", serif; */
+        font-size: 43px;
+        line-height: 1.2;
+        font-weight: 600;
+        letter-spacing: -0.8px;
+        max-width: 700px;
+        margin-bottom: 22px;
+        color: #f8fafc;
+      }
+
+      .course-description {
+        max-width: 750px;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #c5d5e5;
+      }
+
+      .course-description strong {
+        color: #fff;
+      }
+
+      /* META INFORMATION */
+      .course-meta {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr 1fr;
+        gap: 13px;
+        margin-top: 42px;
+        padding-top: 28px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        align-items: center;
+      }
+
+      .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-right: 12px;
+        min-width: 0;
+      }
+
+      .meta-item:not(:last-child) {
+        border-right: 1px solid rgba(255, 255, 255, 0.13);
+      }
+
+      .instructor-avatar {
+        width: 50px;
+        height: 48px;
+        min-width: 48px;
+        font-size: 12px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f0f4fa;
+        color: #e33c4c;
+        font-weight: 800;
+      }
+
+      .meta-icon {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        font-size: 21px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.055);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffbd69;
+      }
+
+      .meta-label {
+        display: block;
+        font-size: 11px;
+        margin-bottom: 6px;
+        letter-spacing: 1px;
+        color: #9db4ca;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .meta-value {
+        font-size: 14px;
+        line-height: 1.4;
+        color: #fff;
+        font-weight: 700;
+      }
+
+      /* WHITE CONTENT */
+      .course-content {
+        background: #fff;
+        border: 1px solid #dce4ed;
+        border-radius: 17px;
+        padding: 38px 40px;
+        box-shadow: 0 12px 45px rgba(20, 40, 70, 0.035);
+      }
+
+      .section-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 12px;
+        margin-bottom: 19px;
+        color: var(--orange);
+        font-weight: 800;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+      }
+
+      .eyebrow-line {
+        height: 3px;
+        width: 32px;
+        border-radius: 5px;
+        background: var(--orange);
+      }
+
+      .about-description {
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 36px;
+        color: #425d7b;
+      }
+
+      /* SECTION HEADINGS */
+      .content-heading {
+        display: flex;
+        align-items: center;
+        font-size: 23px;
+        gap: 12px;
+        margin-bottom: 20px;
+        font-family: "Playfair Display", serif;
+        color: var(--heading);
+        font-weight: 700;
+      }
+
+      .heading-marker {
+        display: inline-block;
+        width: 5px;
+        height: 23px;
+        border-radius: 5px;
+        background: linear-gradient(180deg, #ff680c, #e9a33e);
+      }
+
+      /* LEARNING LIST */
+      .learning-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 35px;
+      }
+
+      .learning-list li {
+        display: flex;
+        align-items: flex-start;
+        font-size: 15px;
+        line-height: 1.6;
+        padding: 10px 0;
+        gap: 13px;
+        color: #506b8b;
+      }
+
+      .check-icon {
+        width: 22px;
+        height: 22px;
+        min-width: 22px;
+        margin-top: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #12ae79;
+        color: white;
+        font-size: 12px;
+        font-weight: 800;
+        box-shadow: 0 3px 9px rgba(18, 174, 121, 0.2);
+      }
+
+      /* IDEAL FOR */
+      .ideal-section {
+        padding-top: 28px;
+        border-top: 1px solid var(--border);
+      }
+
+      .ideal-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+      }
+
+      .ideal-list li {
+        display: flex;
+        align-items: flex-start;
+        font-size: 15px;
+        line-height: 1.6;
+        gap: 14px;
+        color: #506b8b;
+      }
+
+      .ideal-dot {
+        width: 7px;
+        height: 7px;
+        min-width: 7px;
+        margin-top: 8px;
+        background: var(--orange);
+        border-radius: 50%;
+      }
+
+      /* COURSE FEATURES */
+      .features-section {
+        padding-top: 28px;
+        border-top: 1px solid var(--border);
+        margin-top: 28px;
+      }
+
+      .features-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+      }
+
+      .features-list li {
+        display: flex;
+        align-items: flex-start;
+        font-size: 15px;
+        line-height: 1.6;
+        gap: 14px;
+        color: #506b8b;
+      }
+
+      .feature-icon {
+        width: 24px;
+        height: 24px;
+        min-width: 24px;
+        margin-top: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        background: #fff2eb;
+        color: var(--orange);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      /* RIGHT COURSE CARD */
+      .course-right {
+        position: relative;
+        min-width: 0;
+      }
+
+      .course-card {
+        position: sticky;
+        top: 22px;
+        padding: 19px;
+        border-radius: 19px;
+        background: #fff;
+        box-shadow: 0 20px 55px rgba(0, 0, 0, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        z-index: 5;
+      }
+
+      .course-image {
+        width: 100%;
+        height: 185px;
+        display: block;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 12px;
+        background: #061521;
+      }
+
+      .card-divider {
+        height: 1px;
+        background: #dce4ed;
+        margin: 21px 0 18px;
+      }
+
+      .card-title {
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        margin-bottom: 10px;
+        font-weight: 700;
+        color: var(--heading);
+      }
+
+      /* DETAILS */
+      .detail-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        gap: 12px;
+        border-bottom: 1px solid #e9edf2;
+      }
+
+      .detail-left {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+
+      .detail-icon {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        font-size: 17px;
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff2eb;
+        color: var(--orange);
+        font-weight: 700;
+      }
+
+      .detail-label {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.6px;
+        color: #8b9ab0;
+        text-transform: uppercase;
+      }
+
+      .detail-value {
+        font-size: 14px;
+        font-weight: 700;
+        color: #102b46;
+        text-align: right;
+      }
+
+      /* CTA */
+      .course-button {
+        width: 100%;
+        min-height: 56px;
+        padding: 0 18px;
+        margin-top: 15px;
+        border-radius: 10px;
+        border: none;
+        background: linear-gradient(110deg, #fa640b, #e94d00);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        text-decoration: none;
+        box-shadow: 0 10px 24px rgba(244, 91, 8, 0.22);
+        transition: 0.25s ease;
+      }
+
+      .course-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px rgba(244, 91, 8, 0.3);
+      }
+
+      .button-text {
+        font-size: 15px;
+        letter-spacing: 0.8px;
+        font-weight: 800;
+      }
+
+      .button-price {
+        /* font-family: "Playfair Display", serif; */
+        font-size: 25px;
+        padding-left: 15px;
+        font-weight: 700;
+        border-left: 1px solid rgba(255, 255, 255, 0.35);
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 1100px) {
+        .course-layout {
+          grid-template-columns: minmax(0, 1fr) 340px;
+          gap: 25px;
+        }
+
+        .course-title {
+          font-size: 36px;
+        }
+
+        .course-content {
+          padding: 30px;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .course-section::before,
+        .course-section::after {
+          height: 900px;
+        }
+
+        .course-container {
+          width: calc(100% - 40px);
+          padding-top: 65px;
+          padding-bottom: 60px;
+        }
+
+        .course-layout {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+
+        .course-hero {
+          min-height: auto;
+          padding: 75px 22px 32px;
+        }
+
+        .course-right {
+          grid-row: 2;
+        }
+
+        .course-card {
+          position: relative;
+          top: auto;
+          max-width: 480px;
+          margin: auto;
+          width: 100%;
+        }
+
+        .course-meta {
+          grid-template-columns: 1fr;
+        }
+
+        .meta-item {
+          border-right: none !important;
+          padding-bottom: 12px;
+        }
+      }
+
+      @media (max-width: 550px) {
+        .course-container {
+          width: calc(100% - 30px);
+          padding-top: 45px;
+          padding-bottom: 40px;
+        }
+
+        .course-title {
+          font-size: 30px;
+          letter-spacing: -0.5px;
+          margin-bottom: 18px;
+        }
+
+        .course-description,
+        .about-description {
+          font-size: 14px;
+          line-height: 1.75;
+        }
+
+        .course-meta {
+          margin-top: 30px;
+          padding-top: 22px;
+        }
+
+        .course-content {
+          padding: 24px 19px;
+          border-radius: 14px;
+        }
+
+        .content-heading {
+          font-size: 21px;
+        }
+
+        .learning-list li,
+        .ideal-list li,
+        .features-list li {
+          font-size: 14px;
+        }
+
+        .course-card {
+          padding: 16px;
+          border-radius: 16px;
+        }
+
+        .course-image {
+          height: 175px;
+        }
+
+        .card-title {
+          font-size: 19px;
+        }
+
+        .detail-value {
+          font-size: 13px;
+        }
+
+        .detail-label {
+          font-size: 10px;
+        }
+
+        .course-button {
+          min-height: 52px;
+          padding: 0 15px;
+        }
+
+        .button-text {
+          font-size: 14px;
+        }
+
+        .button-price {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="course-section">
+      <div class="course-container">
+        <div class="course-layout">
+          <!-- LEFT COLUMN -->
+          <div class="course-left">
+            <!-- HERO SECTION -->
+            <div class="course-hero">
+              <h1 class="course-title">
+                Options Trading &amp; Unique Hedging Strategies (Online
+                Interactive)
+              </h1>
+
+              <p class="course-description">
+                This course is tailored for traders who want to master options
+                trading from the ground up. Whether you’re a beginner or already
+                trading options, you will gain deep insights into strategy
+                building, adjustments, and execution. The highlight of this
+                course is learning high-probability strategies with minimal or
+                zero risk, suitable for any market condition.
+              </p>
+
+              <!-- INSTRUCTOR / CATEGORY / MODE -->
+              <div class="course-meta">
+                <div class="meta-item">
+                  <div class="instructor-avatar">
+                    <img src="Photos/avatar.png" alt="Rajesh Kumar Pandey" />
+                  </div>
+                  <div>
+                    <span class="meta-label">Instructor</span>
+                    <div class="meta-value">Rajesh Kumar Pandey</div>
+                  </div>
+                </div>
+
+                <div class="meta-item">
+                  <div class="meta-icon">
+                    <i class="fa-regular fa-clipboard"></i>
+                  </div>
+                  <div>
+                    <span class="meta-label">Category</span>
+                    <div class="meta-value">Options Trading</div>
+                  </div>
+                </div>
+
+                <div class="meta-item">
+                  <div class="meta-icon">
+                    <i class="fa-regular fa-flag"></i>
+                  </div>
+                  <div>
+                    <span class="meta-label">Mode</span>
+                    <div class="meta-value">Online Interactive</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- WHITE CONTENT SECTION -->
+            <div class="course-content">
+              <div class="section-eyebrow">
+                <span class="eyebrow-line"></span>
+                About the Course
+              </div>
+
+              <p class="about-description">
+                This course is tailored for traders who want to master options
+                trading from the ground up. Whether you’re a beginner or already
+                trading options, you will gain deep insights into strategy
+                building, adjustments, and execution. The highlight of this
+                course is learning high-probability strategies with minimal or
+                zero risk, suitable for any market condition.
+              </p>
+
+              <!-- WHAT YOU WILL LEARN -->
+              <div class="learning-section">
+                <h2 class="content-heading">
+                  <span class="heading-marker"></span>
+                  What You Will Learn
+                </h2>
+
+                <ul class="learning-list">
+                  <li>
+                    <span class="check-icon">
+                      <i class="fa-solid fa-check"></i>
+                    </span>
+                    <span>Complete understanding of options fundamentals</span>
+                  </li>
+
+                  <li>
+                    <span class="check-icon">
+                      <i class="fa-solid fa-check"></i>
+                    </span>
+                    <span
+                      >Greeks, premium movement, and volatility analysis</span
+                    >
+                  </li>
+
+                  <li>
+                    <span class="check-icon">
+                      <i class="fa-solid fa-check"></i>
+                    </span>
+                    <span
+                      >High probability strategies for Intraday, Positional, and
+                      Expiry</span
+                    >
+                  </li>
+
+                  <li>
+                    <span class="check-icon">
+                      <i class="fa-solid fa-check"></i>
+                    </span>
+                    <span
+                      >Adjustments during live trades for profit or
+                      protection</span
+                    >
+                  </li>
+
+                  <li>
+                    <span class="check-icon">
+                      <i class="fa-solid fa-check"></i>
+                    </span>
+                    <span
+                      >Zero-loss, unlimited profit concepts explained
+                      step-by-step</span
+                    >
+                  </li>
+
+                  <li>
+                    <span class="check-icon">
+                      <i class="fa-solid fa-check"></i>
+                    </span>
+                    <span
+                      >Capital allocation and portfolio hedging using
+                      options</span
+                    >
+                  </li>
+
+                  <li>
+                    <span class="check-icon">
+                      <i class="fa-solid fa-check"></i>
+                    </span>
+                    <span>Real examples and live practice setups</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- COURSE FEATURES -->
+              <div class="features-section">
+                <h2 class="content-heading">
+                  <span class="heading-marker"></span>
+                  Course Features
+                </h2>
+
+                <ul class="features-list">
+                  <li>
+                    <span class="feature-icon">
+                      <i class="fa-solid fa-chalkboard-user"></i>
+                    </span>
+                    <span>Live Interactive Learning Sessions</span>
+                  </li>
+                  <li>
+                    <span class="feature-icon">
+                      <i class="fa-solid fa-infinity"></i>
+                    </span>
+                    <span>Lifetime Access to Class Recordings</span>
+                  </li>
+                  <li>
+                    <span class="feature-icon">
+                      <i class="fa-brands fa-whatsapp"></i>
+                    </span>
+                    <span>Dedicated WhatsApp Support Group</span>
+                  </li>
+                  <li>
+                    <span class="feature-icon">
+                      <i class="fa-solid fa-file-pdf"></i>
+                    </span>
+                    <span>Downloadable PDF Study Materials</span>
+                  </li>
+                  <li>
+                    <span class="feature-icon">
+                      <i class="fa-solid fa-filter"></i>
+                    </span>
+                    <span>Exclusive Access to Trading Screeners</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- IDEAL FOR -->
+              <div class="ideal-section">
+                <h2 class="content-heading">
+                  <span class="heading-marker"></span>
+                  Ideal For
+                </h2>
+
+                <ul class="ideal-list">
+                  <li>
+                    <span class="ideal-dot"></span>
+                    <span
+                      >Retail traders looking to understand and master
+                      options</span
+                    >
+                  </li>
+
+                  <li>
+                    <span class="ideal-dot"></span>
+                    <span
+                      >Investors seeking to protect their equity through
+                      hedging</span
+                    >
+                  </li>
+
+                  <li>
+                    <span class="ideal-dot"></span>
+                    <span
+                      >Anyone who wants to learn how to generate consistent
+                      income using options</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT STICKY COURSE CARD -->
+          <aside class="course-right">
+            <div class="course-card">
+              <img
+                class="course-image"
+                src="Photos/C2.png"
+                alt="Options trading and hedging strategies chart"
+              />
+
+              <div class="card-divider"></div>
+
+              <h3 class="card-title">Course details</h3>
+
+              <div class="detail-row">
+                <div class="detail-left">
+                  <span class="detail-icon">
+                    <i class="fa-regular fa-clock"></i>
+                  </span>
+                  <span class="detail-label">Duration</span>
+                </div>
+                <span class="detail-value">4 Weeks</span>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-left">
+                  <span class="detail-icon">
+                    <i class="fa-regular fa-calendar-days"></i>
+                  </span>
+                  <span class="detail-label">Schedule</span>
+                </div>
+                <span class="detail-value">Sat &amp; Sun</span>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-left">
+                  <span class="detail-icon">
+                    <i class="fa-regular fa-circle-play"></i>
+                  </span>
+                  <span class="detail-label">Time</span>
+                </div>
+                <span class="detail-value">5 PM – 7 PM</span>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-left">
+                  <span class="detail-icon">
+                    <i class="fa-regular fa-circle-dot"></i>
+                  </span>
+                  <span class="detail-label">Mode</span>
+                </div>
+                <span class="detail-value"> Online Interactive </span>
+              </div>
+
+              <a href="Payment.html" class="course-button">
+                <span class="button-text">GET COURSE</span>
+
+                <span class="button-price">₹5,000</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const courseSection = document.querySelector(".course-section");
+        const courseCard = document.querySelector(".course-card");
+
+        /*
+       Sticky behavior is controlled by CSS.
+
+       The card stays sticky only while its parent
+       course section is in view.
+
+       The parent section defines the stopping boundary.
+       No window scroll calculations are required.
+    */
+
+        function updateSticky() {
+          if (!courseSection || !courseCard) return;
+
+          if (window.innerWidth <= 900) {
+            courseCard.style.position = "relative";
+            courseCard.style.top = "auto";
+          } else {
+            courseCard.style.position = "sticky";
+            courseCard.style.top = "100px";
+          }
+        }
+
+        updateSticky();
+
+        window.addEventListener("resize", updateSticky);
+      });
+    </script>
+  </body>
+</html>
+
+<!-- ---- recorded courses ---  -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alternative Learning Option · Recorded</title>
+
+    <!-- fonts & icons (unchanged) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+
+    <style>
+      /* ===== GLOBAL RESET + BASE (all with rec- prefix) ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f5f9ff;
+        color: #0b2345;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* all classes are prefixed with .rec- */
+      .rec-learning-section {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        padding: 79px 40px 58px;
+        background:
+          radial-gradient(ellipse at 0% 0%, #fff2e9 0%, transparent 26%),
+          radial-gradient(ellipse at 100% 100%, #eaf1fe 0%, transparent 34%),
+          linear-gradient(145deg, #ffffff, #ffffff);
+        border-top: 1px solid #b3b0b0;
+      }
+
+      /* subtle decorative rings – using ::before/::after but scoped via section */
+      /* .rec-learning-section::before {
+        content: "";
+        position: absolute;
+        top: -130px;
+        left: -100px;
+        width: 280px;
+        height: 260px;
+        background: #ffe8d9;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.7;
+        pointer-events: none;
+      } */
+
+      .rec-learning-section::after {
+        content: "";
+        position: absolute;
+        right: -110px;
+        bottom: -150px;
+        width: 420px;
+        height: 270px;
+        border: 1px solid rgba(86, 130, 200, 0.14);
+        border-radius: 50%;
+        box-shadow:
+          0 -10px 0 rgba(86, 130, 200, 0.06),
+          0 -20px 0 rgba(86, 130, 200, 0.06),
+          0 -30px 0 rgba(86, 130, 200, 0.06),
+          0 -40px 0 rgba(86, 130, 200, 0.06),
+          0 -50px 0 rgba(86, 130, 200, 0.06);
+        transform: rotate(-24deg);
+        pointer-events: none;
+      }
+
+      .rec-learning-container {
+        max-width: 1210px;
+        margin: auto;
+        position: relative;
+        z-index: 3;
+      }
+
+      /* ---- TOP GRID ---- */
+      .rec-learning-top {
+        display: grid;
+        grid-template-columns: 1.04fr 0.96fr;
+        gap: 42px;
+        align-items: center;
+        margin-bottom: 38px;
+      }
+
+      .rec-learning-content {
+        width: 90%;
+      }
+
+      /* label */
+      .rec-learning-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        border: 1px solid #ffdcc5;
+        border-radius: 40px;
+        padding: 6px 12px 6px 11px;
+        color: #f36b14;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(2px);
+      }
+
+      .rec-label-icon {
+        width: 20px;
+        height: 20px;
+        background: #ff790d;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+      }
+
+      .rec-label-icon i {
+        font-size: 8px;
+      }
+
+      .rec-course-name {
+        display: inline-block;
+        margin-bottom: 12px;
+        color: #5478a7;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+      }
+
+      /* heading */
+      .rec-learning-heading {
+        font-size: 42px;
+        line-height: 1.13;
+        font-weight: 800;
+        letter-spacing: -1.7px;
+        color: #0a2041;
+        margin-bottom: 20px;
+      }
+
+      .rec-learning-heading span {
+        color: #f56b17;
+        background: linear-gradient(145deg, #ff8a3c, #e55a00);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .rec-learning-description {
+        font-size: 17px;
+        line-height: 1.45;
+        color: #5478a7;
+        font-weight: 400;
+        max-width: 680px;
+        background: linear-gradient(45deg, #ffaf724a, #fff2d9, #fff0f000);
+        border-radius: 6px;
+        padding: 3px 9px;
+      }
+
+      /* highlight box */
+      .rec-highlight-box {
+        margin-top: 30px;
+        padding: 12px 25px;
+        border: 1px solid #ffe6d2;
+        border-radius: 20px;
+        background: linear-gradient(110deg, #ffffff, #fffaf5);
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        box-shadow: 0 6px 18px rgb(255 130 40 / 0%);
+      }
+
+      .rec-highlight-icon {
+        width: 57px;
+        height: 60px;
+        min-width: 67px;
+        border-radius: 50%;
+        background: #ffead9;
+        color: #ff730d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+      }
+
+      .rec-highlight-divider {
+        width: 1px;
+        height: 90px;
+        background: #ff9a50;
+      }
+
+      .rec-highlight-content {
+        flex: 1;
+      }
+
+      .rec-highlight-title {
+        color: #f36b0b;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2.5px;
+        margin-bottom: 7px;
+      }
+
+      .rec-highlight-text {
+        color: #0c2a50;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .rec-highlight-text strong {
+        font-weight: 750;
+      }
+
+      .rec-highlight-subtext {
+        display: block;
+        color: #6086b6;
+        font-size: 15px;
+        margin-top: 4px;
+      }
+
+      /* right visual */
+      .rec-learning-visual {
+        position: relative;
+        min-width: 0;
+        padding: 0 24px 0 0;
+      }
+
+      .rec-learning-visual::after {
+        content: "";
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 55%;
+        height: 70%;
+        border-radius: 18px;
+        background: #fff1e8;
+        z-index: -1;
+      }
+      .instructor-avatar {
+        overflow: hidden;
+        padding: 0;
+      }
+
+      .instructor-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        display: block;
+      }
+
+      .rec-visual-image {
+        position: relative;
+        width: 100%;
+        height: 403px;
+        overflow: hidden;
+        border-radius: 20px;
+        z-index: 1;
+        background: #e8edf4;
+        /* box-shadow: 0 14px 28px -10px rgba(20, 50, 90, 0.12); */
+      }
+
+      .rec-visual-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s ease;
+      }
+
+      .rec-visual-image:hover img {
+        transform: scale(1.02);
+      }
+
+      /* ---- FEATURE CARDS (4 across) ---- */
+      .rec-learning-features {
+        display: grid;
+        grid-template-columns: 0.8fr 1fr 0.9fr 0.8fr;
+        gap: 20px;
+        margin-bottom: 34px;
+      }
+
+      .rec-feature-card {
+        background: #ffffff;
+        border: 1px solid #e2eaf5;
+        border-radius: 18px;
+        padding: 12px 20px;
+        box-shadow: 0 4px 15px rgba(26, 62, 105, 0.02);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .rec-feature-card:hover {
+        transform: translateY(-4px);
+        border-color: #ffbf8c;
+        box-shadow: 0 14px 28px rgba(26, 62, 105, 0.08);
+      }
+
+      .rec-feature-icon {
+        width: 52px;
+        height: 52px;
+        min-width: 52px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+      }
+
+      .rec-orange {
+        background: #ff922f;
+        color: #ffffff;
+      }
+
+      .rec-blue {
+        background: #4496ff;
+        color: #ffffff;
+      }
+
+      .rec-purple {
+        background: #995dff;
+        color: #ffffff;
+      }
+
+      .rec-green {
+        background: #00b876;
+        color: #ffffff;
+      }
+
+      .rec-feature-divider {
+        width: 1px;
+        height: 38px;
+        background: #e2eaf5;
+      }
+
+      .rec-feature-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .rec-feature-label {
+        color: #728eb4;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+
+      .rec-feature-value {
+        color: #0b254a;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+        line-height: 1.3;
+      }
+
+      /* ---- CTA BOTTOM ---- */
+      .rec-learning-cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        padding: 30px 9%;
+        border-radius: 26px;
+        background: rgb(255 255 255 / 92%);
+        backdrop-filter: blur(4px);
+        box-shadow: 0 12px 36px rgb(35 63 100 / 19%);
+        border: 2px solid rgb(135 135 135 / 39%);
+      }
+
+      .rec-cta-information {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .rec-cta-icon {
+        width: 78px;
+        height: 78px;
+        min-width: 78px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #fff3e8;
+        color: #ff730c;
+        font-size: 36px;
+      }
+
+      .rec-cta-divider {
+        height: 55px;
+        width: 2px;
+        background: #a9bfdc;
+      }
+
+      .rec-cta-title {
+        font-size: 13px;
+        color: #426b9f;
+        font-weight: 800;
+        letter-spacing: 1px;
+        margin-bottom: 0px;
+        text-transform: capitalize;
+        line-height: 1.5;
+      }
+
+      /* button */
+      .rec-cta-button {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 22px;
+        min-width: 398px;
+        padding: 10px 30px;
+        border-radius: 10px;
+        background: linear-gradient(110deg, #fa640b, #e94d00);
+        color: white;
+        font-size: 19px;
+        font-weight: 750;
+        text-decoration: none;
+        box-shadow: 0 12px 25px rgba(255, 111, 13, 0.18);
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+      }
+
+      .rec-cta-button:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 32px rgba(255, 111, 13, 0.28);
+        background: linear-gradient(100deg, #f26800, #ff5c17);
+      }
+
+      .rec-cta-play {
+        width: 37px;
+        height: 37px;
+        min-width: 37px;
+        border-radius: 50%;
+        background: white;
+        color: #ff720b;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 15px;
+      }
+
+      .rec-cta-arrow {
+        font-size: 29px;
+        font-weight: 400;
+        margin-left: 4px;
+      }
+
+      /* ---- RESPONSIVE ---- */
+      @media (max-width: 1100px) {
+        .rec-learning-section {
+          padding: 75px 28px 55px;
+        }
+
+        .rec-learning-top {
+          gap: 25px;
+        }
+
+        .rec-learning-heading {
+          font-size: 43px;
+        }
+
+        .rec-learning-description {
+          font-size: 16px;
+        }
+
+        .rec-visual-image {
+          height: 330px;
+        }
+
+        .rec-learning-features {
+          gap: 12px;
+        }
+
+        .rec-feature-card {
+          padding: 10px 14px;
+          gap: 12px;
+        }
+
+        .rec-feature-icon {
+          width: 44px;
+          height: 44px;
+          min-width: 44px;
+          font-size: 18px;
+        }
+
+        .rec-feature-label {
+          font-size: 10px;
+        }
+
+        .rec-feature-value {
+          font-size: 13px;
+        }
+
+        .rec-learning-cta {
+          padding: 35px 5%;
+        }
+
+        .rec-cta-button {
+          min-width: 330px;
+          font-size: 19px;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .rec-learning-features {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 15px;
+        }
+
+        .rec-feature-value {
+          font-size: 14px;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .rec-learning-section {
+          padding: 55px 18px 40px;
+        }
+
+        .rec-learning-top {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+
+        .rec-learning-heading {
+          font-size: 39px;
+          letter-spacing: -1.8px;
+        }
+
+        .rec-learning-description {
+          font-size: 15px;
+        }
+
+        .rec-learning-label {
+          font-size: 10px;
+          letter-spacing: 1.5px;
+        }
+
+        .rec-highlight-box {
+          padding: 18px;
+          gap: 15px;
+        }
+
+        .rec-highlight-icon {
+          width: 53px;
+          height: 53px;
+          min-width: 53px;
+          font-size: 26px;
+        }
+
+        .rec-highlight-divider {
+          height: 85px;
+        }
+
+        .rec-highlight-text {
+          font-size: 14px;
+        }
+
+        .rec-highlight-subtext {
+          font-size: 13px;
+        }
+
+        .rec-visual-image {
+          height: 280px;
+        }
+
+        .rec-learning-cta {
+          flex-direction: column;
+          align-items: stretch;
+          padding: 28px 20px;
+          gap: 25px;
+        }
+
+        .rec-cta-information {
+          gap: 15px;
+        }
+
+        .rec-cta-icon {
+          width: 57px;
+          height: 57px;
+          min-width: 57px;
+          font-size: 26px;
+        }
+
+        .rec-cta-divider {
+          height: 55px;
+        }
+
+        .rec-cta-title {
+          font-size: 11px;
+          letter-spacing: 1.5px;
+        }
+
+        .rec-cta-button {
+          width: 100%;
+          min-width: unset;
+          padding: 5px 9px;
+          font-size: 17px;
+          gap: 13px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .rec-learning-features {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .rec-feature-card {
+          padding: 14px 16px;
+          border-radius: 14px;
+        }
+
+        .rec-feature-icon {
+          width: 46px;
+          height: 46px;
+          min-width: 46px;
+          font-size: 20px;
+          border-radius: 12px;
+        }
+
+        .rec-feature-value {
+          font-size: 14px;
+        }
+
+        .rec-learning-heading {
+          font-size: 33px;
+        }
+
+        .rec-highlight-box {
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+
+        .rec-highlight-divider {
+          display: none;
+        }
+
+        .rec-highlight-icon {
+          width: 45px;
+          height: 45px;
+          min-width: 45px;
+          font-size: 20px;
+        }
+
+        .rec-cta-information {
+          flex-wrap: wrap;
+        }
+
+        .rec-cta-divider {
+          display: none;
+        }
+
+        .rec-cta-icon {
+          width: 50px;
+          height: 50px;
+          min-width: 50px;
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="rec-learning-section" id="Recording">
+      <div class="rec-learning-container">
+        <!-- TOP SECTION -->
+        <div class="rec-learning-top">
+          <div class="rec-learning-content">
+            <div class="rec-learning-label">
+              <span class="rec-label-icon"><i class="fas fa-play"></i></span>
+              ALTERNATIVE LEARNING OPTION
+            </div>
+            <div class="rec-course-name">
+              COURSE: Options Trading & Hedging Strategies
+            </div>
+
+            <h1 class="rec-learning-heading">
+              Not Available at<br />
+              <span>Interactive Class</span> Timings ?
+            </h1>
+
+            <p class="rec-learning-description">
+              No worries — purchase our recorded courses and get the complete
+              learning experience. Learn at your own pace, anytime, anywhere.
+            </p>
+
+            <!-- IMPORTANT HIGHLIGHT -->
+            <div class="rec-highlight-box">
+              <!-- <div class="rec-highlight-icon">
+                <i class="fas fa-bolt"></i>
+              </div>
+
+              <div class="rec-highlight-divider"></div> -->
+
+              <div class="rec-highlight-content">
+                <div class="rec-highlight-title">IMPORTANT HIGHLIGHT</div>
+
+                <p class="rec-highlight-text">
+                  <strong>Exact recordings of interactive classes </strong>
+                  <br />
+                  — same course content and learning experience.
+                </p>
+
+                <!-- <span class="rec-highlight-subtext">
+                  Study anytime, at your own pace.
+                </span> -->
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT IMAGE -->
+          <div class="rec-learning-visual">
+            <div class="rec-visual-image">
+              <img
+                src="Photos/LiveOptionsRecCourse.png"
+                alt="Recorded trading course learning experience"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- FEATURE CARDS -->
+        <div class="rec-learning-features">
+          <!-- PRICE -->
+          <div class="rec-feature-card">
+            <div class="rec-feature-icon rec-orange">
+              <i class="fas fa-indian-rupee-sign"></i>
+            </div>
+            <div class="rec-feature-divider"></div>
+            <div class="rec-feature-text">
+              <div class="rec-feature-label">PRICE</div>
+              <div class="rec-feature-value">₹3,000</div>
+            </div>
+          </div>
+
+          <!-- DURATION -->
+          <div class="rec-feature-card">
+            <div class="rec-feature-icon rec-blue">
+              <i class="fas fa-clock"></i>
+            </div>
+            <div class="rec-feature-divider"></div>
+            <div class="rec-feature-text">
+              <div class="rec-feature-label">DURATION</div>
+              <div class="rec-feature-value">08 Videos · 16 Hours</div>
+            </div>
+          </div>
+
+          <!-- SCHEDULE -->
+          <div class="rec-feature-card">
+            <div class="rec-feature-icon rec-purple">
+              <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="rec-feature-divider"></div>
+            <div class="rec-feature-text">
+              <div class="rec-feature-label">SCHEDULE</div>
+              <div class="rec-feature-value">No Fixed Schedule</div>
+            </div>
+          </div>
+
+          <!-- MODE -->
+          <div class="rec-feature-card">
+            <div class="rec-feature-icon rec-green">
+              <i class="fas fa-video"></i>
+            </div>
+            <div class="rec-feature-divider"></div>
+            <div class="rec-feature-text">
+              <div class="rec-feature-label">MODE</div>
+              <div class="rec-feature-value">Recorded Videos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM CTA -->
+        <div class="rec-learning-cta">
+          <div class="rec-cta-information">
+            <div class="rec-cta-icon">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+
+            <div class="rec-cta-divider"></div>
+
+            <div>
+              <div class="rec-cta-title">
+                Get lifetime access <br />learn at your own pace
+                <br />Expert-Led Content
+              </div>
+            </div>
+          </div>
+
+          <a href="Payment.html" class="rec-cta-button">
+            <span class="rec-cta-play"><i class="fas fa-play"></i></span>
+            <span>Get Recordings</span>
+            <span class="rec-cta-arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      (function () {
+        // smooth scroll for the cta button
+        const ctaBtn = document.querySelector(".rec-cta-button");
+        if (ctaBtn) {
+          ctaBtn.addEventListener("click", function (e) {
+            const target = document.querySelector("#recorded-courses");
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        }
+
+        // optional micro-interaction: feature cards appear on scroll (intersection observer)
+        const cards = document.querySelectorAll(".rec-feature-card");
+        if (cards.length && IntersectionObserver) {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.style.opacity = "1";
+                  entry.target.style.transform = "translateY(0)";
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.15 },
+          );
+
+          cards.forEach((card) => {
+            card.style.opacity = "0.92";
+            card.style.transform = "translateY(6px)";
+            card.style.transition = "opacity 0.35s ease, transform 0.35s ease";
+            observer.observe(card);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
+
+<!-- --- key benefits ----  -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Key Advantages · Trading Program</title>
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <style>
+      /* ==========================
+         BRAND VARIABLES (DARK MODE)
+      ========================== */
+      :root {
+        --brand-orange: #ff781c;
+        --brand-orange-light: #ff9a52;
+        --brand-orange-dark: #e05e00;
+
+        /* Dark theme colors */
+        --tf-dark-bg: #0a0e1a;
+        --tf-white: #ffffff;
+        --tf-light-bg: #111827;
+        --tf-light-gray: #1f2937;
+        --tf-dark-text: #f1f5f9;
+        --tf-secondary-text: #94a3b8;
+
+        --gradient-orange: linear-gradient(135deg, #ff781c, #ff9a52);
+      }
+
+      /* ===== RESET & BASE ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", "Inter", system-ui, sans-serif;
+        background: #0a0e1a;
+        color: var(--tf-dark-text);
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* ===== SECTION WRAPPER ===== */
+      .advantages-section {
+        background: linear-gradient(120deg, #021b31, #001a2e 70%, #04111c);
+        padding: 80px 0 60px;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Subtle orange glows adapted for dark bg */
+      .advantages-section::before {
+        content: "";
+        position: absolute;
+        top: -300px;
+        right: -300px;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 120, 28, 0.08),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .advantages-section::after {
+        content: "";
+        position: absolute;
+        bottom: -300px;
+        left: -300px;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 120, 28, 0.06),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .container-adv {
+        max-width: 1210px;
+        margin: 0 auto;
+        padding: 0 20px;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ===== MAIN LAYOUT: image left, content right ===== */
+      .adv-layout {
+        display: grid;
+        grid-template-columns: 0.7fr 1.1fr;
+        gap: 48px;
+        align-items: center;
+      }
+
+      /* LEFT: Image */
+      .adv-image-wrapper {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #111827;
+        border: 2px solid rgba(255, 120, 28, 0.25);
+        opacity: 0;
+        animation: fadeInLeft 1s ease forwards;
+        animation-delay: 0.2s;
+        transition:
+          border-color 0.3s,
+          box-shadow 0.3s;
+      }
+      .adv-image-wrapper:hover {
+        border-color: var(--brand-orange);
+        box-shadow: 0 0 30px rgba(255, 120, 28, 0.15);
+      }
+      .adv-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        min-height: 380px;
+        max-height: 560px;
+        display: block;
+        transition: transform 0.5s ease;
+      }
+      .adv-image-wrapper:hover img {
+        transform: scale(1.03);
+      }
+
+      /* RIGHT: Content */
+      .adv-content {
+        opacity: 0;
+        animation: fadeInRight 1s ease forwards;
+        animation-delay: 0.4s;
+      }
+
+      /* ===== HEADER ===== */
+      .adv-header {
+        text-align: left;
+        margin-bottom: 28px;
+      }
+      .adv-header .tag {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--brand-orange-light);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+        background: rgba(255, 120, 28, 0.12);
+        padding: 4px 14px;
+        border-radius: 50px;
+        border: 1px solid rgba(255, 120, 28, 0.3);
+      }
+      .adv-header h2 {
+        font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 8px;
+        color: var(--tf-white);
+      }
+      .adv-header h2 span {
+        color: var(--brand-orange);
+      }
+      .adv-header .subheadline {
+        color: var(--tf-secondary-text);
+        font-size: 0.92rem;
+        max-width: 520px;
+        line-height: 1.6;
+      }
+
+      /* ===== ADVANTAGES GRID ===== */
+      .adv-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .adv-card {
+        background: rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 12px;
+        padding: 12px 16px 13px;
+        transition: all 0.3s ease;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease forwards;
+      }
+      .adv-card:nth-child(1) {
+        animation-delay: 0.2s;
+      }
+      .adv-card:nth-child(2) {
+        animation-delay: 0.4s;
+      }
+      .adv-card:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+      .adv-card:nth-child(4) {
+        animation-delay: 0.8s;
+      }
+      .adv-card:nth-child(5) {
+        animation-delay: 0.1s;
+      }
+      .adv-card:nth-child(6) {
+        animation-delay: 0.12s;
+      }
+
+      .adv-card:hover {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(255, 120, 28, 0.45);
+        transform: translateY(-3px);
+        box-shadow:
+          0 12px 30px rgba(0, 0, 0, 0.4),
+          0 0 20px rgba(255, 120, 28, 0.06);
+      }
+
+      .adv-card .card-icon {
+        width: 32px;
+        height: 32px;
+        background: #2d3748;
+        border-radius: 12%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--tf-white);
+        font-size: 14px;
+        margin-bottom: 10px;
+        transition: 0.3s;
+      }
+      .adv-card:hover .card-icon {
+        background: var(--gradient-orange);
+        transform: scale(1.06) rotate(4deg);
+      }
+
+      .adv-card h3 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--tf-white);
+        margin-bottom: 5px;
+        transition: color 0.3s;
+      }
+      .adv-card:hover h3 {
+        color: var(--brand-orange-light);
+      }
+      .adv-card p {
+        color: var(--tf-secondary-text);
+        line-height: 1.5;
+        font-size: 0.8rem;
+      }
+
+      /* ===== ANIMATIONS ===== */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 992px) {
+        .adv-layout {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .adv-image-wrapper img {
+          min-height: 280px;
+          max-height: 400px;
+        }
+        .adv-header {
+          text-align: center;
+        }
+        .adv-header .subheadline {
+          margin: 0 auto;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .advantages-section {
+          padding: 60px 0 40px;
+        }
+        .adv-image-wrapper img {
+          min-height: 220px;
+        }
+        .adv-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .advantages-section {
+          padding: 40px 10px 30px;
+        }
+        .adv-image-wrapper img {
+          min-height: 180px;
+        }
+        .adv-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .adv-header h2 {
+          font-size: 1.6rem;
+        }
+        .adv-header .subheadline {
+          font-size: 0.88rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== KEY ADVANTAGES SECTION (DARK) ===== -->
+    <section class="advantages-section">
+      <div class="container-adv">
+        <div class="adv-layout">
+          <!-- LEFT: Image -->
+          <div class="adv-image-wrapper">
+            <img
+              src="Photos/wuss-2.png"
+              alt="Trading Program - Financial Growth"
+            />
+          </div>
+
+          <!-- RIGHT: Content -->
+          <div class="adv-content">
+            <!-- Header -->
+            <div class="adv-header">
+              <div class="tag">Key Advantages</div>
+              <h2>Benefits of Our <span>Trading Program</span></h2>
+              <p class="subheadline">
+                Discover what makes our approach to trading education
+                exceptional
+              </p>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="adv-grid">
+              <!-- Card 1: Valuable Trading Content -->
+              <div class="adv-card">
+                <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Valuable Trading Content</h3>
+                <p>
+                  Simple but unique and most valuable trading content designed
+                  for practical application in real market conditions.
+                </p>
+              </div>
+
+              <!-- Card 2: What students get -->
+              <div class="adv-card">
+                <div class="card-icon">
+                  <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>What Students Get</h3>
+                <p>
+                  In addition to online interactive classes, students get class
+                  recordings, screeners, PDFs, and WhatsApp group membership
+                  with senior students.
+                </p>
+              </div>
+
+              <!-- Card 3: Consistent Profitability -->
+              <div class="adv-card">
+                <div class="card-icon">
+                  <i class="fas fa-arrow-trend-up"></i>
+                </div>
+                <h3>Consistent Profitability</h3>
+                <p>
+                  Unique strategies developed specifically for achieving
+                  consistent trading profits in various market conditions.
+                </p>
+              </div>
+
+              <!-- Card 4: Lifetime Access -->
+              <div class="adv-card">
+                <div class="card-icon"><i class="fas fa-infinity"></i></div>
+                <h3>Lifetime Access</h3>
+                <p>
+                  Permanent access to all class recordings for review and
+                  reinforcement at your convenience, anytime.
+                </p>
+              </div>
+
+              <!-- Card 5: Lifelong Support -->
+              <div class="adv-card">
+                <div class="card-icon"><i class="fas fa-headset"></i></div>
+                <h3>Lifelong Support</h3>
+                <p>
+                  Ongoing support through exclusive WhatsApp group membership
+                  for continued guidance and market insights.
+                </p>
+              </div>
+
+              <!-- Card 6: Affordable Fee -->
+              <div class="adv-card">
+                <div class="card-icon"><i class="fas fa-wallet"></i></div>
+                <h3>Affordable Fee</h3>
+                <p>
+                  Most nominal fee with flexible installment options and
+                  introductory discounts for new students.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
+
+<!-- ------ CTA ---  -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exclusive Course Bundle Offers</title>
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        /* font-family: Georgia, "Times New Roman", serif; */
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: #f8f5eb;
+        /* padding: 25px; */
+      }
+
+      /* Main Paper Background */
+      .offer-paper {
+        width: 100%;
+        max-width: 1525px;
+        min-height: 650px;
+        margin: auto;
+        position: relative;
+        overflow: hidden;
+        background-image: url(Photos/offer-bg-3.png);
+        background-position: center;
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 65px 9% 85px;
+      }
+
+      /* Content Wrapper */
+      .offer-content {
+        width: 100%;
+        max-width: 1120px;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Heading */
+      .offer-heading {
+        text-align: center;
+        margin-bottom: 10px;
+      }
+
+      .offer-heading h1 {
+        font-size: clamp(22px, 2.6vw, 38px);
+        line-height: 1.12;
+        font-weight: 800;
+        color: #8e241a;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .heading-divider {
+        width: 230px;
+        height: 1px;
+        background: #a76c26;
+        margin: 12px auto;
+        position: relative;
+      }
+
+      .heading-divider::after {
+        content: "◆";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        background: #f8e8bd;
+        padding: 0 12px;
+        color: #982c20;
+        font-size: 12px;
+      }
+
+      .offer-subtitle {
+        text-align: center;
+        font-size: clamp(11px, 1.1vw, 15px);
+        line-height: 1.5;
+        color: #292018;
+        font-style: italic;
+        margin-bottom: 25px;
+      }
+
+      /* Pricing Layout */
+      .offer-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.95fr;
+        gap: 35px;
+      }
+
+      /* Offer Sections */
+      .offer-section {
+        position: relative;
+        border: 1.5px solid #c28b32;
+        border-radius: 13px;
+        padding: 13px 22px 15px;
+        background: rgba(255, 247, 222, 0.45);
+        box-shadow: 0 3px 5px rgba(116, 72, 15, 0.1);
+      }
+
+      /* Section Header */
+      .section-heading {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        background: linear-gradient(110deg, #08752d, #004b20);
+        color: #fff;
+        border-radius: 35px 12px 35px 12px;
+        padding: 10px 17px;
+        margin: -28px -10px 18px;
+        box-shadow: 0 4px 5px rgba(0, 60, 20, 0.18);
+      }
+
+      .section-heading i {
+        font-size: 25px;
+        min-width: 34px;
+        text-align: center;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(13px, 1.5vw, 19px);
+        line-height: 1.15;
+        font-weight: 700;
+        border-left: 1px solid rgba(255, 255, 255, 0.65);
+        padding-left: 15px;
+      }
+
+      /* Price Rows */
+      .price-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 4px;
+        border-bottom: 1px solid rgba(160, 108, 40, 0.28);
+      }
+
+      .price-row:last-child {
+        border-bottom: none;
+      }
+
+      .price-label {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        color: #211b13;
+        font-size: clamp(12px, 1.2vw, 16px);
+        font-weight: 700;
+      }
+
+      .price-label i {
+        color: #fff;
+        background: #08752d;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 10px;
+        flex-shrink: 0;
+      }
+
+      .price {
+        background: #962a1e;
+        color: #fff;
+        padding: 6px 14px;
+        border-radius: 22px;
+        min-width: 105px;
+        text-align: center;
+        font-size: clamp(13px, 1.35vw, 19px);
+        font-weight: 800;
+        white-space: nowrap;
+        box-shadow: 0 2px 3px rgba(80, 20, 10, 0.15);
+      }
+
+      /* Bottom Message */
+      .offer-footer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        margin: 25px auto 0;
+        max-width: 800px;
+        text-align: center;
+        color: #38251b;
+      }
+
+      .offer-footer i {
+        font-size: 24px;
+        color: #922c20;
+      }
+
+      .offer-footer p {
+        font-size: clamp(11px, 1.05vw, 14px);
+        font-weight: 700;
+        font-style: italic;
+        line-height: 1.45;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .offer-paper {
+          padding: 65px 18px 100px;
+          min-height: auto;
+          background-size: 100% 100%;
+          background-image: url("Photos/offer-bg-4.png");
+        }
+
+        .offer-content {
+          max-width: 100%;
+        }
+
+        .offer-heading h1 {
+          font-size: 22px;
+        }
+
+        .offer-subtitle {
+          font-size: 12px;
+          margin-bottom: 25px;
+        }
+
+        .offer-grid {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+
+        .section-heading {
+          padding: 9px 13px;
+        }
+
+        .section-heading h2 {
+          font-size: 16px;
+        }
+
+        .price-label {
+          font-size: 14px;
+        }
+
+        .price {
+          font-size: 15px;
+          min-width: 98px;
+        }
+
+        .offer-footer {
+          margin-top: 25px;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .offer-paper {
+          padding-left: 12%;
+          padding-right: 12%;
+        }
+
+        .offer-heading h1 {
+          font-size: 19px;
+        }
+
+        .section-heading h2 {
+          font-size: 14px;
+        }
+
+        .price-row {
+          gap: 5px;
+          padding: 7px 5px;
+        }
+
+        .price-label {
+          font-size: 12px;
+          gap: 7px;
+        }
+
+        .price {
+          font-size: 13px;
+          min-width: 85px;
+          padding: 5px 8px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="offer-paper">
+      <div class="offer-content">
+        <!-- Main Heading -->
+        <div class="offer-heading">
+          <h1>Exclusive Course Bundle Offers!</h1>
+          <div class="heading-divider"></div>
+        </div>
+
+        <p class="offer-subtitle">
+          Upgrade your skills with our specially curated course packages. Choose
+          more courses and enjoy bigger savings!
+        </p>
+
+        <!-- Pricing Sections -->
+        <div class="offer-grid">
+          <!-- Interactive Classes -->
+          <div class="offer-section">
+            <div class="section-heading">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <h2>Interactive Classes – Special Pricing</h2>
+            </div>
+
+            <div class="price-row">
+              <div class="price-label">
+                <i class="fa-solid fa-check"></i>
+                Any 2 Classes
+              </div>
+              <div class="price">₹6,000</div>
+            </div>
+
+            <div class="price-row">
+              <div class="price-label">
+                <i class="fa-solid fa-check"></i>
+                Any 3 Classes
+              </div>
+              <div class="price">₹7,000</div>
+            </div>
+
+            <div class="price-row">
+              <div class="price-label">
+                <i class="fa-solid fa-check"></i>
+                All 4 Classes
+              </div>
+              <div class="price">₹8,000</div>
+            </div>
+          </div>
+
+          <!-- Recorded Courses -->
+          <div class="offer-section">
+            <div class="section-heading">
+              <i class="fa-solid fa-book-open"></i>
+              <h2>Recorded Course Bundles</h2>
+            </div>
+
+            <div class="price-row">
+              <div class="price-label">
+                <i class="fa-solid fa-check"></i>
+                Any 2 Courses
+              </div>
+              <div class="price">₹5,000</div>
+            </div>
+
+            <div class="price-row">
+              <div class="price-label">
+                <i class="fa-solid fa-check"></i>
+                Any 3 Courses
+              </div>
+              <div class="price">₹6,500</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="offer-footer">
+          <i class="fa-regular fa-hourglass-half"></i>
+          <p>
+            Limited-period pricing. Choose your preferred courses and make the
+            most of this exclusive opportunity!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const paper = document.querySelector(".offer-paper");
+
+        // Ensure the background image is loaded before display.
+        const bg = getComputedStyle(paper).backgroundImage;
+
+        if (bg && bg !== "none") {
+          const imageUrl = bg.slice(5, -2);
+          const img = new Image();
+
+          img.src = imageUrl;
+
+          img.onerror = function () {
+            console.warn("Please check your parchment background image path.");
+          };
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<!-- ----- Footer -----  -->
+<div id="footer-container"></div>

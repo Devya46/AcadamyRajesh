@@ -3,699 +3,722 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Student Testimonials — auto single-item carousel</title>
-
+    <title>Rajesh Academy · FAQ (left heading / right tabs + accordion)</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-
     <style>
-      * {
-        margin: 0;
-        padding: 0;
+      /* ===== SCOPED FAQ STYLES (all classes prefixed with faq-) ===== */
+      .faq-wrap {
+        --navy: #061b43;
+        --blue: #0754d5;
+        --muted: #50617e;
+        --border-light: #dfe7f2;
+
+        font-family: "Inter", sans-serif;
+        width: 100%;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 30px 30px 30px;
+        box-sizing: border-box;
+        background: #fff;
+      }
+
+      .faq-wrap * {
         box-sizing: border-box;
       }
 
-      body {
-        font-family: "Poppins", sans-serif;
-        background: #f1f2f6;
+      .faq-wrap h2,
+      .faq-wrap p {
+        margin-top: 0;
       }
 
-      /* TESTIMONIAL SECTION */
+      /* ----- main section card ----- */
+      .faq-section {
+        position: relative;
+        padding: 40px 50px 45px;
+        border-radius: 20px;
+        background: linear-gradient(145deg, #f4f8ff, #fff, #edf5ff);
+        margin-bottom: 10px;
+      }
 
-      .testimonial-section {
-        width: 100%;
-        min-height: auto;
-        background: #ffffff;
+      /* ----- MAIN LAYOUT: left heading + right block (tabs + questions) ----- */
+      .faq-main {
         display: flex;
-        align-items: center;
-        overflow: hidden;
-        padding: 55px 120px;
-        position: relative;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 100px;
       }
 
-      .testimonial-section::before {
-        content: "";
-        position: absolute;
-        width: 600px;
-        height: 300px;
-        left: -100px;
-        bottom: -80px;
-        opacity: 0.25;
-        background: repeating-radial-gradient(
-          ellipse at 0% 100%,
-          transparent 0px,
-          transparent 12px,
-          rgba(130, 140, 160, 0.12) 13px,
-          transparent 14px
-        );
-        pointer-events: none;
+      /* ----- LEFT: heading only (vertically centered relative to the right column) ----- */
+      .faq-heading-left {
+        flex: 0 0 280px;
+        max-width: 280px;
+        /* vertically centre content relative to the right block */
+        align-self: center;
+        text-align: left;
       }
 
-      /* MAIN LAYOUT */
-
-      .testimonial-wrapper {
-        width: 100%;
-        display: grid;
-        grid-template-columns: 340px 1fr;
-        gap: 28px;
-        align-items: center;
-        padding-left: max(36px, calc((100vw - 1440px) / 2));
-        position: relative;
-        z-index: 1;
-      }
-
-      /* LEFT CONTENT */
-
-      .testimonial-intro {
-        padding-right: 0;
-        position: relative;
-        z-index: 3;
-      }
-
-      .testimonial-label {
-        font-size: 17px;
+      .faq-label {
+        display: inline-block;
+        padding: 6px 20px;
+        border: 1px solid #a7c6fa;
+        border-radius: 30px;
+        color: var(--blue);
+        font-size: 11px;
+        font-weight: 800;
+        margin-bottom: 12px;
+        background: #fff;
         letter-spacing: 0.3px;
-        color: #ff781c;
-        font-weight: 500;
-        margin-bottom: 8px;
       }
 
-      .testimonial-intro h2 {
-        font-size: clamp(38px, 3.6vw, 38px);
+      .faq-heading-left h2 {
+        color: var(--navy);
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 12px;
         line-height: 1.2;
-        font-weight: 600;
-        color: #20212a;
-        letter-spacing: -1.5px;
-        margin-bottom: 22px;
       }
 
-      .testimonial-intro p {
-        font-size: 16px;
-        line-height: 1.8;
-        color: #777b89;
-        font-weight: 400;
+      .faq-heading-left p {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 0;
+        line-height: 1.6;
       }
 
-      /* SLIDER */
-
-      .testimonial-slider {
-        width: 100%;
-        overflow: hidden;
-        position: relative;
-      }
-
-      .testimonial-track {
+      /* ----- RIGHT: tabs above, then single‑column question list ----- */
+      .faq-right {
+        flex: 1 1 500px;
+        min-width: 0; /* prevent overflow */
         display: flex;
-        width: max-content;
-        gap: 28px;
-        will-change: transform;
+        flex-direction: column;
+        gap: 24px;
       }
 
-      /* NAV BUTTONS */
-
-      .slider-nav {
+      /* toggle tab buttons */
+      .faq-tabs {
         display: flex;
+        flex-wrap: wrap;
         gap: 10px;
-        margin-top: 22px;
-        margin-left: 4px;
-        position: relative;
-        z-index: 4;
-      }
-
-      .nav-btn {
-        width: 46px;
-        height: 46px;
-        border-radius: 50%;
-        border: 1.5px solid rgba(32, 33, 42, 0.14);
-        background: #ffffff;
-        color: #20212a;
-        font-size: 20px;
-        line-height: 1;
-        display: flex;
         align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        transition: all 0.22s ease;
-        box-shadow: 0 3px 10px rgba(25, 30, 50, 0.06);
-        padding-bottom: 2px;
-        user-select: none;
-        -webkit-tap-highlight-color: transparent;
+        justify-content: flex-start;
       }
 
-      .nav-btn:hover {
-        background: #ff781c;
-        border-color: #ff781c;
-        color: #ffffff;
-        box-shadow: 0 6px 16px rgba(255, 23, 68, 0.25);
-      }
-
-      .nav-btn:active {
-        transform: scale(0.94);
-      }
-
-      .nav-btn:focus-visible {
-        outline: 2px solid #ff781c;
-        outline-offset: 2px;
-      }
-
-      /* CARD */
-
-      .testimonial-card {
-        flex: 0 0 365px;
-        min-height: 430px;
-        background: #e9eeff;
-        border-radius: 12px;
-        padding: 35px 42px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        border: 1px solid #00002024;
-        box-shadow: 0 10px 30px rgba(25, 30, 50, 0.045);
-      }
-
-      /* QUOTE */
-
-      .testimonial-quote {
-        display: flex;
-        flex-direction: column;
-      }
-
-      .quote-label {
-        color: #ff781c;
-        font-size: 17px;
+      .faq-tab-btn {
+        background: #fff;
+        border: 1px solid var(--border-light);
+        border-radius: 40px;
+        padding: 8px 20px;
+        font-family: "Inter", sans-serif;
         font-weight: 600;
-        margin-bottom: 24px;
-        letter-spacing: 0.2px;
+        font-size: 12px;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        line-height: 1.4;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        box-shadow: 0 2px 4px rgba(0, 20, 50, 0.02);
       }
 
-      .testimonial-quote p {
-        color: #6b6e7c;
-        font-size: 17px;
-        line-height: 1.95;
-        font-weight: 400;
+      .faq-tab-btn i {
+        font-size: 13px;
+        color: var(--blue);
+        opacity: 0.75;
       }
 
-      /* AUTHOR */
+      .faq-tab-btn:hover {
+        background: #edf5ff;
+        border-color: #a7c6fa;
+      }
 
-      .testimonial-author {
+      .faq-tab-btn.active {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: #fff;
+        box-shadow: 0 6px 14px rgba(7, 84, 213, 0.25);
+      }
+
+      .faq-tab-btn.active i {
+        color: #fff;
+        opacity: 1;
+      }
+
+      /* ----- panel area (single column of questions) ----- */
+      .faq-panels {
+        position: relative;
+      }
+
+      .faq-panel {
+        display: none;
+        animation: faqFade 0.25s ease;
+      }
+
+      .faq-panel.active-panel {
+        display: block;
+      }
+
+      @keyframes faqFade {
+        0% {
+          opacity: 0.4;
+          transform: translateY(4px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* single column container */
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+      }
+
+      .faq-item {
+        overflow: hidden;
+        background: #fff;
+        border: 1px solid var(--border-light);
+        border-radius: 12px;
+        box-shadow: 0 4px 9px rgba(0, 30, 70, 0.04);
+        transition: border-color 0.2s;
+      }
+
+      .faq-item.active {
+        border-color: #a7c6fa;
+      }
+
+      .faq-question {
+        width: 100%;
         display: flex;
         align-items: center;
-        gap: 18px;
-        margin-top: 30px;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 15px 18px;
+        background: transparent;
+        border: none;
+        color: var(--navy);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        text-align: left;
+        cursor: pointer;
+        transition: background 0.15s;
       }
 
-      .testimonial-author img {
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
-        object-fit: cover;
-        background: #f1f2f6;
+      .faq-question:hover {
+        background: #f9fcff;
+      }
+
+      .faq-question span {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+      }
+
+      .faq-question span i {
+        color: var(--blue);
+        font-size: 16px;
+        min-width: 18px;
+      }
+
+      .faq-question > i {
+        color: var(--blue);
+        font-size: 12px;
+        transition: transform 0.3s;
         flex-shrink: 0;
       }
 
-      .author-details h4 {
-        color: #20212a;
-        font-size: 17px;
-        font-weight: 700;
-        line-height: 1.5;
+      .faq-item.active .faq-question > i {
+        transform: rotate(180deg);
       }
 
-      .author-details span {
-        display: block;
-        color: #858896;
-        font-size: 14px;
-        margin-top: 2px;
+      .faq-answer {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.3s ease;
       }
 
-      /* RESPONSIVE — 1100px */
-
-      @media (max-width: 1100px) {
-        .testimonial-wrapper {
-          grid-template-columns: 280px 1fr;
-          gap: 22px;
-          padding-left: 30px;
-        }
-
-        .testimonial-card {
-          flex-basis: 360px;
-          padding: 38px 32px;
-          min-height: 560px;
-        }
-
-        .testimonial-intro h2 {
-          font-size: 42px;
-        }
-
-        .testimonial-quote p {
-          font-size: 16px;
-          line-height: 1.85;
-        }
-
-        .quote-label {
-          font-size: 16px;
-          margin-bottom: 20px;
-        }
-
-        .testimonial-author img {
-          width: 54px;
-          height: 54px;
-        }
-
-        .author-details h4 {
-          font-size: 16px;
-        }
+      .faq-answer p {
+        overflow: hidden;
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--muted);
+        padding: 0 18px;
+        margin: 0;
+        transition: padding 0.2s;
       }
 
-      /* RESPONSIVE — 700px */
+      .faq-item.active .faq-answer {
+        grid-template-rows: 1fr;
+      }
 
-      @media (max-width: 700px) {
-        .testimonial-section {
-          padding: 55px 0;
-          min-height: auto;
-        }
+      .faq-item.active .faq-answer p {
+        padding-bottom: 16px;
+      }
 
-        .testimonial-wrapper {
-          display: flex;
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 900px) {
+        .faq-main {
           flex-direction: column;
-          align-items: flex-start;
-          padding-left: 20px;
-          gap: 36px;
+          gap: 28px;
         }
 
-        .testimonial-intro {
-          padding-right: 20px;
+        .faq-heading-left {
+          flex: 0 0 auto;
+          max-width: 100%;
+          align-self: flex-start;
+          text-align: left;
         }
 
-        .testimonial-label {
-          font-size: 15px;
-          margin-bottom: 6px;
+        .faq-heading-left h2 {
+          font-size: 28px;
         }
 
-        .testimonial-intro h2 {
-          font-size: 38px;
-          margin-bottom: 16px;
-          letter-spacing: -1px;
+        .faq-right {
+          flex: 1 1 auto;
+          width: 100%;
         }
 
-        .testimonial-intro p {
-          font-size: 14px;
-          line-height: 1.75;
+        .faq-tabs {
+          justify-content: flex-start;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .faq-wrap {
+          padding: 0 15px 18px;
         }
 
-        .testimonial-slider {
-          width: calc(100vw - 20px);
+        .faq-section {
+          padding: 22px 16px;
+          border-radius: 15px;
         }
 
-        .testimonial-track {
-          gap: 16px;
+        .faq-heading-left h2 {
+          font-size: 24px;
         }
 
-        .testimonial-card {
-          flex-basis: 300px;
-          min-height: 500px;
-          padding: 30px 24px;
+        .faq-heading-left p {
+          font-size: 11px;
         }
 
-        .quote-label {
-          font-size: 15px;
-          margin-bottom: 16px;
+        .faq-tab-btn {
+          padding: 7px 14px;
+          font-size: 11px;
+          gap: 5px;
         }
 
-        .testimonial-quote p {
-          font-size: 14.5px;
-          line-height: 1.8;
-        }
-
-        .testimonial-author {
-          gap: 14px;
-          margin-top: 24px;
-        }
-
-        .testimonial-author img {
-          width: 48px;
-          height: 48px;
-        }
-
-        .author-details h4 {
-          font-size: 14px;
-        }
-
-        .author-details span {
+        .faq-tab-btn i {
           font-size: 12px;
         }
 
-        .slider-nav {
-          margin-top: 18px;
+        .faq-question {
+          padding: 13px 14px;
+          font-size: 12px;
         }
 
-        .nav-btn {
-          width: 42px;
-          height: 42px;
-          font-size: 18px;
+        .faq-question span {
+          gap: 10px;
+        }
+
+        .faq-question span i {
+          font-size: 15px;
+        }
+
+        .faq-answer p {
+          font-size: 12px;
+          padding-left: 14px;
+          padding-right: 14px;
+        }
+
+        .faq-item.active .faq-answer p {
+          padding-bottom: 14px;
         }
       }
 
-      @media (prefers-reduced-motion: reduce) {
-        .testimonial-track {
-          transition: none !important;
+      @media (max-width: 480px) {
+        .faq-wrap {
+          padding: 0 12px 18px;
+        }
+
+        .faq-section {
+          padding: 20px 14px;
+        }
+
+        .faq-heading-left h2 {
+          font-size: 21px;
+        }
+
+        .faq-heading-left p {
+          font-size: 10px;
+          line-height: 1.6;
+        }
+
+        .faq-tab-btn {
+          font-size: 10px;
+          padding: 6px 12px;
+          gap: 4px;
+        }
+
+        .faq-tab-btn i {
+          font-size: 11px;
+        }
+
+        .faq-question {
+          padding: 12px 12px;
+          font-size: 11px;
+        }
+
+        .faq-question span {
+          gap: 9px;
+        }
+
+        .faq-question span i {
+          font-size: 14px;
+        }
+
+        .faq-answer p {
+          font-size: 11px;
+          padding-left: 12px;
+          padding-right: 12px;
         }
       }
     </style>
   </head>
-
   <body>
-    <section class="testimonial-section">
-      <div class="testimonial-wrapper">
-        <!-- LEFT CONTENT -->
-
-        <div class="testimonial-intro">
-          <div class="testimonial-label">Our Testimonials</div>
-
-          <h2>
-            What Students<br />
-            are Saying..!!
-          </h2>
-
-          <p>
-            Our goal is to empower every learner with practical trading
-            knowledge, proven strategies and the right guidance to navigate
-            financial markets with confidence.
-          </p>
-
-          <!-- NAV BUTTONS -->
-          <div
-            class="slider-nav"
-            role="group"
-            aria-label="Testimonial navigation"
-          >
-            <button
-              class="nav-btn"
-              id="prevBtn"
-              aria-label="Previous testimonial"
-            >
-              &#8249;
-            </button>
-            <button class="nav-btn" id="nextBtn" aria-label="Next testimonial">
-              &#8250;
-            </button>
+    <div class="faq-wrap">
+      <div class="faq-section">
+        <!-- MAIN TWO-COLUMN LAYOUT: left heading + right tabs & questions -->
+        <div class="faq-main">
+          <!-- LEFT: only the heading (vertically centered) -->
+          <div class="faq-heading-left">
+            <span class="faq-label">FAQ</span>
+            <h2>Frequently Asked Questions</h2>
+            <p>Here are answers to some of the most common questions.</p>
           </div>
-        </div>
 
-        <!-- AUTO SINGLE-ITEM CAROUSEL -->
+          <!-- RIGHT: tabs + questions -->
+          <div class="faq-right">
+            <!-- Toggle options -->
+            <div class="faq-tabs" role="tablist" aria-label="FAQ categories">
+              <button
+                class="faq-tab-btn active"
+                data-tab="general"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-general"
+              >
+                <i class="fa-regular fa-circle-question"></i> General
+              </button>
+              <button
+                class="faq-tab-btn"
+                data-tab="courses"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-courses"
+              >
+                <i class="fa-solid fa-book-open"></i> Courses
+              </button>
+              <button
+                class="faq-tab-btn"
+                data-tab="payment"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-payment"
+              >
+                <i class="fa-solid fa-credit-card"></i> Payment
+              </button>
+              <button
+                class="faq-tab-btn"
+                data-tab="technical"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-technical"
+              >
+                <i class="fa-solid fa-gear"></i> Technical
+              </button>
+            </div>
 
-        <div class="testimonial-slider">
-          <div class="testimonial-track" id="testimonialTrack">
-            <!-- Cards generated through JavaScript (duplicated for infinite loop) -->
+            <!-- PANELS CONTAINER -->
+            <div class="faq-panels">
+              <!-- ===== GENERAL ===== -->
+              <div
+                id="panel-general"
+                class="faq-panel active-panel"
+                role="tabpanel"
+              >
+                <div class="faq-list">
+                  <div class="faq-item">
+                    <button class="faq-question" type="button">
+                      <span
+                        ><i class="fa-solid fa-users"></i> Who can join these
+                        courses?</span
+                      >
+                      <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                      <p>
+                        Anyone with interest in the stock market, whether you're
+                        a complete beginner or already trading, can join. Our
+                        courses cover everything from basics to advanced
+                        strategies.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="faq-item">
+                    <button class="faq-question" type="button">
+                      <span
+                        ><i class="fa-solid fa-video"></i> Are these live
+                        classes or pre-recorded?</span
+                      >
+                      <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                      <p>
+                        All our courses are taught through online interactive
+                        classes. Students will get all class recordings for
+                        unlimited period for future reference. However, you can
+                        opt recorded courses also which are class recordings of
+                        live classes.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="faq-item">
+                    <button class="faq-question" type="button">
+                      <span
+                        ><i class="fa-solid fa-comments"></i> Can I ask
+                        questions during the live sessions?</span
+                      >
+                      <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                      <p>
+                        Yes! All sessions are fully interactive. You can ask
+                        your doubts during class, and Rajesh Sir personally
+                        answers them in detail. Even the students who have taken
+                        recorded courses, can ask questions on whatsapp.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===== COURSES ===== -->
+              <div id="panel-courses" class="faq-panel" role="tabpanel">
+                <div class="faq-list">
+                  <div class="faq-item">
+                    <button class="faq-question" type="button">
+                      <span
+                        ><i class="fa-solid fa-list-check"></i> What are the
+                        main courses offered?</span
+                      >
+                      <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                      <p>
+                        We currently offer four specialized courses: - Price
+                        Action + SMC, Options Hedging Strategies, Crypto &amp;
+                        Commodities Trading &amp; Python Based Algo Trading.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="faq-item">
+                    <button class="faq-question" type="button">
+                      <span
+                        ><i class="fa-regular fa-clock"></i> How long is each
+                        course?</span
+                      >
+                      <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                      <p>
+                        Each course runs for 4 weeks, with live classes every
+                        Saturday and Sunday. Recorded courses are of more than
+                        16 hours duration, 8 videos of 2 hours each in each
+                        course.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="faq-item">
+                    <button class="faq-question" type="button">
+                      <span
+                        ><i class="fa-solid fa-file-pdf"></i> Will I get any
+                        study material?</span
+                      >
+                      <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                      <p>
+                        Yes, enrolled students receive PDF notes, screeners,
+                        previous class recordings, and other materials to start
+                        learning even before the live sessions begin.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===== PAYMENT ===== -->
+              <div id="panel-payment" class="faq-panel" role="tabpanel">
+                <div class="faq-list">
+                  <div class="faq-item">
+                    <button class="faq-question" type="button">
+                      <span
+                        ><i class="fa-solid fa-rotate-left"></i> Is there a
+                        refund policy?</span
+                      >
+                      <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                      <p>
+                        Yes, we offer a 100% refund if you’re not satisfied
+                        within the first 2 classes. No questions asked.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="faq-item">
+                    <button class="faq-question" type="button">
+                      <span
+                        ><i class="fa-brands fa-whatsapp"></i> How do I make
+                        payment and confirm my seat?</span
+                      >
+                      <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                      <p>
+                        Once payment is done, send your details (Name, Mobile
+                        No, Email, Course Name, etc.) along with payment screen
+                        shot on whatsapp no: 9088720664. You will receive
+                        confirmation, access to materials, class link will be
+                        given and be added to the WhatsApp group.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ===== TECHNICAL ===== -->
+              <div id="panel-technical" class="faq-panel" role="tabpanel">
+                <div class="faq-list">
+                  <div class="faq-item">
+                    <button class="faq-question" type="button">
+                      <span
+                        ><i class="fa-solid fa-laptop-code"></i> What platform
+                        is used for the live classes?</span
+                      >
+                      <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                      <p>
+                        Live classes are conducted via a secure and
+                        user-friendly Zoom/Google Meet platform. Class link is
+                        shared to each student.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="faq-item">
+                    <button class="faq-question" type="button">
+                      <span
+                        ><i class="fa-solid fa-calendar-xmark"></i> What if I
+                        miss a class?</span
+                      >
+                      <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                      <p>
+                        No worries. All live sessions are recorded and you will
+                        get unlimited period access to the recordings.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- end panels -->
           </div>
+          <!-- end right -->
         </div>
+        <!-- end main -->
       </div>
-    </section>
+      <!-- end section -->
+    </div>
+    <!-- end wrap -->
 
+    <!-- ===== JAVASCRIPT: TABS + ACCORDION ===== -->
     <script>
-      /* TESTIMONIAL DATA */
+      (function () {
+        // ----- TAB SWITCHING -----
+        const tabButtons = document.querySelectorAll(".faq-tab-btn");
+        const panels = document.querySelectorAll(".faq-panel");
 
-      const testimonials = [
-        {
-          name: "Debasis Bhattacharya",
-          quote:
-            "One of the best teachers I've ever met. Extremely dedicated, always eager to share every bit of knowledge with students.",
-        },
+        function activateTab(tabId) {
+          tabButtons.forEach((btn) => {
+            const isActive = btn.dataset.tab === tabId;
+            btn.classList.toggle("active", isActive);
+            btn.setAttribute("aria-selected", isActive ? "true" : "false");
+          });
 
-        {
-          name: "Bharat Choudhary",
-          quote:
-            "मैंने पहले बहुत नुकसान किया और कई महंगे कोर्स किए, लेकिन इतनी कम फीस में जो सर ने सिखाया वैसा कहीं नहीं सिखाया गया। अब मैं सर की हेजिंग स्ट्रेटेजी से 10% से ज़्यादा लाभ कमा लेता हूँ।",
-        },
-
-        {
-          name: "Nitin",
-          quote:
-            "No doubt I got 10 times more than the fee I paid. Excellent content, excellent explanation. One of the best courses I've ever joined.",
-        },
-
-        {
-          name: "Ajay Kumar Sahu",
-          quote:
-            "सर इतना बढ़िया समझाते हैं कि कठिन बातें भी आसान लगने लगती हैं। अब मैं बाजार की किसी भी स्थिति में मुनाफा बना लेता हूँ। पिछले महीने मैंने ₹62,000 का प्रॉफिट कमाया। इसके लिए सर को धन्यवाद।",
-        },
-
-        {
-          name: "Arindam",
-          quote:
-            "I gained immensely from the course. My overtrading habit is gone, and now I consistently make ₹10,000 to ₹20,000 per day.",
-        },
-
-        {
-          name: "Deepak Kedare",
-          quote:
-            "The content and explanations are outstanding. Sir sometimes teaches for 6 hours straight just to clear all doubts. He's incredibly dedicated—even answers calls personally.",
-        },
-      ];
-
-      /* CARD GENERATOR */
-
-      const track = document.getElementById("testimonialTrack");
-      const prevBtn = document.getElementById("prevBtn");
-      const nextBtn = document.getElementById("nextBtn");
-
-      const profileImage =
-        "https://www.rajeshacademy.in/wp-content/uploads/2025/05/profile-icon.jpg";
-
-      function createTestimonialCard(item) {
-        return `
-        <div class="testimonial-card">
-
-            <div class="testimonial-quote">
-
-                <div class="quote-label">
-                    Student Experience
-                </div>
-
-                <p>${item.quote}</p>
-
-            </div>
-
-            <div class="testimonial-author">
-
-                <img
-                    src="${profileImage}"
-                    alt="${item.name}"
-                    loading="lazy"
-                >
-
-                <div class="author-details">
-
-                    <h4>${item.name}</h4>
-
-                    <span>Student</span>
-
-                </div>
-
-            </div>
-
-        </div>
-    `;
-      }
-
-      /* --------------------------------------------------------------
-   BUILD CARDS — duplicate the set so we can loop seamlessly
-   -------------------------------------------------------------- */
-
-      const cardsHTML = testimonials.map(createTestimonialCard).join("");
-
-      /* Original + duplicate = seamless loop when jumping back */
-      track.innerHTML = cardsHTML + cardsHTML;
-
-      const totalCards = testimonials.length; // number of UNIQUE cards
-
-      /* --------------------------------------------------------------
-   AUTO SINGLE-ITEM SLIDE CAROUSEL (infinite, never-ending)
-   -------------------------------------------------------------- */
-
-      const AUTO_INTERVAL = 3800; // ms between automatic slides
-      const TRANSITION_MS = 650; // must match CSS transition duration
-
-      let currentIndex = 0; // index in the FULL (duplicated) track
-      let isTransitioning = false;
-      let autoTimer = null;
-      let isPaused = false;
-
-      /* measure distance between two cards (card width + gap) */
-      function getStep() {
-        const card = track.querySelector(".testimonial-card");
-        if (!card) return 0;
-        const style = getComputedStyle(track);
-        const gap = parseFloat(style.gap) || 0;
-        return card.getBoundingClientRect().width + gap;
-      }
-
-      /* instantly set the transform (no animation) */
-      function setTranslate(offsetPx) {
-        track.style.transition = "none";
-        track.style.transform = `translateX(${-offsetPx}px)`;
-        /* force reflow so the browser registers the jump */
-        void track.offsetWidth;
-      }
-
-      /* animated slide to the given card index */
-      function slideTo(index, animate = true) {
-        const step = getStep();
-        if (animate) {
-          track.style.transition = `transform ${TRANSITION_MS}ms cubic-bezier(0.22, 0.61, 0.36, 1)`;
-        } else {
-          track.style.transition = "none";
-        }
-        track.style.transform = `translateX(${-index * step}px)`;
-      }
-
-      /* go to next card (infinite) */
-      function goNext() {
-        if (isTransitioning) return;
-        isTransitioning = true;
-
-        currentIndex += 1;
-        slideTo(currentIndex, true);
-
-        /* when we've moved into the duplicated set (second half),
-       after the animation completes, silently jump back by one full set
-       so we can keep going forever without hitting the edge */
-        setTimeout(() => {
-          if (currentIndex >= totalCards) {
-            currentIndex -= totalCards; // shift back to the first set
-            setTranslate(currentIndex * getStep()); // jump without animation
-          }
-          isTransitioning = false;
-        }, TRANSITION_MS + 20);
-      }
-
-      /* go to previous card (infinite) */
-      function goPrev() {
-        if (isTransitioning) return;
-        isTransitioning = true;
-
-        /* If we're at the beginning (first set), jump to the mirrored position
-       in the duplicated set first, then animate backwards. */
-        if (currentIndex <= 0) {
-          currentIndex += totalCards; // move into duplicated set
-          setTranslate(currentIndex * getStep()); // instant jump
-          /* force reflow so the next animated slide works */
-          void track.offsetWidth;
-        }
-
-        currentIndex -= 1;
-        slideTo(currentIndex, true);
-
-        setTimeout(() => {
-          isTransitioning = false;
-        }, TRANSITION_MS + 20);
-      }
-
-      /* auto-play */
-      function startAuto() {
-        stopAuto();
-        autoTimer = setInterval(() => {
-          if (!isPaused && !isTransitioning) {
-            goNext();
-          }
-        }, AUTO_INTERVAL);
-      }
-
-      function stopAuto() {
-        if (autoTimer) {
-          clearInterval(autoTimer);
-          autoTimer = null;
-        }
-      }
-
-      /* BUTTON EVENTS — manual navigation resets the auto timer */
-
-      nextBtn.addEventListener("click", () => {
-        if (isTransitioning) return;
-        goNext();
-        startAuto(); // restart timer so user gets a full interval before next auto slide
-      });
-
-      prevBtn.addEventListener("click", () => {
-        if (isTransitioning) return;
-        goPrev();
-        startAuto();
-      });
-
-      /* PAUSE ON HOVER (over the slider only) */
-      const slider = document.querySelector(".testimonial-slider");
-
-      slider.addEventListener("mouseenter", () => {
-        isPaused = true;
-      });
-
-      slider.addEventListener("mouseleave", () => {
-        isPaused = false;
-      });
-
-      /* PAUSE ON FOCUS inside slider (accessibility) */
-      slider.addEventListener("focusin", () => {
-        isPaused = true;
-      });
-
-      slider.addEventListener("focusout", () => {
-        isPaused = false;
-      });
-
-      /* KEYBOARD SUPPORT */
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight") {
-          if (isTransitioning) return;
-          goNext();
-          startAuto();
-        } else if (e.key === "ArrowLeft") {
-          if (isTransitioning) return;
-          goPrev();
-          startAuto();
-        }
-      });
-
-      /* INITIALISE */
-
-      function initCarousel() {
-        /* set initial position instantly, no transition */
-        setTranslate(0);
-        currentIndex = 0;
-        isTransitioning = false;
-
-        /* start auto after a tiny delay to let layout settle */
-        setTimeout(() => {
-          startAuto();
-        }, 800);
-      }
-
-      /* wait for fonts/images so measurements are accurate */
-      window.addEventListener("load", () => {
-        requestAnimationFrame(initCarousel);
-      });
-
-      /* RECALCULATE ON RESIZE — keep current card aligned */
-      let resizeTimer;
-      window.addEventListener("resize", () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-          if (!isTransitioning) {
-            /* clamp index if it somehow went out of range */
-            if (currentIndex >= totalCards * 2) {
-              currentIndex = currentIndex % totalCards;
+          panels.forEach((panel) => {
+            if (panel.id === `panel-${tabId}`) {
+              panel.classList.add("active-panel");
+            } else {
+              panel.classList.remove("active-panel");
             }
-            setTranslate(currentIndex * getStep());
-          }
-        }, 120);
-      });
+          });
+        }
 
-      /* REDUCED MOTION — disable transitions and auto-play */
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        track.style.transition = "none";
-        /* override startAuto to do nothing */
-        startAuto = function () {};
-      }
+        tabButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tabId = btn.dataset.tab;
+            activateTab(tabId);
+          });
+        });
+
+        // ----- ACCORDION (single column, per panel) -----
+        document.querySelectorAll(".faq-question").forEach((q) => {
+          q.setAttribute("aria-expanded", "false");
+        });
+
+        const panelsContainer = document.querySelector(".faq-panels");
+        panelsContainer.addEventListener("click", (e) => {
+          const questionBtn = e.target.closest(".faq-question");
+          if (!questionBtn) return;
+
+          const faqItem = questionBtn.closest(".faq-item");
+          if (!faqItem) return;
+
+          const currentPanel = faqItem.closest(".faq-panel");
+          if (!currentPanel) return;
+
+          const isActive = faqItem.classList.contains("active");
+
+          // Close all items in the same panel
+          const itemsInPanel = currentPanel.querySelectorAll(".faq-item");
+          itemsInPanel.forEach((item) => {
+            item.classList.remove("active");
+            const qBtn = item.querySelector(".faq-question");
+            if (qBtn) qBtn.setAttribute("aria-expanded", "false");
+          });
+
+          // Toggle the clicked one (if it wasn't already active)
+          if (!isActive) {
+            faqItem.classList.add("active");
+            questionBtn.setAttribute("aria-expanded", "true");
+          }
+        });
+      })();
     </script>
   </body>
 </html>

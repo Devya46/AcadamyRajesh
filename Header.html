@@ -1,0 +1,1401 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Rajesh Academy</title>
+    <link
+      rel="icon"
+      href="Photos/rajesh-logo-favicon.png"
+      type="image/x-icon"
+    />
+
+    <!-- Font Awesome (only external dependency) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* ========== RESET & BASE ========== */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: #000;
+        color: #fff;
+        margin: 0;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      input,
+      select,
+      textarea,
+      button,
+      a,
+      [role="button"] {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+        color: inherit;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      /* ========== SCROLLBAR ========== */
+      /* ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #111;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #ecae17;
+        border-radius: 10px;
+      } */
+
+      /* ========== UTILITY ========== */
+      .hidden {
+        display: none !important;
+      }
+
+      /* ========== HEADER ========== */
+      .header-wrapper {
+        position: relative;
+      }
+
+      .sticky-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 50;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        background-color: black;
+        transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      .header-scrolled {
+        background-color: rgba(0, 0, 0, 0.96);
+        backdrop-filter: blur(20px);
+        border-bottom-color: rgba(255, 255, 255, 0.15);
+        /* box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6); */
+      }
+
+      .header-inner {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .header-inner {
+          padding: 0 1.5rem;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .header-inner {
+          padding: 0 2rem;
+        }
+      }
+
+      .header-bar {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      @media (min-width: 1024px) {
+        .header-bar {
+          height: 82px;
+        }
+      }
+
+      /* ---------- Logo ---------- */
+      .logo-wrap {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .logo-link {
+        display: block;
+        transition: transform 0.2s ease;
+      }
+
+      .logo-link:hover {
+        transform: scale(1.05);
+      }
+
+      .custom-logo {
+        height: 3rem;
+        width: auto;
+        object-fit: contain;
+        transition: all 0.2s ease;
+        filter: brightness(1.5);
+      }
+
+      /* ---------- Header right ---------- */
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-left: auto;
+      }
+
+      @media (min-width: 1024px) {
+        .header-right {
+          gap: 2rem;
+          margin-left: 0;
+          flex: 1;
+          justify-content: center;
+        }
+      }
+
+      /* ---------- Desktop nav ---------- */
+      .desktop-nav {
+        display: none;
+      }
+
+      @media (min-width: 1024px) {
+        .desktop-nav {
+          display: flex;
+          flex: 1;
+          justify-content: center;
+        }
+      }
+
+      .nav-list {
+        display: flex;
+        align-items: center;
+        gap: 0;
+      }
+
+      .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.625rem 0.75rem;
+        border-radius: 0.75rem;
+        color: #fff;
+        font-weight: 600;
+        font-size: 15px;
+        transition: all 0.2s ease;
+      }
+
+      .nav-link:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .nav-link.active-mega {
+        background: rgba(255, 255, 255, 0.1);
+        color: #ecae17;
+      }
+
+      .nav-chevron {
+        font-size: 10px;
+        transition: transform 0.2s ease;
+      }
+
+      .nav-chevron.rotate-180 {
+        transform: rotate(180deg);
+      }
+
+      /* ---------- Mega dropdown ---------- */
+      .mega-parent {
+        position: relative;
+      }
+
+      .mega-panel {
+        position: absolute;
+        top: 60px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 820px;
+        max-width: 90vw;
+        background: #fff;
+        border-radius: 1.5rem;
+        box-shadow:
+          0 30px 50px -20px rgba(0, 0, 0, 0.7),
+          0 0 0 1px rgba(255, 255, 255, 0.1);
+        z-index: 50;
+        display: none;
+      }
+
+      .mega-panel.open {
+        display: block;
+      }
+
+      @media (min-width: 1280px) {
+        .mega-panel {
+          max-width: 820px;
+        }
+      }
+
+      .mega-grid {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 1.5rem;
+        padding: 1.5rem;
+      }
+
+      .mega-heading {
+        color: #6b7280;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .mega-heading i {
+        font-size: 12px;
+        color: #2563eb;
+      }
+
+      .course-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .course-item {
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+        padding: 0.5rem 0.75rem;
+        border-radius: 12px;
+        transition: all 0.2s ease;
+        border-left: 3px solid transparent;
+        cursor: pointer;
+      }
+
+      .course-item:hover {
+        background: #eff6ff;
+        border-left-color: #2563eb;
+      }
+
+      .course-item:hover .course-icon {
+        background: #dbeafe;
+        color: #1e40af;
+      }
+
+      .course-item:hover h5 {
+        color: #1e40af;
+      }
+
+      .course-icon {
+        width: 38px;
+        height: 38px;
+        background: #eff6ff;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: #2563eb;
+        font-size: 1rem;
+        transition: all 0.2s ease;
+      }
+
+      .course-item h5 {
+        font-size: 14px;
+        font-weight: 700;
+        color: #111827;
+        line-height: 1.25;
+        margin: 0;
+      }
+
+      .course-item p {
+        font-size: 11px;
+        color: #6b7280;
+        margin: 0;
+      }
+
+      .tag-blue {
+        color: #2563eb;
+        font-weight: 500;
+        font-size: 11px;
+        margin-left: 0.25rem;
+      }
+
+      /* ---------- Course preview panel ---------- */
+      .course-preview-panel {
+        background: #fff;
+        border-radius: 20px;
+        padding: 16px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .course-preview-panel img {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .course-preview-badge {
+        background: #2563eb;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 100px;
+        display: inline-block;
+        letter-spacing: 0.4px;
+        margin-top: 0.75rem;
+      }
+
+      .course-preview-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #111827;
+        margin-top: 12px;
+        line-height: 1.3;
+      }
+
+      .course-preview-desc {
+        font-size: 12px;
+        color: #6b7280;
+        margin-top: 6px;
+        line-height: 1.5;
+      }
+
+      .course-preview-meta {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 10px;
+        font-size: 11px;
+        color: #2563eb;
+        font-weight: 600;
+      }
+
+      /* ---------- Join button (desktop) ---------- */
+      .btn-join {
+        display: none;
+        height: 42px;
+        padding: 0 1.5rem;
+        border-radius: 0.375rem;
+        background: #ecae17;
+        color: #000;
+        font-weight: 700;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        font-size: 14px;
+        flex-shrink: 0;
+      }
+
+      .btn-join:hover {
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        transform: scale(1.05);
+      }
+
+      @media (min-width: 1024px) {
+        .btn-join {
+          display: flex;
+        }
+      }
+
+      /* ---------- Hamburger ---------- */
+      .hamburger-wrap {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      @media (min-width: 1024px) {
+        .hamburger-wrap {
+          display: none;
+        }
+      }
+
+      .mobile-hamburger {
+        color: #fff;
+        line-height: 1;
+        font-size: 2rem;
+        padding: 0.25rem;
+        margin-right: -0.25rem;
+      }
+
+      @media (max-width: 1023px) {
+        .mobile-hamburger {
+          font-size: 1.8rem;
+        }
+        .custom-logo {
+          height: 3.2rem !important;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .sticky-header {
+          background-color: #000 !important;
+          backdrop-filter: none !important;
+          border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .sticky-header.header-scrolled {
+          background-color: #000 !important;
+          backdrop-filter: none !important;
+          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .custom-logo {
+          height: 4rem !important;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .custom-logo {
+          height: 2rem !important;
+        }
+        .mobile-hamburger {
+          font-size: 1.6rem;
+        }
+      }
+
+      /* ---------- Overlay ---------- */
+      .mega-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(4px);
+        z-index: 40;
+        display: none;
+      }
+
+      .mega-overlay.open {
+        display: block;
+      }
+
+      /* ---------- Mobile menu ---------- */
+      .mobile-menu {
+        position: fixed;
+        inset: 0;
+        background: #fff;
+        z-index: 100;
+        overflow-y: auto;
+        display: none;
+      }
+
+      .mobile-menu.open {
+        display: block;
+      }
+
+      .mobile-menu-header {
+        position: sticky;
+        top: 0;
+        background: #000;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 1rem 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 10;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      }
+
+      .mobile-menu-header img {
+        height: 3rem;
+        width: auto;
+        object-fit: contain;
+      }
+
+      .mobile-close-btn {
+        color: #fff;
+        font-size: 2.5rem !important;
+        line-height: 1;
+        font-weight: 300;
+        padding: 0;
+      }
+
+      .mobile-menu-body {
+        padding: 1.25rem;
+        padding-bottom: 5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .mobile-link {
+        display: block;
+        padding: 0.75rem 0;
+        font-size: 18px;
+        font-weight: 600;
+        color: #111827;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .mobile-link i {
+        color: #ecae17;
+        margin-right: 0.75rem;
+        width: 1.5rem;
+        text-align: center;
+      }
+
+      /* Mobile submenu */
+      .mobile-submenu-wrap {
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 0.5rem;
+      }
+
+      .mobile-submenu-toggle {
+        padding: 0.75rem 0;
+        font-size: 18px;
+        font-weight: 600;
+        color: #111827;
+        width: 100%;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .mobile-submenu-toggle i.fa-graduation-cap {
+        color: #ecae17;
+        margin-right: 0.75rem;
+      }
+
+      .mobile-submenu-chevron {
+        color: #9ca3af;
+        transition: transform 0.2s ease;
+        margin-left: 1rem;
+      }
+
+      .mobile-submenu-chevron.rotate-180 {
+        transform: rotate(180deg);
+      }
+
+      .mobile-submenu-content {
+        padding-left: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+        display: none;
+      }
+
+      .mobile-submenu-content.open {
+        display: flex;
+      }
+
+      .mobile-course-link {
+        display: flex;
+        gap: 0.75rem;
+        padding: 0.5rem 0;
+        align-items: center;
+      }
+
+      .mobile-course-icon {
+        width: 40px;
+        height: 40px;
+        background: #eff6ff;
+        border-radius: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .mobile-course-icon i {
+        color: #2563eb;
+      }
+
+      .mobile-course-text .course-name {
+        font-weight: 600;
+        color: #111827;
+        font-size: 13px;
+        line-height: 1.25;
+      }
+
+      .mobile-course-text .course-type {
+        font-size: 10px;
+        color: #2563eb;
+        font-weight: 500;
+      }
+
+      .mobile-join-wrap {
+        padding-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .btn-mobile-join {
+        display: block;
+        width: 100%;
+        padding: 0.875rem 0;
+        background: #ecae17;
+        color: #000;
+        text-align: center;
+        border-radius: 0.375rem;
+        font-weight: 700;
+      }
+
+      .mobile-social-wrap {
+        padding-top: 2rem;
+        border-top: 1px solid #e5e7eb;
+        margin-top: 1rem;
+      }
+
+      .mobile-social-label {
+        color: #9ca3af;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        text-align: center;
+      }
+
+      .mobile-social-icons {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.25rem;
+      }
+
+      .mobile-social-icon {
+        width: 44px;
+        height: 44px;
+        background: #f3f4f6;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ecae17;
+        font-size: 1.25rem;
+        transition: all 0.2s ease;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      }
+
+      .mobile-social-icon:hover {
+        background: #ecae17;
+        color: #fff;
+      }
+
+      /* ---------- Gold accent ---------- */
+      .accent-gold {
+        color: #ecae17;
+      }
+      .bg-accent-gold {
+        background-color: #ecae17;
+      }
+      .border-accent-gold {
+        border-color: #ecae17;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="header-wrapper">
+      <!-- ================= HEADER ================= -->
+      <header id="siteHeader" class="sticky-header">
+        <div class="header-inner">
+          <div class="header-bar">
+            <!-- Logo -->
+            <div class="logo-wrap">
+              <a href="index.html" class="logo-link">
+                <img
+                  src="Photos/rajesh-logo.png"
+                  alt="Rajesh Academy"
+                  class="custom-logo"
+                  onerror="
+                    this.src = 'https://placehold.co/100x40?text=FX';
+                    this.onerror = null;
+                  "
+                />
+              </a>
+            </div>
+
+            <!-- Right side -->
+            <div class="header-right">
+              <!-- Desktop nav -->
+              <nav class="desktop-nav" id="desktopNav">
+                <ul class="nav-list">
+                  <li><a href="index.html" class="nav-link">Home</a></li>
+                  <li><a href="About.html" class="nav-link">About Us</a></li>
+
+                  <!-- ===== Our Courses Mega Dropdown ===== -->
+                  <li class="mega-parent" id="megaParent">
+                    <button type="button" class="nav-link" id="megaToggle">
+                      Our Courses
+                      <i
+                        class="fas fa-chevron-down nav-chevron"
+                        id="megaChevron"
+                      ></i>
+                    </button>
+
+                    <div class="mega-panel" id="megaPanel">
+                      <div class="mega-grid">
+                        <!-- Left: course list -->
+                        <div>
+                          <h4 class="mega-heading">
+                            <i class="fas fa-graduation-cap"></i>
+                            All Courses
+                          </h4>
+                          <div class="course-list">
+                            <!-- Course 1 -->
+                            <a
+                              href="Course1.html"
+                              class="course-item"
+                              data-course="tech"
+                            >
+                              <div class="course-icon">
+                                <i class="fas fa-chart-bar"></i>
+                              </div>
+                              <div>
+                                <h5>
+                                  Complete Technical Analysis + SMC
+                                  <span class="tag-blue"
+                                    >(Online Interactive)</span
+                                  >
+                                </h5>
+                                <p>
+                                  Master technical analysis with smart money
+                                  concepts
+                                </p>
+                              </div>
+                            </a>
+                            <!-- Course 2 -->
+                            <a
+                              href="Course2.html#Recording"
+                              class="course-item"
+                              data-course="cryptoRec"
+                            >
+                              <div class="course-icon">
+                                <i class="fab fa-bitcoin"></i>
+                              </div>
+                              <div>
+                                <h5>
+                                  Crypto &amp; Commodities Trading
+                                  <span class="tag-blue"
+                                    >(Class Recordings)</span
+                                  >
+                                </h5>
+                                <p>
+                                  Learn crypto and commodities trading at your
+                                  pace
+                                </p>
+                              </div>
+                            </a>
+                            <!-- Course 3 -->
+                            <a
+                              href="Course2.html"
+                              class="course-item"
+                              data-course="cryptoLive"
+                            >
+                              <div class="course-icon">
+                                <i class="fas fa-coins"></i>
+                              </div>
+                              <div>
+                                <h5>
+                                  Crypto &amp; Commodities Trading
+                                  <span class="tag-blue"
+                                    >(Online Interactive)</span
+                                  >
+                                </h5>
+                                <p>Live interactive sessions with experts</p>
+                              </div>
+                            </a>
+                            <!-- Course 4 -->
+                            <a
+                              href="Course3.html#Recording"
+                              class="course-item"
+                              data-course="optionsRec"
+                            >
+                              <div class="course-icon">
+                                <i class="fas fa-shield-alt"></i>
+                              </div>
+                              <div>
+                                <h5>
+                                  Options Trading &amp; Unique Hedging
+                                  Strategies
+                                  <span class="tag-blue"
+                                    >(Class Recordings)</span
+                                  >
+                                </h5>
+                                <p>
+                                  Advanced options strategies and hedging
+                                  techniques
+                                </p>
+                              </div>
+                            </a>
+                            <!-- Course 5 -->
+                            <a
+                              href="Course3.html"
+                              class="course-item"
+                              data-course="optionsLive"
+                            >
+                              <div class="course-icon">
+                                <i class="fas fa-chart-pie"></i>
+                              </div>
+                              <div>
+                                <h5>
+                                  Options Trading &amp; Unique Hedging
+                                  Strategies
+                                  <span class="tag-blue"
+                                    >(Online Interactive)</span
+                                  >
+                                </h5>
+                                <p>Live interactive options trading mastery</p>
+                              </div>
+                            </a>
+                            <!-- Course 6 -->
+                            <a
+                              href="Course3.html"
+                              class="course-item"
+                              data-course="priceAction"
+                            >
+                              <div class="course-icon">
+                                <i class="fa-brands fa-skyatlas"></i>
+                              </div>
+                              <div>
+                                <h5>
+                                  Price Action + Smart Money Concepts
+                                  <span class="tag-blue"
+                                    >(Class Recordings)</span
+                                  >
+                                </h5>
+                                <p>Decode price action with SMC methodology</p>
+                              </div>
+                            </a>
+                            <!-- Course 7 -->
+                            <a
+                              href="Course4.html"
+                              class="course-item"
+                              data-course="python"
+                            >
+                              <div class="course-icon">
+                                <i class="fab fa-python"></i>
+                              </div>
+                              <div>
+                                <h5>Python Based Algo Trading Setup</h5>
+                                <p>
+                                  Build and deploy automated trading systems
+                                </p>
+                              </div>
+                            </a>
+                          </div>
+                        </div>
+
+                        <!-- Right: course preview -->
+                        <div class="course-preview-panel">
+                          <img id="previewImg" src="" alt="Course preview" />
+                          <span class="course-preview-badge">FEATURED</span>
+                          <h4
+                            class="course-preview-title"
+                            id="previewTitle"
+                          ></h4>
+                          <p class="course-preview-desc" id="previewDesc"></p>
+                          <div class="course-preview-meta">
+                            <i class="fas fa-play-circle"></i>
+                            <span id="previewMeta"></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+
+                  <li>
+                    <a href="Payment.html" class="nav-link">Payment Mode</a>
+                  </li>
+
+                  <li>
+                    <a href="Contact.html" class="nav-link">Contact Us</a>
+                  </li>
+                </ul>
+              </nav>
+
+              <!-- Join Us (desktop) -->
+              <a href="FreeWebinar.html" class="btn-join">Free Webinar</a>
+
+              <!-- Hamburger (mobile) -->
+              <div class="hamburger-wrap">
+                <button
+                  type="button"
+                  class="mobile-hamburger"
+                  id="hamburgerBtn"
+                  aria-label="Open menu"
+                >
+                  <i class="fas fa-bars"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Overlay -->
+      <div class="mega-overlay" id="megaOverlay"></div>
+
+      <!-- ================= MOBILE MENU ================= -->
+      <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+          <img
+            src="Photos/rajesh-logo.png"
+            alt="Rajesh Academy"
+            onerror="
+              this.src = 'https://placehold.co/100x40?text=FX';
+              this.onerror = null;
+            "
+          />
+          <button
+            type="button"
+            class="mobile-close-btn"
+            id="mobileCloseBtn"
+            aria-label="Close menu"
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="mobile-menu-body">
+          <a href="index.html" class="mobile-link">
+            <i class="fas fa-home"></i>Home
+          </a>
+          <a href="About.html" class="mobile-link">
+            <i class="fas fa-users"></i>About Us
+          </a>
+
+          <!-- Mobile Courses submenu -->
+          <div class="mobile-submenu-wrap">
+            <button
+              type="button"
+              class="mobile-submenu-toggle"
+              id="mobileSubmenuToggle"
+            >
+              <span> <i class="fas fa-graduation-cap"></i>Our Courses </span>
+              <i
+                class="fas fa-chevron-down mobile-submenu-chevron"
+                id="mobileSubmenuChevron"
+              ></i>
+            </button>
+
+            <div class="mobile-submenu-content" id="mobileSubmenuContent">
+              <a href="Course1.html" class="mobile-course-link">
+                <div class="mobile-course-icon">
+                  <i class="fas fa-chart-bar"></i>
+                </div>
+                <div class="mobile-course-text">
+                  <div class="course-name">
+                    Complete Technical Analysis + SMC
+                  </div>
+                  <div class="course-type">Online Interactive</div>
+                </div>
+              </a>
+              <a href="Course2.html#Recording" class="mobile-course-link">
+                <div class="mobile-course-icon">
+                  <i class="fab fa-bitcoin"></i>
+                </div>
+                <div class="mobile-course-text">
+                  <div class="course-name">
+                    Crypto &amp; Commodities Trading
+                  </div>
+                  <div class="course-type">Class Recordings</div>
+                </div>
+              </a>
+              <a href="Course2.html" class="mobile-course-link">
+                <div class="mobile-course-icon">
+                  <i class="fas fa-coins"></i>
+                </div>
+                <div class="mobile-course-text">
+                  <div class="course-name">
+                    Crypto &amp; Commodities Trading
+                  </div>
+                  <div class="course-type">Online Interactive</div>
+                </div>
+              </a>
+              <a href="Course3.html#Recording" class="mobile-course-link">
+                <div class="mobile-course-icon">
+                  <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="mobile-course-text">
+                  <div class="course-name">
+                    Options Trading &amp; Unique Hedging Strategies
+                  </div>
+                  <div class="course-type">Class Recordings</div>
+                </div>
+              </a>
+              <a href="Course3.html" class="mobile-course-link">
+                <div class="mobile-course-icon">
+                  <i class="fas fa-chart-pie"></i>
+                </div>
+                <div class="mobile-course-text">
+                  <div class="course-name">
+                    Options Trading &amp; Unique Hedging Strategies
+                  </div>
+                  <div class="course-type">Online Interactive</div>
+                </div>
+              </a>
+              <a href="Course3.html" class="mobile-course-link">
+                <div class="mobile-course-icon">
+                  <i class="fas fa-candlestick-chart"></i>
+                </div>
+                <div class="mobile-course-text">
+                  <div class="course-name">
+                    Price Action + Smart Money Concepts
+                  </div>
+                  <div class="course-type">Class Recordings</div>
+                </div>
+              </a>
+              <a href="Course4.html" class="mobile-course-link">
+                <div class="mobile-course-icon">
+                  <i class="fab fa-python"></i>
+                </div>
+                <div class="mobile-course-text">
+                  <div class="course-name">Python Based Algo Trading Setup</div>
+                  <div class="course-type">Full Course</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <a href="Gallery.html" class="mobile-link">
+            <i class="fas fa-images"></i>Gallery
+          </a>
+          <a href="Testimonial.html" class="mobile-link">
+            <i class="fas fa-star"></i>Testimonial
+          </a>
+          <a href="Payment-Mode.html" class="mobile-link">
+            <i class="fas fa-credit-card"></i>Payment Mode
+          </a>
+          <a href="FAQ.html" class="mobile-link">
+            <i class="fas fa-question-circle"></i>FAQ
+          </a>
+          <a href="Webinar.html" class="mobile-link">
+            <i class="fas fa-video"></i>Webinar
+          </a>
+          <a href="Contact.html" class="mobile-link">
+            <i class="fas fa-envelope"></i>Contact Us
+          </a>
+
+          <div class="mobile-join-wrap">
+            <a href="https://t.me/EduStocksFx" class="btn-mobile-join"
+              >Join Us</a
+            >
+          </div>
+
+          <div class="mobile-social-wrap">
+            <p class="mobile-social-label">Follow Us</p>
+            <div class="mobile-social-icons">
+              <a
+                href="https://www.facebook.com/share/1CzT2inMuJ/"
+                class="mobile-social-icon"
+                aria-label="Facebook"
+              >
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" class="mobile-social-icon" aria-label="YouTube">
+                <i class="fab fa-youtube"></i>
+              </a>
+              <a
+                href="https://www.instagram.com/edustocksfx?igsh=bGlhZzd2MW5nZGFz"
+                class="mobile-social-icon"
+                aria-label="Instagram"
+              >
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a
+                href="https://t.me/edustockx"
+                class="mobile-social-icon"
+                aria-label="Telegram"
+              >
+                <i class="fab fa-telegram-plane"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // ---------- DOM refs ----------
+        var header = document.getElementById("siteHeader");
+        var megaParent = document.getElementById("megaParent");
+        var megaToggle = document.getElementById("megaToggle");
+        var megaChevron = document.getElementById("megaChevron");
+        var megaPanel = document.getElementById("megaPanel");
+        var megaOverlay = document.getElementById("megaOverlay");
+
+        var hamburgerBtn = document.getElementById("hamburgerBtn");
+        var mobileMenu = document.getElementById("mobileMenu");
+        var mobileCloseBtn = document.getElementById("mobileCloseBtn");
+        var mobileSubmenuToggle = document.getElementById(
+          "mobileSubmenuToggle",
+        );
+        var mobileSubmenuChevron = document.getElementById(
+          "mobileSubmenuChevron",
+        );
+        var mobileSubmenuContent = document.getElementById(
+          "mobileSubmenuContent",
+        );
+
+        var previewImg = document.getElementById("previewImg");
+        var previewTitle = document.getElementById("previewTitle");
+        var previewDesc = document.getElementById("previewDesc");
+        var previewMeta = document.getElementById("previewMeta");
+
+        // ---------- Course preview data ----------
+        var courseData = {
+          tech: {
+            img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&auto=format&fit=crop&q=60",
+            title: "Complete Technical Analysis + SMC",
+            desc: "Master technical analysis with smart money concepts in this online interactive course.",
+            meta: "Online Interactive",
+          },
+          cryptoRec: {
+            img: "https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=600&auto=format&fit=crop&q=60",
+            title: "Crypto & Commodities Trading",
+            desc: "Learn crypto and commodities trading at your own pace with recorded classes.",
+            meta: "Class Recordings",
+          },
+          cryptoLive: {
+            img: "https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=600&auto=format&fit=crop&q=60",
+            title: "Crypto & Commodities Trading",
+            desc: "Live interactive sessions with experts to trade crypto and commodities.",
+            meta: "Online Interactive",
+          },
+          optionsRec: {
+            img: "https://images.unsplash.com/photo-1633158829875-e5316a358c6f?w=600&auto=format&fit=crop&q=60",
+            title: "Options Trading & Unique Hedging Strategies",
+            desc: "Advanced options strategies and hedging techniques in recorded format.",
+            meta: "Class Recordings",
+          },
+          optionsLive: {
+            img: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=600&auto=format&fit=crop&q=60",
+            title: "Options Trading & Unique Hedging Strategies",
+            desc: "Live interactive options trading mastery with hedging strategies.",
+            meta: "Online Interactive",
+          },
+          priceAction: {
+            img: "https://images.unsplash.com/photo-1535320903710-d993d3d77d29?w=600&auto=format&fit=crop&q=60",
+            title: "Price Action + Smart Money Concepts",
+            desc: "Decode price action with SMC methodology through recorded classes.",
+            meta: "Class Recordings",
+          },
+          python: {
+            img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format&fit=crop&q=60",
+            title: "Python Based Algo Trading Setup",
+            desc: "Build and deploy automated trading systems using Python.",
+            meta: "Full Course",
+          },
+        };
+
+        // ---------- State ----------
+        var megaOpen = false;
+        var closeTimeout = null;
+        var mobileOpen = false;
+        var mobileSubmenuOpen = false;
+
+        // ---------- Header scroll ----------
+        function onScroll() {
+          if (window.scrollY > 20) {
+            header.classList.add("header-scrolled");
+          } else {
+            header.classList.remove("header-scrolled");
+          }
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        // ---------- Course preview ----------
+        function setCoursePreview(key) {
+          var data = courseData[key] || courseData.tech;
+          previewImg.src = data.img;
+          previewImg.alt = data.title;
+          previewTitle.textContent = data.title;
+          previewDesc.textContent = data.desc;
+          previewMeta.textContent = data.meta;
+        }
+
+        // Attach hover listeners to course items
+        var courseItems = megaPanel.querySelectorAll(".course-item");
+        courseItems.forEach(function (item) {
+          item.addEventListener("mouseenter", function () {
+            var key = item.getAttribute("data-course");
+            if (key) setCoursePreview(key);
+          });
+        });
+
+        // Initialize preview with first course
+        setCoursePreview("tech");
+
+        // ---------- Mega menu ----------
+        function openMega() {
+          cancelClose();
+          megaOpen = true;
+          megaPanel.classList.add("open");
+          megaOverlay.classList.add("open");
+          megaChevron.classList.add("rotate-180");
+          megaToggle.classList.add("active-mega");
+        }
+
+        function closeMega() {
+          megaOpen = false;
+          megaPanel.classList.remove("open");
+          megaOverlay.classList.remove("open");
+          megaChevron.classList.remove("rotate-180");
+          megaToggle.classList.remove("active-mega");
+        }
+
+        function closeMegaDelayed() {
+          closeTimeout = setTimeout(function () {
+            if (megaOpen) {
+              closeMega();
+            }
+          }, 100);
+        }
+
+        function cancelClose() {
+          if (closeTimeout) {
+            clearTimeout(closeTimeout);
+            closeTimeout = null;
+          }
+        }
+
+        // Toggle on click (for touch/accessibility)
+        megaToggle.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (megaOpen) {
+            closeMega();
+          } else {
+            openMega();
+          }
+        });
+
+        // Hover open / delayed close
+        megaParent.addEventListener("mouseenter", openMega);
+        megaParent.addEventListener("mouseleave", closeMegaDelayed);
+
+        // Keep open when hovering the panel itself
+        megaPanel.addEventListener("mouseenter", cancelClose);
+        megaPanel.addEventListener("mouseleave", closeMegaDelayed);
+
+        // Close on overlay click
+        megaOverlay.addEventListener("click", function () {
+          closeMega();
+        });
+
+        // Close on Escape
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            if (megaOpen) closeMega();
+            if (mobileOpen) closeMobile();
+          }
+        });
+
+        // Close on outside click
+        document.addEventListener("click", function (e) {
+          if (megaOpen && !megaParent.contains(e.target)) {
+            closeMega();
+          }
+        });
+
+        // Prevent panel clicks from bubbling to document
+        megaPanel.addEventListener("click", function (e) {
+          e.stopPropagation();
+        });
+
+        // ---------- Mobile menu ----------
+        function openMobile() {
+          mobileOpen = true;
+          mobileMenu.classList.add("open");
+          document.body.style.overflow = "hidden";
+          document.body.style.position = "fixed";
+          document.body.style.width = "100%";
+        }
+
+        function closeMobile() {
+          mobileOpen = false;
+          mobileMenu.classList.remove("open");
+          document.body.style.overflow = "";
+          document.body.style.position = "";
+          document.body.style.width = "";
+        }
+
+        hamburgerBtn.addEventListener("click", openMobile);
+        mobileCloseBtn.addEventListener("click", closeMobile);
+
+        // Close when clicking the backdrop (outside the body content)
+        mobileMenu.addEventListener("click", function (e) {
+          if (e.target === mobileMenu) closeMobile();
+        });
+
+        // ---------- Mobile submenu ----------
+        mobileSubmenuToggle.addEventListener("click", function () {
+          mobileSubmenuOpen = !mobileSubmenuOpen;
+          mobileSubmenuContent.classList.toggle("open", mobileSubmenuOpen);
+          mobileSubmenuChevron.classList.toggle(
+            "rotate-180",
+            mobileSubmenuOpen,
+          );
+        });
+
+        // ---------- Cleanup on page unload (optional, good practice) ----------
+        window.addEventListener("beforeunload", function () {
+          if (closeTimeout) clearTimeout(closeTimeout);
+        });
+
+        // Re-evaluate on window resize (close mobile menu if going desktop)
+        window.addEventListener("resize", function () {
+          if (window.innerWidth >= 1024 && mobileOpen) {
+            closeMobile();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

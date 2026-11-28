@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rajesh Academy – Footer</title>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <!-- Poppins font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* =========================
+       RESET / BASE
+    ========================= */
+      * {
+        box-sizing: border-box;
+      }
+
+      .body-footer {
+        margin: 0;
+        /* min-height: 100vh; */
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end; /* push footer to bottom for demo */
+        font-family: "Poppins", sans-serif;
+        background: #f2f4f8;
+      }
+
+      /* =========================
+       FOOTER BASE
+    ========================= */
+      .fin-footer {
+        position: relative;
+        width: 100%;
+        background: linear-gradient(90deg, rgb(0 14 36), rgb(0 0 0));
+        color: #ffffff;
+        font-family: "Poppins", sans-serif;
+        overflow: hidden;
+      }
+
+      .fin-footer-container {
+        max-width: 1325px;
+        width: calc(100% - 80px);
+        margin: auto;
+        padding: 55px 0 55px;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* =========================
+       TOP BRAND SECTION
+    ========================= */
+      .fin-brand-row {
+        display: grid;
+        grid-template-columns: 240px 1fr 280px;
+        align-items: center;
+        gap: 35px;
+        padding-bottom: 42px;
+      }
+
+      /* LOGO */
+      .fin-footer-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 75px;
+        border-right: 1px solid rgba(255, 255, 255, 0.25);
+        padding-right: 25px;
+      }
+
+      .fin-footer-logo img {
+        width: 200px;
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+      }
+
+      /* BRAND TEXT */
+      .fin-brand-content {
+        padding-right: 40px;
+      }
+
+      .fin-brand-content h2 {
+        margin: 0 0 6px;
+        font-size: 24px;
+        line-height: 1.25;
+        font-weight: 600;
+        color: #ffffff;
+      }
+
+      .fin-brand-content h2 span {
+        color: #09c8ec;
+      }
+
+      .fin-brand-content p {
+        margin: 0;
+        max-width: 780px;
+        font-size: 14px;
+        line-height: 1.65;
+        color: #d5dce8;
+      }
+
+      /* SOCIAL SECTION */
+      .fin-follow-block {
+        height: 75px;
+        border-left: 1px solid rgba(255, 255, 255, 0.25);
+        padding-left: 35px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .fin-follow-block h3 {
+        margin: 0 0 12px;
+        font-size: 15px;
+        font-weight: 500;
+        text-transform: uppercase;
+        color: #ffffff;
+      }
+
+      .fin-socials {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .fin-socials a {
+        width: 39px;
+        height: 39px;
+        border: 1px solid rgba(9, 200, 236, 0.6);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-size: 15px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .fin-socials a:hover {
+        background: #09c8ec;
+        color: #030816;
+        transform: translateY(-4px);
+        box-shadow: 0 0 20px rgba(9, 200, 236, 0.25);
+      }
+
+      /* =========================
+       MAIN DIVIDER
+    ========================= */
+      .fin-footer-divider {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(9, 200, 236, 0.7),
+          rgba(255, 255, 255, 0.18),
+          transparent
+        );
+      }
+
+      /* =========================
+       FOOTER MAIN COLUMNS
+       Centered, but content left-aligned
+    ========================= */
+      .fin-footer-main {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 120px;
+        padding: 45px 0 0;
+        flex-wrap: wrap;
+      }
+
+      .fin-footer-column {
+        text-align: left;
+        min-width: 200px;
+      }
+
+      .fin-quick-links {
+        /* no extra padding needed */
+      }
+
+      .fin-courses {
+        /* keep consistent */
+      }
+
+      .fin-get-started {
+        /* keep consistent */
+      }
+
+      /* COLUMN HEADINGS */
+      .fin-footer-column h3 {
+        margin: 0 0 12px;
+        color: #ffffff;
+        font-size: 23px;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      /* CYAN HEADING LINE */
+      .fin-heading-line {
+        display: block;
+        width: 48px;
+        height: 3px;
+        background: #09c8ec;
+        margin-bottom: 19px;
+      }
+
+      /* LINKS */
+      .fin-footer-column ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .fin-footer-column ul li {
+        margin-bottom: 13px;
+      }
+
+      .fin-footer-column ul li a {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: #e0e5ed;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.5;
+        transition: color 0.3s ease;
+      }
+
+      /* CYAN CHEVRON */
+      .fin-footer-column ul li a span {
+        color: #09c8ec;
+        font-size: 21px;
+        font-weight: 500;
+        line-height: 1;
+        display: inline-block;
+        transition: transform 0.3s ease;
+      }
+
+      /* HOVER */
+      .fin-footer-column ul li a:hover {
+        color: #09c8ec;
+      }
+
+      .fin-footer-column ul li a:hover span {
+        transform: translateX(5px);
+      }
+
+      /* =========================
+       BOTTOM BAR
+    ========================= */
+      .fin-footer-bottom {
+        position: relative;
+        z-index: 3;
+        border-top: 1px solid rgba(255, 255, 255, 0.17);
+        background: rgba(3, 8, 22, 0.65);
+        padding: 18px 0;
+      }
+
+      .fin-footer-bottom-inner {
+        max-width: 1250px;
+        width: calc(100% - 80px);
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      /* BOTTOM TEXT */
+      .fin-copyright,
+      .fin-risk-disclaimer,
+      .fin-credit {
+        margin: 0;
+        color: #d4d9e4;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      .fin-copyright,
+      .fin-credit {
+        white-space: nowrap;
+      }
+
+      .fin-risk-disclaimer {
+        text-align: center;
+        flex: 1;
+        font-size: 10px;
+      }
+
+      /* SEPARATOR */
+      .fin-sep {
+        display: block;
+        width: 1px;
+        height: 24px;
+        background: rgba(255, 255, 255, 0.35);
+        flex-shrink: 0;
+      }
+
+      /* DEVELOPER CREDIT */
+      .fin-credit a {
+        color: #09c8ec;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 5px;
+        transition: color 0.3s ease;
+      }
+
+      .fin-credit a:hover {
+        color: #ffffff;
+      }
+
+      /* =========================
+       BACK TO TOP
+    ========================= */
+      .fin-back-top {
+        position: fixed;
+        right: 25px;
+        bottom: 25px;
+        width: 42px;
+        height: 42px;
+        background: #09c8ec;
+        color: #030816;
+        border: none;
+        border-radius: 50%;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 999;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(15px);
+        transition: all 0.3s ease;
+      }
+
+      .fin-back-top.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .fin-back-top:hover {
+        background: #ffffff;
+        transform: translateY(-4px);
+      }
+
+      /* =========================
+       RESPONSIVE
+    ========================= */
+      @media (max-width: 1300px) {
+        .fin-footer-container {
+          width: calc(100% - 70px);
+        }
+
+        .fin-brand-row {
+          grid-template-columns: 240px 1fr 280px;
+          gap: 30px;
+        }
+
+        .fin-footer-logo img {
+          width: 220px;
+        }
+
+        .fin-follow-block {
+          padding-left: 40px;
+        }
+
+        .fin-socials {
+          gap: 10px;
+        }
+
+        .fin-socials a {
+          width: 42px;
+          height: 42px;
+        }
+
+        .fin-footer-main {
+          gap: 90px;
+        }
+
+        .fin-footer-bottom-inner {
+          width: calc(100% - 70px);
+        }
+      }
+
+      @media (max-width: 1100px) {
+        .fin-footer-container {
+          padding: 50px 0 50px;
+        }
+
+        .fin-brand-row {
+          grid-template-columns: 200px 1fr;
+          gap: 28px;
+          padding-bottom: 35px;
+        }
+
+        .fin-footer-logo img {
+          width: 180px;
+        }
+
+        .fin-brand-content h2 {
+          font-size: 22px;
+        }
+
+        .fin-brand-content p {
+          font-size: 13px;
+        }
+
+        .fin-follow-block {
+          padding-left: 0;
+        }
+
+        .fin-footer-main {
+          gap: 70px;
+          padding: 40px 0 0;
+        }
+      }
+
+      @media (max-width: 1000px) {
+        .fin-brand-row {
+          grid-template-columns: 220px 1fr;
+          gap: 35px;
+        }
+
+        .fin-footer-logo {
+          border-right: none;
+          padding-right: 0;
+        }
+
+        .fin-brand-content {
+          padding-right: 0;
+        }
+
+        .fin-follow-block {
+          grid-column: 1 / -1;
+          border-left: none;
+          border-top: 1px solid rgba(255, 255, 255, 0.15);
+          padding: 25px 0 0;
+          height: auto;
+        }
+
+        .fin-footer-main {
+          gap: 50px 80px;
+        }
+
+        .fin-footer-bottom-inner {
+          flex-wrap: wrap;
+          justify-content: center;
+          text-align: center;
+        }
+
+        .fin-risk-disclaimer {
+          flex-basis: 100%;
+          order: 2;
+        }
+
+        .fin-copyright {
+          order: 1;
+        }
+
+        .fin-credit {
+          order: 3;
+        }
+
+        .fin-sep {
+          display: none;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .fin-footer-container {
+          width: calc(100% - 36px);
+          padding: 40px 0 40px;
+        }
+
+        .fin-brand-row {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 22px;
+          padding-bottom: 28px;
+        }
+
+        .fin-footer-logo {
+          height: auto;
+          justify-content: flex-start;
+        }
+
+        .fin-footer-logo img {
+          width: 170px;
+        }
+
+        .fin-brand-content h2 {
+          font-size: 21px;
+        }
+
+        .fin-brand-content p {
+          font-size: 13px;
+        }
+
+        .fin-follow-block {
+          width: 100%;
+          padding-top: 20px;
+        }
+
+        .fin-follow-block h3 {
+          font-size: 16px;
+        }
+
+        .fin-socials {
+          gap: 9px;
+          flex-wrap: wrap;
+        }
+
+        .fin-socials a {
+          width: 36px;
+          height: 36px;
+          font-size: 14px;
+        }
+
+        .fin-footer-main {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 32px;
+          padding: 28px 0 0;
+        }
+
+        .fin-footer-column h3 {
+          font-size: 20px;
+        }
+
+        .fin-heading-line {
+          width: 40px;
+          margin-bottom: 15px;
+        }
+
+        .fin-footer-column ul li {
+          margin-bottom: 11px;
+        }
+
+        .fin-footer-column ul li a {
+          font-size: 13px;
+        }
+
+        .fin-footer-bottom {
+          padding: 16px 0;
+        }
+
+        .fin-footer-bottom-inner {
+          width: calc(100% - 36px);
+          flex-direction: column;
+          gap: 8px;
+        }
+
+        .fin-copyright,
+        .fin-credit {
+          white-space: normal;
+          font-size: 11px;
+        }
+
+        .fin-risk-disclaimer {
+          font-size: 10px;
+          line-height: 1.6;
+        }
+
+        .fin-back-top {
+          width: 42px;
+          height: 42px;
+          right: 18px;
+          bottom: 18px;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .fin-socials {
+          gap: 8px;
+        }
+
+        .fin-socials a {
+          width: 38px;
+          height: 38px;
+        }
+
+        .fin-brand-content h2 {
+          font-size: 21px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="body-footer">
+      <footer class="fin-footer">
+        <div class="fin-footer-container">
+          <!-- TOP BRAND SECTION -->
+          <div class="fin-brand-row">
+            <!-- LOGO -->
+            <div class="fin-footer-logo">
+              <img src="Photos/rajesh-logo.png" alt="Rajesh Academy" />
+            </div>
+
+            <!-- BRAND CONTENT -->
+            <div class="fin-brand-content">
+              <h2>
+                Learn. Understand.
+                <span>Trade Smarter.</span>
+              </h2>
+
+              <p>
+                We help aspiring traders build market knowledge, develop
+                practical skills, and approach trading with confidence through
+                structured education and mentorship.
+              </p>
+            </div>
+
+            <!-- SOCIAL -->
+            <div class="fin-follow-block">
+              <h3>Follow Us</h3>
+
+              <div class="fin-socials">
+                <a
+                  href="https://www.youtube.com/@analyse_with_rajesh"
+                  aria-label="YouTube"
+                  target="_blank"
+                >
+                  <i class="fa-brands fa-youtube"></i>
+                </a>
+
+                <a
+                  href="https://www.facebook.com/RajeshAcademy.in/"
+                  aria-label="Facebook"
+                  target="_blank"
+                >
+                  <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+                <a
+                  href="https://www.instagram.com/analyse_with_rajesh/"
+                  aria-label="Instagram"
+                  target="_blank"
+                >
+                  <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a
+                  href="https://x.com/TheFunnyWorld0"
+                  aria-label="X"
+                  target="_blank"
+                >
+                  <i class="fa-brands fa-x-twitter"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- FOOTER DIVIDER -->
+          <div class="fin-footer-divider"></div>
+
+          <!-- FOOTER LINKS (centered container, left-aligned content) -->
+          <div class="fin-footer-main">
+            <!-- QUICK LINKS -->
+            <div class="fin-footer-column fin-quick-links">
+              <h3>Quick Links</h3>
+
+              <span class="fin-heading-line"></span>
+
+              <ul>
+                <li>
+                  <a href="index.html"><span>›</span>Home</a>
+                </li>
+                <li>
+                  <a href="About.html"><span>›</span>About Us</a>
+                </li>
+                <li>
+                  <a href="index.html#courses"><span>›</span>Our Courses</a>
+                </li>
+
+                <li>
+                  <a href="Contact.html#FAQ"><span>›</span>FAQs</a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- COURSES -->
+            <div class="fin-footer-column fin-courses">
+              <h3>Our Courses</h3>
+
+              <span class="fin-heading-line"></span>
+
+              <ul>
+                <li>
+                  <a href="Course1.html">
+                    <span>›</span>
+                    Complete Technical Analysis + SMC
+                  </a>
+                </li>
+
+                <li>
+                  <a href="Course2.html">
+                    <span>›</span>
+                    Crypto &amp; Commodities Trading
+                  </a>
+                </li>
+
+                <li>
+                  <a href="Course3.html">
+                    <span>›</span>
+                    Options Trading &amp; Unique Hedging Strategies
+                  </a>
+                </li>
+
+                <li>
+                  <a href="Course4.html">
+                    <span>›</span>
+                    Python Based Algo Trading Setup
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- GET STARTED -->
+            <div class="fin-footer-column fin-get-started">
+              <h3>Get Started</h3>
+
+              <span class="fin-heading-line"></span>
+
+              <ul>
+                <li>
+                  <a href="index.html#courses"><span>›</span>Explore Courses</a>
+                </li>
+                <li>
+                  <a href="FreeWebinar.html"><span>›</span>Free Live Webinar</a>
+                </li>
+                <li>
+                  <a href="Contact.html"><span>›</span>Contact Us</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM BAR -->
+        <div class="fin-footer-bottom">
+          <div class="fin-footer-bottom-inner">
+            <p class="fin-copyright">
+              © 2026 Rajesh Academy. All Rights Reserved.
+            </p>
+
+            <span class="fin-sep"></span>
+
+            <p class="fin-risk-disclaimer">
+              Trading involves risk. Educational content is provided for
+              learning purposes only and should not be considered financial
+              advice.
+            </p>
+
+            <span class="fin-sep"></span>
+
+            <p class="fin-credit">
+              designed &amp; developed by
+              <a href="https://skilled-va.com/" target="_blank"> Skilled Va </a>
+            </p>
+          </div>
+        </div>
+
+        <!-- BACK TO TOP -->
+        <button class="fin-back-top" id="finBackTop" aria-label="Back to top">
+          <i class="fa-solid fa-arrow-up"></i>
+        </button>
+      </footer>
+    </div>
+    <script>
+      const finBackTop = document.getElementById("finBackTop");
+
+      /* SHOW/HIDE BUTTON */
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 400) {
+          finBackTop.classList.add("show");
+        } else {
+          finBackTop.classList.remove("show");
+        }
+      });
+
+      /* SCROLL TO TOP */
+      finBackTop.addEventListener("click", function () {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      });
+    </script>
+  </body>
+</html>

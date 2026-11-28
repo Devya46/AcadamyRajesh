@@ -1,750 +1,1714 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Explore Courses · Rajesh Academy</title>
-
-    <!-- fonts & icons -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    />
-
-    <style>
-      /* ----- reset & base ----- */
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      body {
-        font-family:
-          "Inter",
-          system-ui,
-          -apple-system,
-          sans-serif;
-        background: #ffffff;
-        color: #171923;
-        line-height: 1.5;
-      }
-
-      /* ----- main section ----- */
-      .courses-section {
-        width: 100%;
-        padding: 4.5rem 1.25rem 5rem;
-        background: #ffffff;
-      }
-
-      .courses-container {
-        max-width: 1150px;
-        width: 100%;
-        margin: 0 auto;
-      }
-
-      /* ----- heading ----- */
-      .courses-heading {
-        text-align: center;
-        margin-bottom: 2.75rem;
-      }
-
-      .courses-eyebrow {
-        display: block;
-        color: #ff781c;
-        font-size: 0.9rem;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        margin-bottom: 0.25rem;
-      }
-
-      .courses-title {
-        font-size: 2.6rem;
-        font-weight: 700;
-        line-height: 1.25;
-        letter-spacing: -0.02em;
-        color: #171923;
-      }
-
-      /* ----- grid ----- */
-      .courses-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        column-gap: 1.5rem;
-        row-gap: 2.75rem;
-      }
-
-      /* ----- card ----- */
-      .course-card {
-        position: relative;
-        overflow: visible;
-        min-width: 0;
-        background: #fcfcfd;
-        border: 1px solid #e2e5ea;
-        border-radius: 8px;
-        display: flex;
-        flex-direction: column;
-        transition:
-          box-shadow 0.25s ease,
-          transform 0.25s ease,
-          border-color 0.25s ease;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
-      }
-
-      .course-card:hover {
-        box-shadow: 0 20px 32px -8px rgba(0, 0, 0, 0.12);
-        transform: translateY(-4px);
-        border-color: #d0d5dd;
-        z-index: 100;
-      }
-
-      /* ----- image ----- */
-      .course-image-wrapper {
-        position: relative;
-        width: 100%;
-        height: 170px;
-        overflow: hidden;
-        background: #f1f3f7;
-        border-radius: 8px 8px 0 0;
-      }
-
-      .course-image {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.4s ease;
-      }
-
-      .course-card:hover .course-image {
-        transform: scale(1.04);
-      }
-
-      /* ----- badges ----- */
-      .course-badge {
-        position: absolute;
-        top: 0.85rem;
-        right: 0.85rem;
-        padding: 0.3rem 0.9rem;
-        color: #ffffff;
-        font-size: 0.7rem;
-        font-weight: 600;
-        letter-spacing: 0.03em;
-        border-radius: 8px;
-        text-transform: uppercase;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      }
-
-      .course-badge.new {
-        background: #16bd85;
-      }
-
-      .course-badge.special {
-        background: #f5a623;
-      }
-
-      /* ----- card content ----- */
-      .course-content {
-        padding: 1.3rem 1.3rem 1.1rem;
-        display: flex;
-        flex-direction: column;
-        flex: 1;
-      }
-
-      .course-category {
-        color: #8a8d96;
-        font-size: 0.75rem;
-        font-weight: 600;
-        letter-spacing: 0.03em;
-        text-transform: uppercase;
-        margin-bottom: 0.65rem;
-      }
-
-      .course-name {
-        color: #0f1522;
-        font-size: 1.05rem;
-        font-weight: 600;
-        line-height: 1.45;
-        min-height: 3.3rem;
-        margin-bottom: 1rem;
-      }
-
-      .course-divider {
-        width: 100%;
-        height: 1px;
-        background: #edf0f4;
-        margin-bottom: 1rem;
-      }
-
-      /* ----- card footer ----- */
-      .course-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-        margin-top: auto;
-        min-height: 2.2rem;
-      }
-
-      .course-duration {
-        display: flex;
-        align-items: center;
-        gap: 0.45rem;
-        color: #6b7280;
-        font-size: 0.8rem;
-        font-weight: 500;
-        white-space: nowrap;
-      }
-
-      .course-duration i {
-        font-size: 0.8rem;
-        color: #5f6b7a;
-      }
-
-      .course-pricing {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        justify-content: center;
-        gap: 0.1rem;
-      }
-
-      .course-price {
-        font-size: 1.15rem;
-        color: #1f2937;
-        font-weight: 700;
-        white-space: nowrap;
-      }
-
-      /* ----- floating popup (clean & compact) ----- */
-      .course-hover-info {
-        position: absolute;
-        width: 380px;
-        max-width: min(375px, 88vw);
-        top: 50%;
-        left: 50%;
-        z-index: 110;
-
-        background: #ffffff;
-        padding: 1.5rem 1.6rem 1.4rem;
-        border: 1px solid #eef1f5;
-        border-radius: 8px;
-
-        box-shadow:
-          0 24px 48px -12px rgba(0, 0, 0, 0.25),
-          0 4px 12px rgba(0, 0, 0, 0.05);
-
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-
-        transform: translate(-50%, -48%) scale(0.97);
-        transition:
-          opacity 0.2s ease,
-          transform 0.2s ease,
-          visibility 0.2s ease;
-      }
-
-      .course-card:hover .course-hover-info,
-      .course-card:focus-within .course-hover-info {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: translate(-50%, -50%) scale(1);
-      }
-
-      /* ----- brand ----- */
-      .hover-academy {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        margin-bottom: 0.7rem;
-        font-size: 0.9rem;
-        font-weight: 600;
-        color: #4d5868;
-      }
-
-      .hover-academy i {
-        color: #ff781c;
-        font-size: 1.1rem;
-      }
-
-      /* ----- popup title ----- */
-      .course-hover-info h3 {
-        font-size: 1.1rem;
-        font-weight: 600;
-        line-height: 1.4;
-        color: #171923;
-        margin-bottom: 0.9rem;
-      }
-
-      /* ----- popup description ----- */
-      .course-hover-info p {
-        font-size: 0.8rem;
-        line-height: 1.6;
-        color: #636f7e;
-        margin-bottom: 1rem;
-
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
-
-      /* ----- popup meta row ----- */
-      .course-hover-details {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.65rem 1.2rem;
-        margin-bottom: 1.4rem;
-      }
-
-      .course-hover-detail {
-        display: flex;
-        align-items: center;
-        gap: 0.35rem;
-        white-space: nowrap;
-      }
-
-      .course-hover-detail i {
-        color: #3b4a5e;
-        font-size: 0.85rem;
-      }
-
-      .course-hover-detail span {
-        font-size: 0.75rem;
-        font-weight: 500;
-        color: #3b4a5e;
-      }
-
-      /* ----- preview button ----- */
-      .course-preview-btn {
-        width: 100%;
-        min-height: 2.8rem;
-        border: none;
-        background: #ff781c;
-        color: #ffffff;
-        border-radius: 8px;
-
-        font-family: inherit;
-        font-size: 0.8rem;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-        cursor: pointer;
-
-        transition:
-          background 0.2s ease,
-          transform 0.1s ease;
-        box-shadow: 0 4px 10px rgba(255, 120, 28, 0.2);
-      }
-
-      .course-preview-btn:hover {
-        background: #e9670c;
-      }
-
-      .course-preview-btn:active {
-        transform: scale(0.98);
-      }
-
-      /* ----- popup bottom row ----- */
-      .course-hover-bottom {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-        margin-top: 1.1rem;
-      }
-
-      .hover-wishlist {
-        display: flex;
-        align-items: center;
-        gap: 0.4rem;
-        color: #848d9c;
-        font-size: 0.75rem;
-        font-weight: 500;
-      }
-
-      .hover-wishlist i {
-        font-size: 0.9rem;
-        color: #ff781c;
-      }
-
-      .hover-price {
-        font-size: 1rem;
-        font-weight: 700;
-        color: #1f2a3a;
-        white-space: nowrap;
-      }
-
-      .hover-old-price {
-        color: #a5a5a5;
-        font-size: 0.75rem;
-        text-decoration: line-through;
-        margin-right: 0.3rem;
-      }
-
-      /* ----- responsive ----- */
-      @media (max-width: 900px) {
-        .courses-container {
-          max-width: 700px;
-        }
-
-        .courses-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          row-gap: 2rem;
-        }
-
-        .courses-title {
-          font-size: 2.1rem;
-        }
-
-        .course-hover-info {
-          width: 340px;
-          padding: 1.3rem 1.3rem 1.2rem;
-        }
-      }
-
-      @media (max-width: 600px) {
-        .course-hover-info {
-          width: 300px;
-          padding: 1.2rem 1.1rem 1.1rem;
-        }
-
-        .course-hover-info h3 {
-          font-size: 0.95rem;
-        }
-
-        .course-hover-info p {
-          font-size: 0.75rem;
-          -webkit-line-clamp: 3;
-        }
-
-        .course-hover-details {
-          gap: 0.5rem 1rem;
-          margin-bottom: 1.1rem;
-        }
-
-        .course-preview-btn {
-          min-height: 2.5rem;
-          font-size: 0.75rem;
-        }
-      }
-
-      @media (max-width: 560px) {
-        .courses-section {
-          padding: 2rem 1rem 3rem;
-        }
-
-        .courses-heading {
-          margin-bottom: 2rem;
-        }
-
-        .courses-eyebrow {
-          font-size: 0.75rem;
-        }
-
-        .courses-title {
-          font-size: 1.8rem;
-        }
-
-        .courses-grid {
-          grid-template-columns: 1fr;
-          gap: 1.75rem;
-          max-width: 400px;
-          margin: 0 auto;
-        }
-
-        .course-image-wrapper {
-          height: 190px;
-        }
-
-        .course-content {
-          padding: 1.1rem 1.1rem 1rem;
-        }
-
-        .course-name {
-          font-size: 1rem;
-          min-height: auto;
-        }
-
-        .course-price {
-          font-size: 1.05rem;
-        }
-      }
-
-      @media (min-width: 561px) and (max-width: 700px) {
-        .course-image-wrapper {
-          height: 140px;
-        }
-
-        .course-content {
-          padding: 1rem 1rem 0.9rem;
-        }
-
-        .course-name {
-          font-size: 0.9rem;
-          min-height: 2.8rem;
-        }
-
-        .course-price {
-          font-size: 1rem;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-    <section class="courses-section" id="courses">
-      <div class="courses-container">
-        <!-- heading -->
-        <div class="courses-heading">
-          <span class="courses-eyebrow"> Checkout New List </span>
-          <h2 class="courses-title">Explore Courses</h2>
+<!-- RAJESH ACADEMY - CONTACT US PAGE -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+/>
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+  rel="stylesheet"
+/>
+
+<section class="ra-contact">
+  <!-- HERO -->
+  <div class="ra-hero">
+    <div class="ra-hero-content">
+      <span class="ra-eyebrow"
+        ><i class="fa-solid fa-circle"></i> CONTACT US</span
+      >
+      <h1>Let's Connect with<br />Rajesh Academy</h1>
+      <p>
+        Have questions about our courses, classes or programs?<br />
+        We're here to help you choose the right learning path.
+      </p>
+
+      <div class="ra-hero-buttons">
+        <a href="#ra-message" class="ra-btn ra-btn-white">
+          <i class="fa-solid fa-paper-plane"></i> Send a Message
+        </a>
+        <a href="tel:+919876543210" class="ra-btn ra-btn-outline">
+          <i class="fa-solid fa-phone"></i> Call Us Now
+        </a>
+      </div>
+    </div>
+    <div class="ra-hero-image"></div>
+  </div>
+
+  <!-- CONTACT OPTIONS -->
+  <div class="ra-contact-options">
+    <div class="ra-option ra-option-blue">
+      <div class="ra-option-top">
+        <span class="ra-icon"><i class="fa-solid fa-comment-dots"></i></span>
+        <div>
+          <h3>Live Chat</h3>
+          <span class="ra-status"><i></i> Online</span>
+        </div>
+      </div>
+      <p>Chat with us in real time.</p>
+      <a href="#ra-message"
+        >Chat with us <i class="fa-solid fa-arrow-right"></i
+      ></a>
+    </div>
+
+    <div class="ra-option ra-option-green">
+      <div class="ra-option-top">
+        <span class="ra-icon"><i class="fa-brands fa-whatsapp"></i></span>
+        <div>
+          <h3>WhatsApp</h3>
+          <span class="ra-status"><i></i> Online</span>
+        </div>
+      </div>
+      <p>Get quick support on WhatsApp.</p>
+      <a href="https://wa.me/919876543210" target="_blank"
+        >Start the chat <i class="fa-solid fa-arrow-right"></i
+      ></a>
+    </div>
+
+    <div class="ra-option ra-option-purple">
+      <div class="ra-option-top">
+        <span class="ra-icon"><i class="fa-regular fa-envelope"></i></span>
+        <div>
+          <h3>E-mail</h3>
+          <span class="ra-available">Available 24/7</span>
+        </div>
+      </div>
+      <p>Write to us anytime.</p>
+      <a href="mailto:support@xyzz.com"
+        >support@xyzz.com <i class="fa-solid fa-arrow-right"></i
+      ></a>
+    </div>
+
+    <div class="ra-option ra-option-yellow">
+      <div class="ra-option-top">
+        <span class="ra-icon"><i class="fa-solid fa-phone"></i></span>
+        <div>
+          <h3>Phone</h3>
+          <span class="ra-available">09:00 – 17:00 IST<br />Mon – Fri</span>
+        </div>
+      </div>
+      <p class="ra-phone-number">
+        <a href="tel:+919876543210"
+          >+91 98765 43210 <i class="fa-solid fa-arrow-right"></i
+        ></a>
+      </p>
+    </div>
+  </div>
+
+  <!-- OFFICE + CONTACT FORM -->
+  <div class="ra-main-grid">
+    <!-- OFFICE CARD -->
+    <div class="ra-office-card">
+      <div class="ra-office-photo">
+        <img
+          src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=85"
+          alt="Rajesh Academy Office"
+        />
+
+        <div class="ra-photo-overlay"></div>
+      </div>
+
+      <div class="ra-office-info">
+        <div class="ra-office-heading">
+          <span class="ra-office-icon"
+            ><i class="fa-solid fa-location-dot"></i
+          ></span>
+          <div>
+            <h2>Our Office (HQ)</h2>
+            <span class="ra-yellow-line"></span>
+          </div>
         </div>
 
-        <!-- course grid -->
-        <div class="courses-grid" id="coursesGrid"></div>
+        <div class="ra-office-details">
+          <div class="ra-detail">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <strong>Rajesh Academy Office</strong>
+              <p>Salt Lake Sector V<br />Kolkata, West Bengal<br />India</p>
+            </div>
+          </div>
+
+          <div class="ra-detail">
+            <i class="fa-regular fa-clock"></i>
+            <div>
+              <strong>09:00 – 17:00 IST</strong>
+              <p>Mon – Fri</p>
+            </div>
+          </div>
+
+          <div class="ra-detail">
+            <i class="fa-solid fa-headset"></i>
+            <div>
+              <strong>Dedicated Support</strong>
+              <p>Quick & Reliable</p>
+            </div>
+          </div>
+        </div>
+
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Salt+Lake+Sector+V+Kolkata"
+          target="_blank"
+          class="ra-map-button"
+        >
+          <i class="fa-solid fa-location-dot"></i> Open Map
+        </a>
       </div>
-    </section>
+    </div>
 
-    <script>
-      /* ----- course data (refined details) ----- */
-      const courses = [
-        {
-          image:
-            "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=700&h=400&fit=crop",
-          category: "Technical Analysis + SMC",
-          title: "Complete Technical Analysis + SMC (Online Interactive)",
-          duration: "Live",
-          courseDuration: "4 Weeks",
-          schedule: "Sat & Sun",
-          time: "3 PM – 5 PM",
-          mode: "Online Interactive",
-          description:
-            "Master institutional trading with price action, smart money concepts, and hedging. Identify market structure, liquidity traps, and trend shifts with precision to boost profitability and reduce risk.",
-          previewUrl: "",
-          oldPrice: "",
-          price: "₹5,000",
-          badge: "SPECIAL",
-          badgeType: "special",
-        },
-        {
-          image:
-            "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=700&h=400&fit=crop",
-          category: "Options Trading",
-          title:
-            "Options Trading & Unique Hedging Strategies (Online Interactive)",
-          duration: "Live",
-          courseDuration: "4 Weeks",
-          schedule: "Sat & Sun",
-          time: "5 PM – 7 PM",
-          mode: "Online Interactive",
-          description:
-            "This course is tailored for traders who want to master options trading from the ground up. Whether you’re a beginner or already trading options, you will gain deep insights into strategy building, adjustments, and execution. The highlight of this course is learning high-probability strategies with minimal or zero risk, suitable for any market condition.",
-          previewUrl: "",
-          oldPrice: "",
-          price: "₹5,000",
-          badge: "",
-          badgeType: "",
-        },
-        {
-          image:
-            "https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=700&h=400&fit=crop",
-          category: "Crypto & Commodities",
-          title: "Crypto & Commodities Trading (Online Interactive)",
-          duration: "Live",
-          courseDuration: "4 Weeks",
-          schedule: "Sat & Sun",
-          time: "7 PM – 9 PM",
-          mode: "Online Interactive",
-          description:
-            "This unique course focuses on building a strong foundation for crypto and commodity trading. You will learn how to use a combination of price action, technical indicators, and risk-free strategies that are tailor-made for volatile markets. Whether you’re interested in trading Bitcoin, Ethereum, Gold, or Silver, this course gives you structured guidance and proven methods.",
-          previewUrl: "",
-          oldPrice: "",
-          price: "₹5,000",
-          badge: "",
-          badgeType: "",
-        },
-        {
-          image:
-            "https://images.unsplash.com/photo-1642104704074-907c0698cbd9?w=700&h=400&fit=crop",
-          category: "Crypto & Commodities",
-          title: "Crypto & Commodities Trading (Class Recordings)",
-          duration: "Recorded",
-          courseDuration: "08 videos, 16 Hours",
-          schedule: "No schedule, can join at any time",
-          time: "Study at your own time",
-          mode: "Recorded Videos",
-          description:
-            "Content same as interactive classes. It is recordings of interactive classes as it is.",
-          previewUrl: "",
-          oldPrice: "",
-          price: "₹3,000",
-          badge: "",
-          badgeType: "",
-        },
-        {
-          image:
-            "https://images.unsplash.com/photo-1535320903710-d993d3d77d29?w=700&h=400&fit=crop",
-          category: "Options Trading",
-          title:
-            "Options Trading & Unique Hedging Strategies (Class Recordings)",
-          duration: "Recorded",
-          courseDuration: "08 videos, 16 Hours",
-          schedule: "No schedule, can join at any time",
-          time: "Study at your own time",
-          mode: "Recorded Videos",
-          description:
-            "Content same as interactive classes. It is recordings of interactive classes as it is.",
-          previewUrl: "",
-          oldPrice: "",
-          price: "₹3,000",
-          badge: "",
-          badgeType: "",
-        },
-        {
-          image:
-            "https://images.unsplash.com/photo-1543286386-713bdd548da4?w=700&h=400&fit=crop",
-          category: "Price Action + SMC",
-          title: "Price Action + Smart Money Concepts (Class Recordings)",
-          duration: "Recorded",
-          courseDuration: "08 videos, 16 Hours",
-          schedule: "No schedule, can join at any time",
-          time: "Study at your own time",
-          mode: "Recorded Videos",
-          description:
-            "Content same as interactive classes. It is recordings of interactive classes as it is.",
-          previewUrl: "",
-          oldPrice: "",
-          price: "₹3,000",
-          badge: "",
-          badgeType: "",
-        },
-        {
-          image:
-            "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=700&h=400&fit=crop",
-          category: "Algo Trading",
-          title: "Python Based Algo Trading setup",
-          duration: "Live",
-          courseDuration: "4 Weeks",
-          schedule: "Sat & Sun",
-          time: "8 PM to 10 PM",
-          mode: "Online Interactive",
-          description:
-            "Build automated trading systems with Python. Covers API integration, backtesting, live trading setup, and risk management.",
-          previewUrl: "",
-          oldPrice: "",
-          price: "₹5,000",
-          badge: "",
-          badgeType: "",
-        },
-      ];
+    <!-- FORM CARD -->
+    <div class="ra-form-card" id="ra-message">
+      <div class="ra-form-heading">
+        <span class="ra-form-icon"><i class="fa-solid fa-pen"></i></span>
+        <div>
+          <h2>Send Us a Message</h2>
+          <p>
+            Have a question or need assistance? Fill out the form and we'll get
+            back to you soon.
+          </p>
+        </div>
+      </div>
 
-      /* ----- render cards ----- */
-      const coursesGrid = document.getElementById("coursesGrid");
-
-      coursesGrid.innerHTML = courses
-        .map(
-          (course) => `
-        <article class="course-card" tabindex="0">
-          <div class="course-image-wrapper">
-            <img src="${course.image}" alt="${course.title}" class="course-image" loading="lazy">
-            ${
-              course.badge
-                ? `<span class="course-badge ${course.badgeType}">${course.badge}</span>`
-                : ""
-            }
+      <form class="ra-contact-form" id="raContactForm">
+        <div class="ra-form-row">
+          <div class="ra-input-wrap">
+            <i class="fa-regular fa-user"></i>
+            <input type="text" name="name" placeholder="Full Name *" required />
           </div>
 
-          <div class="course-content">
-            <span class="course-category">${course.category}</span>
-            <h3 class="course-name">${course.title}</h3>
-            <div class="course-divider"></div>
-            <div class="course-footer">
-              <div class="course-duration">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <span>${course.duration || "Course"}</span>
-              </div>
-              <div class="course-pricing">
-                <span class="course-price">${course.price}</span>
-              </div>
-            </div>
+          <div class="ra-input-wrap">
+            <i class="fa-regular fa-envelope"></i>
+            <input
+              type="email"
+              name="email"
+              placeholder="Email Address *"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="ra-form-row">
+          <div class="ra-input-wrap">
+            <i class="fa-solid fa-phone"></i>
+            <input type="tel" name="phone" placeholder="Phone Number" />
           </div>
 
-          <!-- floating popup -->
-          <div class="course-hover-info">
-            <div class="hover-academy">
-              <i class="fa-solid fa-graduation-cap"></i>
-              <span>Rajesh Academy</span>
-            </div>
-
-            <h3>${course.title}</h3>
-
-            <p>${course.description || "Explore this course to develop your trading knowledge through structured learning and practical market insights."}</p>
-
-            <div class="course-hover-details">
-              <div class="course-hover-detail">
-                <i class="fa fa-star" aria-hidden="true"></i>
-                <span>${course.courseDuration || "—"}</span>
-              </div>
-              <div class="course-hover-detail">
-                <i class="fa-solid fa-calendar-days"></i>
-                <span>${course.schedule || "—"}</span>
-              </div>
-              <div class="course-hover-detail">
-                <i class="fa-regular fa-hourglass-half"></i>
-                <span>${course.time || "—"}</span>
-              </div>
-              <div class="course-hover-detail">
-                <i class="fa-solid fa-laptop"></i>
-                <span>${course.mode || "—"}</span>
-              </div>
-            </div>
-
-            <button class="course-preview-btn" type="button" data-preview="${course.previewUrl || ""}">
-              PREVIEW THIS COURSE
-            </button>
-
-            <div class="course-hover-bottom">
-              <div class="hover-wishlist">
-                <i class="fa-regular fa-circle-play"></i>
-                <span>${course.mode || "Course"}</span>
-              </div>
-              <div class="hover-price">
-                ${course.oldPrice ? `<span class="hover-old-price">${course.oldPrice}</span>` : ""}
-                ${course.price}
-              </div>
-            </div>
+          <div class="ra-input-wrap">
+            <i class="fa-solid fa-layer-group"></i>
+            <select name="course">
+              <option value="">Course Interested In</option>
+              <option>Interactive Classes</option>
+              <option>Recorded Courses</option>
+              <option>Live Classes</option>
+              <option>Other Enquiry</option>
+            </select>
           </div>
-        </article>
-      `,
-        )
-        .join("");
+        </div>
 
-      /* ----- preview button handler ----- */
-      document.querySelectorAll(".course-preview-btn").forEach((btn) => {
-        btn.addEventListener("click", function (e) {
-          e.stopPropagation(); // prevent card click if needed
-          const previewUrl = this.dataset.preview;
-          if (previewUrl) {
-            window.open(previewUrl, "_blank");
-          } else {
-            alert("Course preview will be available soon!");
-          }
+        <div class="ra-input-wrap ra-textarea-wrap">
+          <i class="fa-regular fa-comment-dots"></i>
+          <textarea
+            name="message"
+            placeholder="Your Message *"
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="ra-submit">
+          <i class="fa-solid fa-paper-plane"></i>
+          Send Message
+        </button>
+
+        <p class="ra-form-feedback" id="raFormFeedback"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- LOCATION SECTION -->
+  <div class="ra-location-section">
+    <div class="ra-location-content">
+      <span class="ra-section-label">
+        <i class="fa-solid fa-location-dot"></i> FIND OUR LOCATION
+      </span>
+
+      <h2>Find Our Office</h2>
+      <span class="ra-yellow-line"></span>
+
+      <p>
+        Visit us at our office or find the location on the map for easy
+        navigation.
+      </p>
+
+      <div class="ra-location-address">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Salt Lake Sector V,<br />Kolkata, West Bengal, India</span>
+      </div>
+
+      <a
+        href="https://www.google.com/maps/search/?api=1&query=Salt+Lake+Sector+V+Kolkata"
+        target="_blank"
+        class="ra-directions-btn"
+      >
+        <i class="fa-solid fa-diamond-turn-right"></i>
+        Get Directions
+      </a>
+    </div>
+
+    <div class="ra-map-frame">
+      <iframe
+        src="https://maps.google.com/maps?q=Salt%20Lake%20Sector%20V%2C%20Kolkata&t=&z=14&ie=UTF8&iwloc=&output=embed"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+      >
+      </iframe>
+    </div>
+  </div>
+
+  <!-- FAQ SECTION -->
+  <div class="ra-faq-section">
+    <div class="ra-faq-heading">
+      <span class="ra-faq-label">FAQ</span>
+      <h2>Frequently Asked Questions</h2>
+      <p>Here are answers to some of the most common questions.</p>
+    </div>
+
+    <div class="ra-faq-grid">
+      <div class="ra-faq-column">
+        <div class="ra-faq-item">
+          <button class="ra-faq-question">
+            <span
+              ><i class="fa-solid fa-graduation-cap"></i> How can I enrol in a
+              course?</span
+            >
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="ra-faq-answer">
+            <p>
+              Contact our team through the enquiry form or WhatsApp to learn
+              about course enrolment.
+            </p>
+          </div>
+        </div>
+
+        <div class="ra-faq-item">
+          <button class="ra-faq-question">
+            <span
+              ><i class="fa-solid fa-laptop"></i> Are online classes
+              available?</span
+            >
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="ra-faq-answer">
+            <p>
+              Please contact our team for information about available online
+              learning options.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ra-faq-column">
+        <div class="ra-faq-item">
+          <button class="ra-faq-question">
+            <span
+              ><i class="fa-solid fa-circle-play"></i> Do you provide recorded
+              courses?</span
+            >
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="ra-faq-answer">
+            <p>
+              Get in touch with our team to explore our recorded course options.
+            </p>
+          </div>
+        </div>
+
+        <div class="ra-faq-item">
+          <button class="ra-faq-question">
+            <span
+              ><i class="fa-solid fa-indian-rupee-sign"></i> How can I make a
+              payment?</span
+            >
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="ra-faq-answer">
+            <p>
+              Our team will guide you through the available payment methods
+              during enrolment.
+            </p>
+          </div>
+        </div>
+
+        <div class="ra-faq-item">
+          <button class="ra-faq-question">
+            <span
+              ><i class="fa-solid fa-headset"></i> How can I get course
+              support?</span
+            >
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="ra-faq-answer">
+            <p>
+              You can reach our support team through phone, email or WhatsApp.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL CTA -->
+  <div class="ra-bottom-cta">
+    <div class="ra-cta-icon">
+      <i class="fa-solid fa-headset"></i>
+    </div>
+
+    <div class="ra-cta-text">
+      <h2>Still Have Questions?</h2>
+      <p>
+        Our team is ready to assist you. Connect with us and get the guidance
+        you need for your learning journey.
+      </p>
+    </div>
+
+    <a href="#ra-message" class="ra-cta-button">
+      Contact Our Team <i class="fa-solid fa-arrow-right"></i>
+    </a>
+  </div>
+</section>
+
+<style>
+  /* ==============================
+   GLOBAL
+================================ */
+  .ra-contact {
+    --navy: #061b43;
+    --navy2: #002d6c;
+    --blue: #0754d5;
+    --cyan: #16b8f4;
+    --yellow: #ffca28;
+    --text: #101e40;
+    --muted: #50617e;
+    --border: #e1e8f2;
+
+    font-family: "Inter", sans-serif;
+    color: var(--text);
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 30px 30px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .ra-contact * {
+    box-sizing: border-box;
+  }
+
+  .ra-contact a {
+    text-decoration: none;
+  }
+
+  .ra-contact h1,
+  .ra-contact h2,
+  .ra-contact h3,
+  .ra-contact p {
+    margin-top: 0;
+  }
+
+  /* ==============================
+   HERO
+================================ */
+  .ra-hero {
+    position: relative;
+    min-height: 310px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(110deg, #031536, #062f70);
+    border-radius: 0 0 16px 16px;
+    color: white;
+    isolation: isolate;
+  }
+
+  .ra-hero-content {
+    position: relative;
+    z-index: 3;
+    width: 58%;
+    padding: 45px 5%;
+  }
+
+  .ra-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 13px;
+  }
+
+  .ra-eyebrow i {
+    font-size: 8px;
+    color: var(--cyan);
+  }
+
+  .ra-hero h1 {
+    color: #fff;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -1.7px;
+    margin-bottom: 15px;
+  }
+
+  .ra-hero p {
+    color: #e0eafa;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .ra-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ra-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 42px;
+    padding: 0 22px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.3s;
+  }
+
+  .ra-btn-white {
+    color: #0642a5;
+    background: #fff;
+  }
+
+  .ra-btn-outline {
+    color: #fff;
+    border: 1px solid #fff;
+  }
+
+  .ra-btn:hover {
+    transform: translateY(-3px);
+  }
+
+  .ra-hero-image {
+    position: absolute;
+    inset: 0 0 0 44%;
+    z-index: 1;
+    background:
+      linear-gradient(
+        90deg,
+        #031536 0%,
+        rgba(3, 21, 54, 0.3) 30%,
+        transparent 70%
+      ),
+      url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1400&auto=format&fit=crop&q=85")
+        center/cover;
+  }
+
+  .ra-hero::after {
+    content: "";
+    position: absolute;
+    right: 38%;
+    bottom: -100px;
+    height: 380px;
+    width: 190px;
+    transform: rotate(32deg);
+    border-left: 2px solid rgba(0, 185, 255, 0.5);
+    border-radius: 50%;
+    z-index: 2;
+  }
+
+  /* ==============================
+   CONTACT OPTIONS
+================================ */
+  .ra-contact-options {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 24px 10px 34px;
+  }
+
+  .ra-option {
+    position: relative;
+    overflow: hidden;
+    padding: 20px 22px;
+    min-height: 150px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: linear-gradient(145deg, #fff, #f7f9fd);
+    box-shadow: 0 8px 20px rgba(15, 40, 80, 0.045);
+    transition: 0.3s;
+  }
+
+  .ra-option:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(15, 40, 80, 0.09);
+  }
+
+  .ra-option::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 55px;
+    right: -25px;
+    bottom: -30px;
+    border-radius: 50%;
+    transform: rotate(-20deg);
+  }
+
+  .ra-option-blue::after {
+    background: #d9ebff;
+  }
+  .ra-option-green::after {
+    background: #d7f9e6;
+  }
+  .ra-option-purple::after {
+    background: #e9e2ff;
+  }
+  .ra-option-yellow::after {
+    background: #fff0bf;
+  }
+
+  .ra-option-top {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 12px;
+  }
+
+  .ra-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 23px;
+  }
+
+  .ra-option-blue .ra-icon {
+    color: #0860db;
+    background: #dfedff;
+  }
+  .ra-option-green .ra-icon {
+    color: #08b53c;
+    background: #dcfbe8;
+  }
+  .ra-option-purple .ra-icon {
+    color: #6424ef;
+    background: #eee7ff;
+  }
+  .ra-option-yellow .ra-icon {
+    color: #f3a900;
+    background: #fff3cf;
+  }
+
+  .ra-option h3 {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 5px;
+    color: var(--navy);
+  }
+
+  .ra-status,
+  .ra-available {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .ra-status {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #eaf0f8;
+  }
+
+  .ra-status i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #08bd43;
+  }
+
+  .ra-available {
+    line-height: 1.7;
+  }
+
+  .ra-option > p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ra-option > a,
+  .ra-phone-number a {
+    position: relative;
+    z-index: 1;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0647bd;
+  }
+
+  .ra-option > a i,
+  .ra-phone-number i {
+    margin-left: 5px;
+    font-size: 10px;
+  }
+
+  .ra-phone-number {
+    margin-top: 15px !important;
+  }
+
+  /* ==============================
+   MAIN OFFICE + FORM
+================================ */
+  .ra-main-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+    margin: 0 5px 30px;
+    align-items: stretch;
+  }
+
+  /* OFFICE */
+  .ra-office-card {
+    position: relative;
+    min-height: 430px;
+    overflow: hidden;
+    border-radius: 19px;
+    background: var(--navy);
+    display: flex;
+    align-items: stretch;
+    box-shadow: 0 12px 28px rgba(4, 28, 68, 0.12);
+  }
+
+  .ra-office-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ra-office-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  .ra-photo-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(2, 20, 51, 0.98) 0%,
+      rgba(2, 27, 67, 0.93) 36%,
+      rgba(2, 27, 67, 0.45) 55%,
+      rgba(2, 27, 67, 0.03) 100%
+    );
+  }
+
+  .ra-office-info {
+    position: relative;
+    z-index: 2;
+    width: 55%;
+    padding: 30px 28px;
+    color: #fff;
+  }
+
+  .ra-office-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .ra-office-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(63, 151, 255, 0.3);
+    font-size: 20px;
+    color: #fff;
+  }
+
+  .ra-office-heading h2 {
+    font-size: 23px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 7px;
+    white-space: nowrap;
+  }
+
+  .ra-yellow-line {
+    display: block;
+    width: 46px;
+    height: 3px;
+    background: var(--yellow);
+    border-radius: 10px;
+  }
+
+  .ra-office-details {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+  }
+
+  .ra-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .ra-detail > i {
+    width: 23px;
+    flex-shrink: 0;
+    font-size: 20px;
+    color: #fff;
+    margin-top: 2px;
+  }
+
+  .ra-detail strong {
+    display: block;
+    font-size: 13px;
+    color: #fff;
+    margin-bottom: 5px;
+  }
+
+  .ra-detail p {
+    font-size: 12px;
+    color: #e4edfa;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .ra-map-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 22px;
+    padding: 11px 20px;
+    border-radius: 30px;
+    background: #fff;
+    color: #0646b4;
+    font-size: 12px;
+    font-weight: 800;
+    transition: 0.3s;
+  }
+
+  .ra-map-button:hover {
+    background: var(--cyan);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  /* FORM */
+  .ra-form-card {
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: linear-gradient(140deg, #fff, #f6f9fe);
+    box-shadow: 0 12px 28px rgba(4, 28, 68, 0.07);
+  }
+
+  .ra-form-heading {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 22px;
+  }
+
+  .ra-form-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0d70d9, #00316f);
+    color: white;
+    border-radius: 13px;
+    font-size: 20px;
+  }
+
+  .ra-form-heading h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 7px;
+  }
+
+  .ra-form-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .ra-contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ra-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .ra-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid #d9e2ef;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0, 30, 70, 0.025);
+    transition: 0.25s;
+  }
+
+  .ra-input-wrap:focus-within {
+    border-color: #2875df;
+    box-shadow: 0 0 0 3px rgba(40, 117, 223, 0.09);
+  }
+
+  .ra-input-wrap > i {
+    color: #435a7e;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .ra-input-wrap input,
+  .ra-input-wrap select,
+  .ra-input-wrap textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    color: var(--text);
+    box-shadow: none;
+    padding: 0;
+    min-width: 0;
+  }
+
+  .ra-input-wrap input::placeholder,
+  .ra-input-wrap textarea::placeholder {
+    color: #7889a5;
+    opacity: 1;
+  }
+
+  .ra-input-wrap select {
+    cursor: pointer;
+    appearance: auto;
+  }
+
+  .ra-textarea-wrap {
+    align-items: flex-start;
+    padding-top: 14px;
+    min-height: 105px;
+  }
+
+  .ra-textarea-wrap textarea {
+    min-height: 80px;
+    resize: vertical;
+  }
+
+  .ra-submit {
+    width: 100%;
+    min-height: 47px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(110deg, #0870d5, #03295e);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .ra-submit i {
+    margin-right: 9px;
+  }
+
+  .ra-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 60, 140, 0.2);
+  }
+
+  .ra-form-feedback {
+    display: none;
+    font-size: 12px;
+    text-align: center;
+    margin: 0;
+  }
+
+  /* ==============================
+   LOCATION
+================================ */
+  .ra-location-section {
+    display: grid;
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: 25px;
+    align-items: center;
+    padding: 25px 30px;
+    border-radius: 19px;
+    background: linear-gradient(120deg, #f0f5fd, #f8fbff);
+    margin: 0 5px 30px;
+  }
+
+  .ra-section-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    color: #0646a7;
+    margin-bottom: 13px;
+  }
+
+  .ra-section-label i {
+    font-size: 16px;
+    color: #0d9be8;
+  }
+
+  .ra-location-content h2 {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 9px;
+  }
+
+  .ra-location-content > p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin: 13px 0;
+    max-width: 330px;
+  }
+
+  .ra-location-address {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin: 15px 0;
+  }
+
+  .ra-location-address i {
+    color: #0754d5;
+    font-size: 17px;
+    margin-top: 2px;
+  }
+
+  .ra-directions-btn {
+    display: inline-flex;
+    gap: 9px;
+    align-items: center;
+    padding: 11px 21px;
+    border: 1px solid #0754d5;
+    border-radius: 30px;
+    color: #0754d5;
+    font-size: 12px;
+    font-weight: 800;
+    transition: 0.3s;
+  }
+
+  .ra-directions-btn:hover {
+    background: #0754d5;
+    color: #fff;
+  }
+
+  .ra-map-frame {
+    width: 100%;
+    height: 215px;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 5px solid #fff;
+    box-shadow: 0 8px 20px rgba(0, 40, 90, 0.08);
+  }
+
+  .ra-map-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  /* ==============================
+   FAQ
+================================ */
+  .ra-faq-section {
+    position: relative;
+    padding: 32px 20px 35px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #f4f8ff, #fff, #edf5ff);
+    margin-bottom: 28px;
+  }
+
+  .ra-faq-heading {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  .ra-faq-label {
+    display: inline-block;
+    padding: 6px 20px;
+    border: 1px solid #a7c6fa;
+    border-radius: 30px;
+    color: #0754d5;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+
+  .ra-faq-heading h2 {
+    color: var(--navy);
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .ra-faq-heading p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .ra-faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    max-width: 1100px;
+    margin: auto;
+    align-items: start;
+  }
+
+  .ra-faq-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ra-faq-item {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #dfe7f2;
+    border-radius: 12px;
+    box-shadow: 0 4px 9px rgba(0, 30, 70, 0.04);
+  }
+
+  .ra-faq-question {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    background: transparent;
+    border: none;
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .ra-faq-question span {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ra-faq-question span i {
+    color: #0754d5;
+    font-size: 16px;
+  }
+
+  .ra-faq-question > i {
+    color: #0754d5;
+    font-size: 11px;
+    transition: 0.3s;
+  }
+
+  .ra-faq-item.active .ra-faq-question > i {
+    transform: rotate(180deg);
+  }
+
+  .ra-faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: 0.3s ease;
+  }
+
+  .ra-faq-answer p {
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+    padding: 0 16px;
+    margin: 0;
+  }
+
+  .ra-faq-item.active .ra-faq-answer {
+    grid-template-rows: 1fr;
+  }
+
+  .ra-faq-item.active .ra-faq-answer p {
+    padding-bottom: 14px;
+  }
+
+  /* ==============================
+   BOTTOM CTA
+================================ */
+  .ra-bottom-cta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    overflow: hidden;
+    padding: 25px 5%;
+    border-radius: 19px;
+    color: white;
+    background:
+      radial-gradient(ellipse at 100% 100%, #0864b5 0%, transparent 45%),
+      linear-gradient(110deg, #031638, #003b82);
+  }
+
+  .ra-bottom-cta::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 200px;
+    right: 5%;
+    bottom: -145px;
+    border: 2px solid rgba(0, 194, 255, 0.4);
+    border-radius: 50%;
+    transform: rotate(-20deg);
+  }
+
+  .ra-cta-icon {
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: rgba(67, 148, 255, 0.28);
+    border-radius: 50%;
+    font-size: 27px;
+  }
+
+  .ra-cta-text {
+    flex: 1;
+    position: relative;
+    z-index: 2;
+  }
+
+  .ra-cta-text h2 {
+    font-size: 27px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .ra-cta-text p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #e1ebfa;
+    margin: 0;
+  }
+
+  .ra-cta-button {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 22px;
+    border-radius: 30px;
+    background: #fff;
+    color: #0645a6;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: 0.3s;
+  }
+
+  .ra-cta-button:hover {
+    transform: translateY(-3px);
+    background: #dff3ff;
+  }
+
+  /* ==============================
+   TABLET
+================================ */
+  @media (max-width: 900px) {
+    .ra-contact {
+      padding: 0 20px 25px;
+    }
+
+    .ra-contact-options {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ra-main-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .ra-office-info {
+      width: 75%;
+      padding: 25px 20px;
+    }
+
+    .ra-office-photo {
+      left: 0;
+    }
+
+    .ra-photo-overlay {
+      background: linear-gradient(
+        90deg,
+        rgba(2, 20, 51, 0.98),
+        rgba(2, 27, 67, 0.82) 65%,
+        rgba(2, 27, 67, 0.25)
+      );
+    }
+
+    .ra-form-card {
+      padding: 22px;
+    }
+
+    .ra-form-row {
+      grid-template-columns: 1fr;
+    }
+
+    .ra-location-section {
+      grid-template-columns: 0.8fr 1.2fr;
+      padding: 22px;
+    }
+
+    .ra-office-heading h2 {
+      font-size: 19px;
+    }
+
+    .ra-cta-text h2 {
+      font-size: 23px;
+    }
+  }
+
+  /* ==============================
+   MOBILE
+================================ */
+  @media (max-width: 600px) {
+    .ra-contact {
+      padding: 0 12px 18px;
+    }
+
+    .ra-hero {
+      min-height: 310px;
+      border-radius: 0 0 13px 13px;
+    }
+
+    .ra-hero-content {
+      width: 100%;
+      padding: 32px 22px;
+    }
+
+    .ra-hero-image {
+      inset: 0;
+      opacity: 0.28;
+      background:
+        linear-gradient(90deg, #031536 0%, rgba(3, 21, 54, 0.7) 100%),
+        url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1000&auto=format&fit=crop&q=80")
+          center/cover;
+    }
+
+    .ra-hero h1 {
+      font-size: 33px;
+      letter-spacing: -1px;
+    }
+
+    .ra-hero p {
+      font-size: 12px;
+    }
+
+    .ra-hero-buttons {
+      gap: 9px;
+    }
+
+    .ra-btn {
+      padding: 0 15px;
+      font-size: 11px;
+    }
+
+    .ra-contact-options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+
+    .ra-option {
+      padding: 14px 12px;
+      min-height: 145px;
+      border-radius: 13px;
+    }
+
+    .ra-option-top {
+      gap: 9px;
+      align-items: flex-start;
+    }
+
+    .ra-icon {
+      width: 37px;
+      height: 37px;
+      font-size: 18px;
+      border-radius: 10px;
+    }
+
+    .ra-option h3 {
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    .ra-status,
+    .ra-available {
+      font-size: 9px;
+    }
+
+    .ra-option > p {
+      font-size: 10px;
+      line-height: 1.5;
+      margin-bottom: 9px;
+    }
+
+    .ra-option > a,
+    .ra-phone-number a {
+      font-size: 10px;
+      word-break: break-word;
+    }
+
+    .ra-main-grid {
+      grid-template-columns: 1fr;
+      gap: 15px;
+      margin: 0 0 20px;
+    }
+
+    .ra-office-card {
+      min-height: 410px;
+      border-radius: 15px;
+    }
+
+    .ra-office-info {
+      width: 78%;
+      padding: 24px 17px;
+    }
+
+    .ra-office-heading {
+      gap: 10px;
+      margin-bottom: 27px;
+    }
+
+    .ra-office-icon {
+      width: 40px;
+      height: 40px;
+      font-size: 17px;
+    }
+
+    .ra-office-heading h2 {
+      font-size: 19px;
+    }
+
+    .ra-office-details {
+      gap: 17px;
+    }
+
+    .ra-detail {
+      gap: 11px;
+    }
+
+    .ra-detail > i {
+      font-size: 17px;
+    }
+
+    .ra-detail strong {
+      font-size: 11px;
+    }
+
+    .ra-detail p {
+      font-size: 10px;
+    }
+
+    .ra-map-button {
+      font-size: 11px;
+      padding: 10px 16px;
+      margin-top: 20px;
+    }
+
+    .ra-form-card {
+      padding: 19px 15px;
+      border-radius: 15px;
+    }
+
+    .ra-form-heading {
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+
+    .ra-form-icon {
+      width: 40px;
+      height: 40px;
+      font-size: 17px;
+    }
+
+    .ra-form-heading h2 {
+      font-size: 18px;
+    }
+
+    .ra-form-heading p {
+      font-size: 10px;
+    }
+
+    .ra-form-row {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ra-input-wrap {
+      min-height: 43px;
+      padding: 0 10px;
+      gap: 8px;
+      border-radius: 10px;
+    }
+
+    .ra-input-wrap > i {
+      font-size: 12px;
+    }
+
+    .ra-input-wrap input,
+    .ra-input-wrap select,
+    .ra-input-wrap textarea {
+      font-size: 10px;
+    }
+
+    .ra-textarea-wrap {
+      min-height: 90px;
+      padding-top: 12px;
+    }
+
+    .ra-textarea-wrap textarea {
+      min-height: 65px;
+    }
+
+    .ra-submit {
+      min-height: 43px;
+      font-size: 12px;
+    }
+
+    .ra-location-section {
+      grid-template-columns: 1fr;
+      padding: 20px 16px;
+      gap: 18px;
+      margin: 0 0 20px;
+      border-radius: 15px;
+    }
+
+    .ra-location-content h2 {
+      font-size: 23px;
+    }
+
+    .ra-location-content > p {
+      font-size: 11px;
+    }
+
+    .ra-location-address {
+      font-size: 11px;
+    }
+
+    .ra-map-frame {
+      height: 190px;
+    }
+
+    .ra-faq-section {
+      padding: 25px 12px;
+      border-radius: 15px;
+      margin-bottom: 18px;
+    }
+
+    .ra-faq-heading h2 {
+      font-size: 21px;
+    }
+
+    .ra-faq-heading p {
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .ra-faq-grid {
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .ra-faq-column {
+      gap: 9px;
+    }
+
+    .ra-faq-question {
+      padding: 13px 11px;
+      font-size: 10px;
+    }
+
+    .ra-faq-question span {
+      gap: 9px;
+    }
+
+    .ra-faq-question span i {
+      font-size: 14px;
+    }
+
+    .ra-faq-answer p {
+      font-size: 10px;
+    }
+
+    .ra-bottom-cta {
+      flex-wrap: wrap;
+      padding: 22px 17px;
+      gap: 13px;
+      border-radius: 15px;
+    }
+
+    .ra-cta-icon {
+      width: 48px;
+      height: 48px;
+      font-size: 20px;
+    }
+
+    .ra-cta-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ra-cta-text h2 {
+      font-size: 19px;
+    }
+
+    .ra-cta-text p {
+      font-size: 10px;
+    }
+
+    .ra-cta-button {
+      width: 100%;
+      min-height: 42px;
+      font-size: 11px;
+    }
+  }
+
+  /* EXTRA SMALL MOBILE */
+  @media (max-width: 360px) {
+    .ra-contact-options {
+      grid-template-columns: 1fr;
+    }
+
+    .ra-option {
+      min-height: auto;
+    }
+
+    .ra-form-row {
+      grid-template-columns: 1fr;
+    }
+
+    .ra-office-info {
+      width: 90%;
+    }
+
+    .ra-hero h1 {
+      font-size: 29px;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    /* FAQ ACCORDION */
+    const faqItems = document.querySelectorAll(".ra-faq-item");
+
+    faqItems.forEach((item) => {
+      const question = item.querySelector(".ra-faq-question");
+
+      question.addEventListener("click", () => {
+        const isActive = item.classList.contains("active");
+
+        // Close all other FAQs
+        faqItems.forEach((faq) => {
+          faq.classList.remove("active");
+          faq
+            .querySelector(".ra-faq-question")
+            .setAttribute("aria-expanded", "false");
         });
+
+        // Toggle selected FAQ
+        if (!isActive) {
+          item.classList.add("active");
+          question.setAttribute("aria-expanded", "true");
+        }
       });
-    </script>
-  </body>
-</html>
+
+      question.setAttribute("aria-expanded", "false");
+    });
+
+    /* CONTACT FORM VALIDATION */
+    const form = document.getElementById("raContactForm");
+    const feedback = document.getElementById("raFormFeedback");
+
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        feedback.style.display = "block";
+        feedback.style.color = "#087a36";
+        feedback.textContent =
+          "Your form is ready. Please connect your email or form service to receive enquiries.";
+
+        // Connect this form to Elementor Forms, WPForms,
+        // Formspree or your own backend to submit enquiries.
+      });
+    }
+  })();
+</script>

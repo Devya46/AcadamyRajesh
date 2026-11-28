@@ -1,0 +1,1227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Technical Analysis + SMC | Rajesh Academy</title>
+    <link
+      rel="icon"
+      href="Photos/rajesh-logo-favicon.png"
+      type="image/x-icon"
+    />
+  </head>
+  <body></body>
+</html>
+
+<!-- ------header------ -->
+<div id="header-container"></div>
+<script src="/load-header.js"></script>
+
+<!-- ---- payment ----  -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment Options · Bank Transfer & UPI</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ---------- global reset ---------- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: #ffffff;
+        color: #102344;
+        min-height: 100vh;
+      }
+
+      /* ---------- main section ---------- */
+      .payment-options-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 122px 24px 65px;
+        background: #f3f6fa;
+        min-height: 100vh;
+      }
+
+      /* heading area */
+      .heading-wrapper {
+        text-align: center;
+        max-width: 720px;
+        margin: 0 auto 44px;
+      }
+
+      .heading-badge {
+        display: inline-block;
+        background: #fdeee4;
+        color: #e55a00;
+        padding: 7px 24px;
+        border-radius: 40px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+        border: 1px solid rgba(229, 90, 0, 0.15);
+      }
+
+      .heading-wrapper h1 {
+        font-size: 40px;
+        line-height: 1.12;
+        font-weight: 800;
+        letter-spacing: -1.6px;
+        color: #0c203e;
+        margin-bottom: 14px;
+      }
+
+      .heading-wrapper h1 span {
+        color: #f56b17;
+        background: linear-gradient(145deg, #ff8a3c, #e55a00);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .heading-wrapper p {
+        color: #6b7a93;
+        font-size: 16px;
+        line-height: 1.7;
+        font-weight: 400;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+
+      /* ---------- cards container ---------- */
+      .cards-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 32px;
+        max-width: 1140px;
+        width: 100%;
+        margin: 0 auto;
+        align-items: stretch;
+      }
+
+      .card-col {
+        flex: 1 1 440px;
+        max-width: 520px;
+        min-width: 320px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ----------------------------------------------------------------
+           BANK TRANSFER CARD
+           ---------------------------------------------------------------- */
+      .bank-card-single {
+        background: #ffffff;
+        border: 1px solid #f7e0d0;
+        border-radius: 12px;
+        padding: 38px 36px 34px;
+        box-shadow:
+          0 24px 60px -20px rgba(131, 73, 23, 0.18),
+          0 4px 12px -4px rgba(131, 73, 23, 0.06);
+        transition:
+          box-shadow 0.3s ease,
+          border-color 0.3s ease;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .bank-card-single::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 7px;
+        background: linear-gradient(90deg, #f56b17, #ffb347, #f56b17);
+        box-shadow: 0 3px 15px rgba(245, 107, 23, 0.3);
+      }
+
+      .bank-card-single:hover {
+        border-color: #f8cfb6;
+        box-shadow:
+          0 30px 70px -22px rgba(131, 73, 23, 0.22),
+          0 6px 16px -4px rgba(131, 73, 23, 0.08);
+      }
+
+      .bank-header {
+        text-align: center;
+        margin-bottom: 22px;
+        position: relative;
+      }
+
+      .bank-tag {
+        display: inline-block;
+        background: #fdeee4;
+        color: #e55a00;
+        padding: 7px 24px;
+        border-radius: 40px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+        border: 1px solid rgba(229, 90, 0, 0.15);
+      }
+
+      .bank-header h2 {
+        font-size: 32px;
+        line-height: 1.12;
+        font-weight: 800;
+        letter-spacing: -1.2px;
+        color: #0c203e;
+      }
+
+      .bank-header h2 span {
+        background: linear-gradient(145deg, #ff8a3c, #e55a00);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .bank-header p {
+        color: #6b7a93;
+        font-size: 14.5px;
+        margin-top: 10px;
+        line-height: 1.6;
+        font-weight: 400;
+        max-width: 380px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .header-divider {
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          #fae6d8 20%,
+          #fae6d8 80%,
+          transparent
+        );
+        margin: 22px 0 20px;
+      }
+
+      .bank-name-tag {
+        text-align: center;
+        font-size: 12px;
+        font-weight: 600;
+        color: #a06f4e;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+
+      .bank-details {
+        border-top: 1px solid #fbeee4;
+        margin-top: 4px;
+        flex: 1;
+      }
+
+      .detail-row {
+        display: grid;
+        grid-template-columns: 38% 62%;
+        min-height: 56px;
+        border-bottom: 1px solid #fbeee4;
+        align-items: center;
+      }
+
+      .detail-row:last-child {
+        border-bottom: none;
+      }
+
+      .detail-label {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #7a5843;
+        text-align: left;
+        padding: 12px 10px 12px 6px;
+        border-right: 1px solid #fbeee4;
+        letter-spacing: -0.2px;
+      }
+
+      .detail-value {
+        position: relative;
+        font-size: 14.5px;
+        font-weight: 500;
+        color: #102344;
+        text-align: left;
+        padding: 0;
+        letter-spacing: -0.1px;
+      }
+
+      .copy-btn-bank {
+        all: unset;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        cursor: pointer;
+        font: inherit;
+        color: inherit;
+        padding: 12px 10px 12px 20px;
+        border-radius: 12px;
+        transition: background 0.2s ease;
+        overflow-wrap: anywhere;
+        text-align: left;
+      }
+
+      .copy-btn-bank:hover {
+        background: #fff6f0;
+      }
+
+      .copy-btn-bank:focus-visible {
+        outline: 2px solid #f56b17;
+        outline-offset: -2px;
+      }
+
+      .copy-text {
+        flex: 1;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .copy-icon {
+        flex-shrink: 0;
+        width: 15px;
+        height: 15px;
+        color: #c4a48e;
+        opacity: 0;
+        transform: scale(0.85);
+        transition:
+          opacity 0.2s ease,
+          transform 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .copy-btn-bank:hover .copy-icon,
+      .copy-btn-bank:focus-visible .copy-icon {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .copy-btn-bank:hover .copy-icon {
+        color: #f56b17;
+      }
+
+      .account-number .copy-text,
+      .swift-code .copy-text {
+        font-weight: 600;
+        color: #5a3315;
+        letter-spacing: 0.3px;
+      }
+
+      .copy-btn-bank.copied {
+        background: #e8f7ee;
+      }
+
+      .copy-btn-bank.copied .copy-text {
+        color: #1a7f45;
+      }
+
+      .copy-btn-bank.copied .copy-icon {
+        opacity: 1;
+        transform: scale(1);
+        color: #1a7f45;
+      }
+
+      .copy-btn-bank::after {
+        content: "Copied!";
+        position: absolute;
+        top: -34px;
+        right: 8px;
+        background: #0c203e;
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        padding: 6px 12px;
+        border-radius: 8px;
+        white-space: nowrap;
+        opacity: 0;
+        transform: translateY(4px);
+        transition:
+          opacity 0.2s ease,
+          transform 0.2s ease;
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      .copy-btn-bank::before {
+        content: "";
+        position: absolute;
+        top: -8px;
+        right: 20px;
+        width: 8px;
+        height: 8px;
+        background: #0c203e;
+        transform: rotate(45deg);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      .copy-btn-bank.copied::after,
+      .copy-btn-bank.copied::before {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Security badge — shared by both cards */
+      .secure-badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 26px;
+        padding: 12px 16px;
+        border: 1px solid #d4e8dc;
+        border-radius: 40px;
+        background: linear-gradient(110deg, #f2fbf6, #eafaf1);
+        font-size: 12px;
+        font-weight: 600;
+        color: #1a7f45;
+        letter-spacing: 0.2px;
+        width: 100%;
+        text-align: center;
+      }
+
+      .secure-badge svg {
+        flex-shrink: 0;
+        width: 16px;
+        height: 16px;
+        color: #1a9e5c;
+      }
+
+      .secure-badge strong {
+        font-weight: 800;
+        color: #0d7a3f;
+      }
+
+      /* ----------------------------------------------------------------
+           UPI CARD
+           ---------------------------------------------------------------- */
+      .upi-card {
+        position: relative;
+        width: 100%;
+        padding: 28px 26px 25px;
+        border-radius: 12px;
+        background: white;
+        border: 1.5px solid #fbd5bd;
+        box-shadow:
+          0 10px 30px rgba(190, 94, 16, 0.09),
+          0 20px 45px rgba(205, 105, 27, 0.08),
+          inset 0 2px 8px rgba(255, 255, 255, 0.95);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow: hidden;
+        flex: 1;
+      }
+
+      .upi-card::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 7px;
+        background: linear-gradient(90deg, #f56b17, #ffb347, #f56b17);
+        box-shadow: 0 3px 15px rgba(245, 107, 23, 0.3);
+      }
+
+      .payment-header {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 22px;
+      }
+
+      .header-content h2 {
+        font-size: 30px;
+        line-height: 1.2;
+        font-weight: 900;
+        letter-spacing: -1.2px;
+        color: #102344;
+      }
+
+      .header-content h2 span {
+        background: linear-gradient(145deg, #ff8a3c, #e55a00);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .header-content p {
+        max-width: 390px;
+        margin: 10px auto 0;
+        font-size: 13px;
+        line-height: 1.6;
+        color: #627997;
+        font-weight: 400;
+      }
+
+      .upi-area {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .upi-header {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 11px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #90674a;
+      }
+
+      .mini-badge {
+        padding: 4px 10px;
+        background: #d9f8ee;
+        color: #078a47;
+        font-size: 9px;
+        font-weight: 800;
+        border-radius: 50px;
+      }
+
+      .upi-input {
+        width: 100%;
+        min-height: 56px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 7px 17px 7px 20px;
+        border: 1px solid #fbd5bd;
+        border-radius: 9px;
+        background: linear-gradient(110deg, #fff6f0, #fff2f0, #fff7f2);
+      }
+
+      .upi-id {
+        color: #102344;
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+        overflow-wrap: anywhere;
+        text-align: left;
+      }
+
+      .copy-btn-upi {
+        border: none;
+        background: linear-gradient(145deg, #ff8a3c, #e55a00);
+        color: #ffffff;
+        padding: 8px 18px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 6px 15px rgba(245, 107, 23, 0.25);
+        transition: 0.2s;
+        flex-shrink: 0;
+      }
+
+      .copy-btn-upi:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 9px 18px rgba(245, 107, 23, 0.35);
+      }
+
+      .copy-btn-upi svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .divider {
+        width: 100%;
+        height: 1px;
+        background: #fbeadf;
+        margin: 20px 0;
+      }
+
+      .qr-area {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+      }
+
+      .qr-image-box {
+        width: 100%;
+        max-width: 260px;
+        aspect-ratio: 1 / 1;
+        padding: 8px;
+        background: #ffffff;
+        border: 1px solid #fbdcc9;
+        border-radius: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 25px rgba(190, 94, 16, 0.09);
+      }
+
+      .qr-image-box img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .upi-note {
+        margin-top: 20px;
+        width: 100%;
+        padding: 13px 15px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        border: 1px solid #fbdcc9;
+        border-radius: 17px;
+        background: linear-gradient(110deg, #fff6f0, #fff2f0);
+        justify-content: center;
+        text-align: center;
+      }
+
+      .upi-note p {
+        font-size: 11px;
+        line-height: 1.5;
+        color: #8a5b3c;
+        font-weight: 500;
+      }
+
+      .upi-note strong {
+        color: #e55a00;
+        font-weight: 800;
+      }
+
+      .qr-hint {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 23px;
+        padding-bottom: 4px;
+        color: #a07456;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .qr-hint .line {
+        width: 55px;
+        height: 1px;
+        background: #f8d9c4;
+      }
+
+      .qr-hint b {
+        color: #f56b17;
+        font-weight: 800;
+      }
+
+      /* ---------- responsive ---------- */
+      @media (max-width: 1040px) {
+        .cards-grid {
+          gap: 26px;
+        }
+        .bank-card-single {
+          padding: 30px 26px 28px;
+        }
+        .upi-card {
+          padding: 26px 22px 24px;
+        }
+      }
+
+      @media (max-width: 880px) {
+        .heading-wrapper h1 {
+          font-size: 34px;
+        }
+        .bank-header h2 {
+          font-size: 28px;
+        }
+        .header-content h2 {
+          font-size: 27px;
+        }
+        .bank-card-single {
+          padding: 26px 22px;
+        }
+      }
+
+      @media (max-width: 780px) {
+        .payment-options-section {
+          padding: 32px 16px 42px;
+        }
+        .cards-grid {
+          gap: 24px;
+        }
+        .card-col {
+          flex: 1 1 100%;
+          max-width: 520px;
+        }
+        .heading-wrapper h1 {
+          font-size: 32px;
+          letter-spacing: -1.1px;
+        }
+        .heading-wrapper p {
+          font-size: 15px;
+        }
+        .detail-row {
+          min-height: 52px;
+        }
+        .detail-label,
+        .copy-btn-bank {
+          font-size: 13.5px;
+        }
+        .copy-btn-bank {
+          padding: 12px 8px 12px 16px;
+        }
+      }
+
+      @media (max-width: 540px) {
+        .payment-options-section {
+          padding: 24px 12px 32px;
+        }
+        .heading-wrapper h1 {
+          font-size: 27px;
+          letter-spacing: -0.8px;
+        }
+        .heading-wrapper p {
+          font-size: 14px;
+        }
+        .heading-badge {
+          font-size: 11px;
+          padding: 6px 20px;
+        }
+        .bank-card-single {
+          padding: 22px 16px 20px;
+          border-radius: 26px;
+        }
+        .bank-header h2 {
+          font-size: 26px;
+        }
+        .bank-header p {
+          font-size: 13.5px;
+        }
+        .detail-row {
+          grid-template-columns: 36% 64%;
+          min-height: 48px;
+        }
+        .detail-label,
+        .copy-btn-bank {
+          font-size: 12.5px;
+        }
+        .detail-label {
+          padding: 10px 4px 10px 0;
+        }
+        .copy-btn-bank {
+          padding: 10px 0 10px 12px;
+        }
+        .copy-icon {
+          opacity: 1;
+          transform: scale(1);
+        }
+        .upi-card {
+          padding: 22px 16px 20px;
+          border-radius: 26px;
+        }
+        .header-content h2 {
+          font-size: 26px;
+        }
+        .header-content p {
+          font-size: 12px;
+        }
+        .upi-id {
+          font-size: 13px;
+        }
+        .copy-btn-upi {
+          padding: 10px 12px;
+          font-size: 11px;
+        }
+        .qr-image-box {
+          max-width: 210px;
+        }
+        .upi-note p {
+          font-size: 10px;
+        }
+        .secure-badge {
+          font-size: 11px;
+          padding: 10px 12px;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .bank-card-single {
+          padding: 18px 12px 16px;
+        }
+        .bank-header h2 {
+          font-size: 22px;
+        }
+        .detail-row {
+          grid-template-columns: 35% 65%;
+        }
+        .detail-label,
+        .copy-btn-bank {
+          font-size: 11.5px;
+          padding: 8px 2px 8px 0;
+        }
+        .copy-btn-bank {
+          padding: 8px 0 8px 8px;
+        }
+        .upi-input {
+          flex-wrap: wrap;
+          justify-content: center;
+          padding: 10px;
+        }
+        .upi-id {
+          text-align: center;
+          width: 100%;
+        }
+        .copy-btn-upi {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="payment-options-section">
+      <!-- HEADING -->
+      <div class="heading-wrapper">
+        <span class="heading-badge">Payment Options</span>
+        <h1>Choose Your <span>Payment Method</span></h1>
+        <p>
+          Pay securely via bank transfer or UPI — whichever is convenient for
+          you.
+        </p>
+      </div>
+
+      <!-- TWO CARDS SIDE BY SIDE -->
+      <div class="cards-grid">
+        <!-- ================= LEFT: BANK TRANSFER ================= -->
+        <div class="card-col">
+          <div class="bank-card-single">
+            <div class="bank-header">
+              <!-- <span class="bank-tag">Bank Transfer</span> -->
+              <h2>Bank <span>Transfer</span></h2>
+              <p>
+                You can make the payment directly to our official bank account.
+              </p>
+            </div>
+
+            <div class="header-divider"></div>
+
+            <div class="bank-name-tag">State Bank of India</div>
+
+            <div class="bank-details">
+              <!-- Account Name -->
+              <div class="detail-row">
+                <div class="detail-label">Account Name</div>
+                <div class="detail-value">
+                  <button
+                    class="copy-btn-bank"
+                    data-copy="Rajesh Kumar Pandey"
+                    aria-label="Copy account name"
+                  >
+                    <span class="copy-text">Rajesh Kumar Pandey</span>
+                    <svg
+                      class="copy-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect
+                        x="9"
+                        y="9"
+                        width="13"
+                        height="13"
+                        rx="2"
+                        ry="2"
+                      ></rect>
+                      <path
+                        d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                      ></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Bank Name -->
+              <div class="detail-row">
+                <div class="detail-label">Bank Name</div>
+                <div class="detail-value">
+                  <button
+                    class="copy-btn-bank"
+                    data-copy="State Bank of India"
+                    aria-label="Copy bank name"
+                  >
+                    <span class="copy-text">State Bank of India</span>
+                    <svg
+                      class="copy-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect
+                        x="9"
+                        y="9"
+                        width="13"
+                        height="13"
+                        rx="2"
+                        ry="2"
+                      ></rect>
+                      <path
+                        d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                      ></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Account Number -->
+              <div class="detail-row">
+                <div class="detail-label">Account Number</div>
+                <div class="detail-value account-number">
+                  <button
+                    class="copy-btn-bank"
+                    data-copy="11233947115"
+                    aria-label="Copy account number"
+                  >
+                    <span class="copy-text">11233947115</span>
+                    <svg
+                      class="copy-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect
+                        x="9"
+                        y="9"
+                        width="13"
+                        height="13"
+                        rx="2"
+                        ry="2"
+                      ></rect>
+                      <path
+                        d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                      ></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- SWIFT -->
+              <div class="detail-row">
+                <div class="detail-label">SWIFT/BIC Code</div>
+                <div class="detail-value swift-code">
+                  <button
+                    class="copy-btn-bank"
+                    data-copy="SBIN0003142"
+                    aria-label="Copy SWIFT BIC code"
+                  >
+                    <span class="copy-text">SBIN0003142</span>
+                    <svg
+                      class="copy-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect
+                        x="9"
+                        y="9"
+                        width="13"
+                        height="13"
+                        rx="2"
+                        ry="2"
+                      ></rect>
+                      <path
+                        d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                      ></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Branch -->
+              <div class="detail-row">
+                <div class="detail-label">Bank Address</div>
+                <div class="detail-value">
+                  <button
+                    class="copy-btn-bank"
+                    data-copy="Rajabagan Dockyard Branch"
+                    aria-label="Copy bank address"
+                  >
+                    <span class="copy-text">Rajabagan Dockyard Branch</span>
+                    <svg
+                      class="copy-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect
+                        x="9"
+                        y="9"
+                        width="13"
+                        height="13"
+                        rx="2"
+                        ry="2"
+                      ></rect>
+                      <path
+                        d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                      ></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Security badge — Bank Transfer -->
+            <div class="secure-badge">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <span
+                ><strong>100% Safe &amp; Encrypted</strong> · ALL payments are
+                processed securely.</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= RIGHT: UPI ================= -->
+        <div class="card-col">
+          <div class="upi-card">
+            <div class="payment-header">
+              <div class="header-content">
+                <h2>Pay Using <span>UPI</span></h2>
+                <p>
+                  Copy the UPI ID or scan the QR code below to complete your
+                  payment instantly and securely.
+                </p>
+              </div>
+            </div>
+
+            <div class="upi-area">
+              <div class="upi-header">
+                UPI ID
+                <span class="mini-badge">✔ SECURE</span>
+              </div>
+
+              <div class="upi-input">
+                <span class="upi-id" id="upiId">123456devya@oksbi</span>
+                <button
+                  class="copy-btn-upi"
+                  id="upiCopyBtn"
+                  onclick="copyUPI()"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <rect x="8" y="8" width="12" height="12" rx="2" />
+                    <path
+                      d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"
+                    />
+                  </svg>
+                  <span id="copyText">Copy</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="qr-area">
+              <div class="qr-image-box">
+                <img src="Photos/Qr.png" alt="UPI Payment QR Code" />
+              </div>
+            </div>
+
+            <div class="upi-note">
+              <p>
+                <strong>100% Safe &amp; Encrypted</strong><br />
+                UPI payments are processed securely.
+              </p>
+            </div>
+
+            <div class="qr-hint">
+              <div class="line"></div>
+              <span>BHIM -<b> UPI</b></span>
+              <div class="line"></div>
+            </div>
+
+            <!-- Security badge — UPI -->
+            <!-- <div class="secure-badge">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              <span
+                ><strong>100% Safe &amp; Encrypted</strong> · ALL payments are
+                processed securely.</span
+              >
+            </div> -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+      (function () {
+        function copyToClipboard(text) {
+          if (navigator.clipboard && window.isSecureContext) {
+            return navigator.clipboard.writeText(text);
+          }
+          return new Promise((resolve, reject) => {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.top = "-9999px";
+            textarea.style.left = "-9999px";
+            textarea.setAttribute("readonly", "");
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+              const ok = document.execCommand("copy");
+              document.body.removeChild(textarea);
+              ok ? resolve() : reject(new Error("Copy command failed"));
+            } catch (err) {
+              document.body.removeChild(textarea);
+              reject(err);
+            }
+          });
+        }
+
+        const bankButtons = document.querySelectorAll(".copy-btn-bank");
+        bankButtons.forEach((btn) => {
+          btn.addEventListener("click", async function (e) {
+            e.preventDefault();
+            const text = btn.getAttribute("data-copy");
+            if (!text) return;
+            try {
+              await copyToClipboard(text);
+              btn.classList.add("copied");
+              if (btn._copyTimer) clearTimeout(btn._copyTimer);
+              btn._copyTimer = setTimeout(() => {
+                btn.classList.remove("copied");
+              }, 1500);
+            } catch (err) {
+              console.error("Failed to copy text:", err);
+            }
+          });
+        });
+
+        window.copyUPI = function () {
+          const upiId = document.getElementById("upiId").innerText.trim();
+          const copyTextSpan = document.getElementById("copyText");
+          const copyBtn = document.getElementById("upiCopyBtn");
+
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard
+              .writeText(upiId)
+              .then(() => showUpiCopied(copyTextSpan, copyBtn))
+              .catch(() => fallbackUpiCopy(upiId, copyTextSpan, copyBtn));
+          } else {
+            fallbackUpiCopy(upiId, copyTextSpan, copyBtn);
+          }
+        };
+
+        function showUpiCopied(copyTextSpan, copyBtn) {
+          copyTextSpan.innerText = "Copied!";
+          if (copyBtn)
+            copyBtn.style.background =
+              "linear-gradient(145deg, #1a9e5c, #0d7a3f)";
+          setTimeout(() => {
+            copyTextSpan.innerText = "Copy";
+            if (copyBtn)
+              copyBtn.style.background =
+                "linear-gradient(145deg, #ff8a3c, #e55a00)";
+          }, 2000);
+        }
+
+        function fallbackUpiCopy(text, copyTextSpan, copyBtn) {
+          const input = document.createElement("textarea");
+          input.value = text;
+          input.style.position = "fixed";
+          input.style.top = "-9999px";
+          input.style.left = "-9999px";
+          document.body.appendChild(input);
+          input.select();
+          try {
+            document.execCommand("copy");
+            showUpiCopied(copyTextSpan, copyBtn);
+          } catch (err) {
+            console.error("Fallback copy failed", err);
+          }
+          document.body.removeChild(input);
+        }
+      })();
+    </script>
+  </body>
+</html>
+
+<!-- ----- Footer -----  -->
+<div id="footer-container"></div>

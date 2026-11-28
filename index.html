@@ -1,1428 +1,20 @@
-<!-- ------header------ -->
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no"
-    />
-    <title>Edu Stockx - Trading Courses</title>
-
-    <!-- Font Awesome (only external dependency) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rajesh Academy</title>
     <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="icon"
+      href="Photos/rajesh-logo-favicon.png"
+      type="image/x-icon"
     />
-
-    <style>
-      /* ========== RESET & BASE ========== */
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      html {
-        -webkit-text-size-adjust: 100%;
-        text-size-adjust: 100%;
-      }
-
-      body {
-        font-family:
-          "Inter",
-          system-ui,
-          -apple-system,
-          sans-serif;
-        background: #000;
-        color: #fff;
-        margin: 0;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-      }
-
-      input,
-      select,
-      textarea,
-      button,
-      a,
-      [role="button"] {
-        touch-action: manipulation;
-        -webkit-tap-highlight-color: transparent;
-      }
-
-      a {
-        text-decoration: none;
-        color: inherit;
-      }
-
-      button {
-        background: none;
-        border: none;
-        cursor: pointer;
-        font-family: inherit;
-        color: inherit;
-      }
-
-      img {
-        display: block;
-        max-width: 100%;
-      }
-
-      ul {
-        list-style: none;
-      }
-
-      /* ========== SCROLLBAR ========== */
-      /* ::-webkit-scrollbar {
-        width: 6px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #111;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #ecae17;
-        border-radius: 10px;
-      } */
-
-      /* ========== UTILITY ========== */
-      .hidden {
-        display: none !important;
-      }
-
-      /* ========== HEADER ========== */
-      .header-wrapper {
-        position: relative;
-      }
-
-      .sticky-header {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        z-index: 50;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        background-color: black;
-        transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
-      }
-
-      .header-scrolled {
-        background-color: rgba(0, 0, 0, 0.96);
-        backdrop-filter: blur(20px);
-        border-bottom-color: rgba(255, 255, 255, 0.15);
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
-      }
-
-      .header-inner {
-        max-width: 1320px;
-        margin: 0 auto;
-        padding: 0 1rem;
-      }
-
-      @media (min-width: 640px) {
-        .header-inner {
-          padding: 0 1.5rem;
-        }
-      }
-
-      @media (min-width: 1024px) {
-        .header-inner {
-          padding: 0 2rem;
-        }
-      }
-
-      .header-bar {
-        height: 72px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-      }
-
-      @media (min-width: 1024px) {
-        .header-bar {
-          height: 82px;
-        }
-      }
-
-      /* ---------- Logo ---------- */
-      .logo-wrap {
-        display: flex;
-        align-items: center;
-        flex-shrink: 0;
-      }
-
-      .logo-link {
-        display: block;
-        transition: transform 0.2s ease;
-      }
-
-      .logo-link:hover {
-        transform: scale(1.05);
-      }
-
-      .custom-logo {
-        height: 3rem;
-        width: auto;
-        object-fit: contain;
-        transition: all 0.2s ease;
-        filter: brightness(1.5);
-      }
-
-      /* ---------- Header right ---------- */
-      .header-right {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        margin-left: auto;
-      }
-
-      @media (min-width: 1024px) {
-        .header-right {
-          gap: 2rem;
-          margin-left: 0;
-          flex: 1;
-          justify-content: center;
-        }
-      }
-
-      /* ---------- Desktop nav ---------- */
-      .desktop-nav {
-        display: none;
-      }
-
-      @media (min-width: 1024px) {
-        .desktop-nav {
-          display: flex;
-          flex: 1;
-          justify-content: center;
-        }
-      }
-
-      .nav-list {
-        display: flex;
-        align-items: center;
-        gap: 0;
-      }
-
-      .nav-link {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.625rem 0.75rem;
-        border-radius: 0.75rem;
-        color: #fff;
-        font-weight: 600;
-        font-size: 15px;
-        transition: all 0.2s ease;
-      }
-
-      .nav-link:hover {
-        background: rgba(255, 255, 255, 0.1);
-      }
-
-      .nav-link.active-mega {
-        background: rgba(255, 255, 255, 0.1);
-        color: #ecae17;
-      }
-
-      .nav-chevron {
-        font-size: 10px;
-        transition: transform 0.2s ease;
-      }
-
-      .nav-chevron.rotate-180 {
-        transform: rotate(180deg);
-      }
-
-      /* ---------- Mega dropdown ---------- */
-      .mega-parent {
-        position: relative;
-      }
-
-      .mega-panel {
-        position: absolute;
-        top: 60px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 820px;
-        max-width: 90vw;
-        background: #fff;
-        border-radius: 1.5rem;
-        box-shadow:
-          0 30px 50px -20px rgba(0, 0, 0, 0.7),
-          0 0 0 1px rgba(255, 255, 255, 0.1);
-        z-index: 50;
-        display: none;
-      }
-
-      .mega-panel.open {
-        display: block;
-      }
-
-      @media (min-width: 1280px) {
-        .mega-panel {
-          max-width: 820px;
-        }
-      }
-
-      .mega-grid {
-        display: grid;
-        grid-template-columns: 1fr 300px;
-        gap: 1.5rem;
-        padding: 1.5rem;
-      }
-
-      .mega-heading {
-        color: #6b7280;
-        font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-bottom: 1rem;
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-      }
-
-      .mega-heading i {
-        font-size: 12px;
-        color: #2563eb;
-      }
-
-      .course-list {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-      }
-
-      .course-item {
-        display: flex;
-        gap: 0.75rem;
-        align-items: flex-start;
-        padding: 0.5rem 0.75rem;
-        border-radius: 12px;
-        transition: all 0.2s ease;
-        border-left: 3px solid transparent;
-        cursor: pointer;
-      }
-
-      .course-item:hover {
-        background: #eff6ff;
-        border-left-color: #2563eb;
-      }
-
-      .course-item:hover .course-icon {
-        background: #dbeafe;
-        color: #1e40af;
-      }
-
-      .course-item:hover h5 {
-        color: #1e40af;
-      }
-
-      .course-icon {
-        width: 38px;
-        height: 38px;
-        background: #eff6ff;
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        color: #2563eb;
-        font-size: 1rem;
-        transition: all 0.2s ease;
-      }
-
-      .course-item h5 {
-        font-size: 14px;
-        font-weight: 700;
-        color: #111827;
-        line-height: 1.25;
-        margin: 0;
-      }
-
-      .course-item p {
-        font-size: 11px;
-        color: #6b7280;
-        margin: 0;
-      }
-
-      .tag-blue {
-        color: #2563eb;
-        font-weight: 500;
-        font-size: 11px;
-        margin-left: 0.25rem;
-      }
-
-      /* ---------- Course preview panel ---------- */
-      .course-preview-panel {
-        background: #fff;
-        border-radius: 20px;
-        padding: 16px;
-        border: 1px solid #e5e7eb;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .course-preview-panel img {
-        width: 100%;
-        height: 210px;
-        object-fit: cover;
-        border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      }
-
-      .course-preview-badge {
-        background: #2563eb;
-        color: #fff;
-        font-size: 10px;
-        font-weight: 700;
-        padding: 3px 10px;
-        border-radius: 100px;
-        display: inline-block;
-        letter-spacing: 0.4px;
-        margin-top: 0.75rem;
-      }
-
-      .course-preview-title {
-        font-size: 16px;
-        font-weight: 700;
-        color: #111827;
-        margin-top: 12px;
-        line-height: 1.3;
-      }
-
-      .course-preview-desc {
-        font-size: 12px;
-        color: #6b7280;
-        margin-top: 6px;
-        line-height: 1.5;
-      }
-
-      .course-preview-meta {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        margin-top: 10px;
-        font-size: 11px;
-        color: #2563eb;
-        font-weight: 600;
-      }
-
-      /* ---------- Join button (desktop) ---------- */
-      .btn-join {
-        display: none;
-        height: 42px;
-        padding: 0 1.5rem;
-        border-radius: 0.375rem;
-        background: #ecae17;
-        color: #000;
-        font-weight: 700;
-        align-items: center;
-        justify-content: center;
-        transition: all 0.2s ease;
-        font-size: 14px;
-        flex-shrink: 0;
-      }
-
-      .btn-join:hover {
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-        transform: scale(1.05);
-      }
-
-      @media (min-width: 1024px) {
-        .btn-join {
-          display: flex;
-        }
-      }
-
-      /* ---------- Hamburger ---------- */
-      .hamburger-wrap {
-        display: flex;
-        align-items: center;
-        flex-shrink: 0;
-      }
-
-      @media (min-width: 1024px) {
-        .hamburger-wrap {
-          display: none;
-        }
-      }
-
-      .mobile-hamburger {
-        color: #fff;
-        line-height: 1;
-        font-size: 2rem;
-        padding: 0.25rem;
-        margin-right: -0.25rem;
-      }
-
-      @media (max-width: 1023px) {
-        .mobile-hamburger {
-          font-size: 1.8rem;
-        }
-        .custom-logo {
-          height: 3.2rem !important;
-        }
-      }
-
-      @media (max-width: 768px) {
-        .sticky-header {
-          background-color: #000 !important;
-          backdrop-filter: none !important;
-          border-bottom-color: rgba(255, 255, 255, 0.1);
-        }
-
-        .sticky-header.header-scrolled {
-          background-color: #000 !important;
-          backdrop-filter: none !important;
-          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
-        }
-
-        .custom-logo {
-          height: 4rem !important;
-        }
-      }
-
-      @media (max-width: 480px) {
-        .custom-logo {
-          height: 4.8rem !important;
-        }
-        .mobile-hamburger {
-          font-size: 1.6rem;
-        }
-      }
-
-      /* ---------- Overlay ---------- */
-      .mega-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.4);
-        backdrop-filter: blur(4px);
-        z-index: 40;
-        display: none;
-      }
-
-      .mega-overlay.open {
-        display: block;
-      }
-
-      /* ---------- Mobile menu ---------- */
-      .mobile-menu {
-        position: fixed;
-        inset: 0;
-        background: #fff;
-        z-index: 100;
-        overflow-y: auto;
-        display: none;
-      }
-
-      .mobile-menu.open {
-        display: block;
-      }
-
-      .mobile-menu-header {
-        position: sticky;
-        top: 0;
-        background: #000;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-        padding: 1rem 1.25rem;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        z-index: 10;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-      }
-
-      .mobile-menu-header img {
-        height: 3rem;
-        width: auto;
-        object-fit: contain;
-      }
-
-      .mobile-close-btn {
-        color: #fff;
-        font-size: 2.5rem !important;
-        line-height: 1;
-        font-weight: 300;
-        padding: 0;
-      }
-
-      .mobile-menu-body {
-        padding: 1.25rem;
-        padding-bottom: 5rem;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-      }
-
-      .mobile-link {
-        display: block;
-        padding: 0.75rem 0;
-        font-size: 18px;
-        font-weight: 600;
-        color: #111827;
-        border-bottom: 1px solid #e5e7eb;
-      }
-
-      .mobile-link i {
-        color: #ecae17;
-        margin-right: 0.75rem;
-        width: 1.5rem;
-        text-align: center;
-      }
-
-      /* Mobile submenu */
-      .mobile-submenu-wrap {
-        border-bottom: 1px solid #e5e7eb;
-        padding-bottom: 0.5rem;
-      }
-
-      .mobile-submenu-toggle {
-        padding: 0.75rem 0;
-        font-size: 18px;
-        font-weight: 600;
-        color: #111827;
-        width: 100%;
-        text-align: left;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .mobile-submenu-toggle i.fa-graduation-cap {
-        color: #ecae17;
-        margin-right: 0.75rem;
-      }
-
-      .mobile-submenu-chevron {
-        color: #9ca3af;
-        transition: transform 0.2s ease;
-        margin-left: 1rem;
-      }
-
-      .mobile-submenu-chevron.rotate-180 {
-        transform: rotate(180deg);
-      }
-
-      .mobile-submenu-content {
-        padding-left: 1.5rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-        margin-top: 0.5rem;
-        display: none;
-      }
-
-      .mobile-submenu-content.open {
-        display: flex;
-      }
-
-      .mobile-course-link {
-        display: flex;
-        gap: 0.75rem;
-        padding: 0.5rem 0;
-        align-items: center;
-      }
-
-      .mobile-course-icon {
-        width: 40px;
-        height: 40px;
-        background: #eff6ff;
-        border-radius: 0.75rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-      }
-
-      .mobile-course-icon i {
-        color: #2563eb;
-      }
-
-      .mobile-course-text .course-name {
-        font-weight: 600;
-        color: #111827;
-        font-size: 13px;
-        line-height: 1.25;
-      }
-
-      .mobile-course-text .course-type {
-        font-size: 10px;
-        color: #2563eb;
-        font-weight: 500;
-      }
-
-      .mobile-join-wrap {
-        padding-top: 1.5rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-      }
-
-      .btn-mobile-join {
-        display: block;
-        width: 100%;
-        padding: 0.875rem 0;
-        background: #ecae17;
-        color: #000;
-        text-align: center;
-        border-radius: 0.375rem;
-        font-weight: 700;
-      }
-
-      .mobile-social-wrap {
-        padding-top: 2rem;
-        border-top: 1px solid #e5e7eb;
-        margin-top: 1rem;
-      }
-
-      .mobile-social-label {
-        color: #9ca3af;
-        font-size: 12px;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        font-weight: 600;
-        margin-bottom: 1rem;
-        text-align: center;
-      }
-
-      .mobile-social-icons {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 1.25rem;
-      }
-
-      .mobile-social-icon {
-        width: 44px;
-        height: 44px;
-        background: #f3f4f6;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #ecae17;
-        font-size: 1.25rem;
-        transition: all 0.2s ease;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-      }
-
-      .mobile-social-icon:hover {
-        background: #ecae17;
-        color: #fff;
-      }
-
-      /* ---------- Gold accent ---------- */
-      .accent-gold {
-        color: #ecae17;
-      }
-      .bg-accent-gold {
-        background-color: #ecae17;
-      }
-      .border-accent-gold {
-        border-color: #ecae17;
-      }
-    </style>
   </head>
-
-  <body>
-    <div class="header-wrapper">
-      <!-- ================= HEADER ================= -->
-      <header id="siteHeader" class="sticky-header">
-        <div class="header-inner">
-          <div class="header-bar">
-            <!-- Logo -->
-            <div class="logo-wrap">
-              <a href="/" class="logo-link">
-                <img
-                  src="Photos/rajesh-logo.png"
-                  alt="Edu Stockx"
-                  class="custom-logo"
-                  onerror="
-                    this.src = 'https://placehold.co/100x40?text=FX';
-                    this.onerror = null;
-                  "
-                />
-              </a>
-            </div>
-
-            <!-- Right side -->
-            <div class="header-right">
-              <!-- Desktop nav -->
-              <nav class="desktop-nav" id="desktopNav">
-                <ul class="nav-list">
-                  <li><a href="index.html" class="nav-link">Home</a></li>
-                  <li><a href="About.html" class="nav-link">About Us</a></li>
-
-                  <!-- ===== Our Courses Mega Dropdown ===== -->
-                  <li class="mega-parent" id="megaParent">
-                    <button type="button" class="nav-link" id="megaToggle">
-                      Our Courses
-                      <i
-                        class="fas fa-chevron-down nav-chevron"
-                        id="megaChevron"
-                      ></i>
-                    </button>
-
-                    <div class="mega-panel" id="megaPanel">
-                      <div class="mega-grid">
-                        <!-- Left: course list -->
-                        <div>
-                          <h4 class="mega-heading">
-                            <i class="fas fa-graduation-cap"></i>
-                            All Courses
-                          </h4>
-                          <div class="course-list">
-                            <!-- Course 1 -->
-                            <a
-                              href="Courses/Complete-Technical-Analysis-SMC-Online.html"
-                              class="course-item"
-                              data-course="tech"
-                            >
-                              <div class="course-icon">
-                                <i class="fas fa-chart-bar"></i>
-                              </div>
-                              <div>
-                                <h5>
-                                  Complete Technical Analysis + SMC
-                                  <span class="tag-blue"
-                                    >(Online Interactive)</span
-                                  >
-                                </h5>
-                                <p>
-                                  Master technical analysis with smart money
-                                  concepts
-                                </p>
-                              </div>
-                            </a>
-                            <!-- Course 2 -->
-                            <a
-                              href="Courses/Crypto-Commodities-Class-Recordings.html"
-                              class="course-item"
-                              data-course="cryptoRec"
-                            >
-                              <div class="course-icon">
-                                <i class="fab fa-bitcoin"></i>
-                              </div>
-                              <div>
-                                <h5>
-                                  Crypto &amp; Commodities Trading
-                                  <span class="tag-blue"
-                                    >(Class Recordings)</span
-                                  >
-                                </h5>
-                                <p>
-                                  Learn crypto and commodities trading at your
-                                  pace
-                                </p>
-                              </div>
-                            </a>
-                            <!-- Course 3 -->
-                            <a
-                              href="Courses/Crypto-Commodities-Online.html"
-                              class="course-item"
-                              data-course="cryptoLive"
-                            >
-                              <div class="course-icon">
-                                <i class="fas fa-coins"></i>
-                              </div>
-                              <div>
-                                <h5>
-                                  Crypto &amp; Commodities Trading
-                                  <span class="tag-blue"
-                                    >(Online Interactive)</span
-                                  >
-                                </h5>
-                                <p>Live interactive sessions with experts</p>
-                              </div>
-                            </a>
-                            <!-- Course 4 -->
-                            <a
-                              href="Courses/Options-Hedging-Recordings.html"
-                              class="course-item"
-                              data-course="optionsRec"
-                            >
-                              <div class="course-icon">
-                                <i class="fas fa-shield-alt"></i>
-                              </div>
-                              <div>
-                                <h5>
-                                  Options Trading &amp; Unique Hedging
-                                  Strategies
-                                  <span class="tag-blue"
-                                    >(Class Recordings)</span
-                                  >
-                                </h5>
-                                <p>
-                                  Advanced options strategies and hedging
-                                  techniques
-                                </p>
-                              </div>
-                            </a>
-                            <!-- Course 5 -->
-                            <a
-                              href="Courses/Options-Hedging-Online.html"
-                              class="course-item"
-                              data-course="optionsLive"
-                            >
-                              <div class="course-icon">
-                                <i class="fas fa-chart-pie"></i>
-                              </div>
-                              <div>
-                                <h5>
-                                  Options Trading &amp; Unique Hedging
-                                  Strategies
-                                  <span class="tag-blue"
-                                    >(Online Interactive)</span
-                                  >
-                                </h5>
-                                <p>Live interactive options trading mastery</p>
-                              </div>
-                            </a>
-                            <!-- Course 6 -->
-                            <a
-                              href="Courses/Price-Action-SMC-Recordings.html"
-                              class="course-item"
-                              data-course="priceAction"
-                            >
-                              <div class="course-icon">
-                                <i class="fa-brands fa-skyatlas"></i>
-                              </div>
-                              <div>
-                                <h5>
-                                  Price Action + Smart Money Concepts
-                                  <span class="tag-blue"
-                                    >(Class Recordings)</span
-                                  >
-                                </h5>
-                                <p>Decode price action with SMC methodology</p>
-                              </div>
-                            </a>
-                            <!-- Course 7 -->
-                            <a
-                              href="Courses/Python-Algo-Trading.html"
-                              class="course-item"
-                              data-course="python"
-                            >
-                              <div class="course-icon">
-                                <i class="fab fa-python"></i>
-                              </div>
-                              <div>
-                                <h5>Python Based Algo Trading Setup</h5>
-                                <p>
-                                  Build and deploy automated trading systems
-                                </p>
-                              </div>
-                            </a>
-                          </div>
-                        </div>
-
-                        <!-- Right: course preview -->
-                        <div class="course-preview-panel">
-                          <img id="previewImg" src="" alt="Course preview" />
-                          <span class="course-preview-badge">FEATURED</span>
-                          <h4
-                            class="course-preview-title"
-                            id="previewTitle"
-                          ></h4>
-                          <p class="course-preview-desc" id="previewDesc"></p>
-                          <div class="course-preview-meta">
-                            <i class="fas fa-play-circle"></i>
-                            <span id="previewMeta"></span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </li>
-
-                  <!-- <li><a href="Gallery.html" class="nav-link">Gallery</a></li> -->
-                  <li>
-                    <a href="Testimonial.html" class="nav-link">Testimonial</a>
-                  </li>
-                  <li>
-                    <a href="Payment-Mode.html" class="nav-link"
-                      >Payment Mode</a
-                    >
-                  </li>
-                  <li><a href="FAQ.html" class="nav-link">FAQ</a></li>
-                  <!-- <li><a href="Webinar.html" class="nav-link">Webinar</a></li> -->
-                  <li>
-                    <a href="Contact.html" class="nav-link">Contact Us</a>
-                  </li>
-                </ul>
-              </nav>
-
-              <!-- Join Us (desktop) -->
-              <a href="FreeWebinar.html" class="btn-join">Free Webinar</a>
-
-              <!-- Hamburger (mobile) -->
-              <div class="hamburger-wrap">
-                <button
-                  type="button"
-                  class="mobile-hamburger"
-                  id="hamburgerBtn"
-                  aria-label="Open menu"
-                >
-                  <i class="fas fa-bars"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <!-- Overlay -->
-      <div class="mega-overlay" id="megaOverlay"></div>
-
-      <!-- ================= MOBILE MENU ================= -->
-      <div class="mobile-menu" id="mobileMenu">
-        <div class="mobile-menu-header">
-          <img
-            src="images/Logo-eduStocks-Photoroom.png"
-            alt="Edu Stockx"
-            onerror="
-              this.src = 'https://placehold.co/100x40?text=FX';
-              this.onerror = null;
-            "
-          />
-          <button
-            type="button"
-            class="mobile-close-btn"
-            id="mobileCloseBtn"
-            aria-label="Close menu"
-          >
-            &times;
-          </button>
-        </div>
-
-        <div class="mobile-menu-body">
-          <a href="index.html" class="mobile-link">
-            <i class="fas fa-home"></i>Home
-          </a>
-          <a href="About.html" class="mobile-link">
-            <i class="fas fa-users"></i>About Us
-          </a>
-
-          <!-- Mobile Courses submenu -->
-          <div class="mobile-submenu-wrap">
-            <button
-              type="button"
-              class="mobile-submenu-toggle"
-              id="mobileSubmenuToggle"
-            >
-              <span> <i class="fas fa-graduation-cap"></i>Our Courses </span>
-              <i
-                class="fas fa-chevron-down mobile-submenu-chevron"
-                id="mobileSubmenuChevron"
-              ></i>
-            </button>
-
-            <div class="mobile-submenu-content" id="mobileSubmenuContent">
-              <a
-                href="Courses/Complete-Technical-Analysis-SMC-Online.html"
-                class="mobile-course-link"
-              >
-                <div class="mobile-course-icon">
-                  <i class="fas fa-chart-bar"></i>
-                </div>
-                <div class="mobile-course-text">
-                  <div class="course-name">
-                    Complete Technical Analysis + SMC
-                  </div>
-                  <div class="course-type">Online Interactive</div>
-                </div>
-              </a>
-              <a
-                href="Courses/Crypto-Commodities-Class-Recordings.html"
-                class="mobile-course-link"
-              >
-                <div class="mobile-course-icon">
-                  <i class="fab fa-bitcoin"></i>
-                </div>
-                <div class="mobile-course-text">
-                  <div class="course-name">
-                    Crypto &amp; Commodities Trading
-                  </div>
-                  <div class="course-type">Class Recordings</div>
-                </div>
-              </a>
-              <a
-                href="Courses/Crypto-Commodities-Online.html"
-                class="mobile-course-link"
-              >
-                <div class="mobile-course-icon">
-                  <i class="fas fa-coins"></i>
-                </div>
-                <div class="mobile-course-text">
-                  <div class="course-name">
-                    Crypto &amp; Commodities Trading
-                  </div>
-                  <div class="course-type">Online Interactive</div>
-                </div>
-              </a>
-              <a
-                href="Courses/Options-Hedging-Recordings.html"
-                class="mobile-course-link"
-              >
-                <div class="mobile-course-icon">
-                  <i class="fas fa-shield-alt"></i>
-                </div>
-                <div class="mobile-course-text">
-                  <div class="course-name">
-                    Options Trading &amp; Unique Hedging Strategies
-                  </div>
-                  <div class="course-type">Class Recordings</div>
-                </div>
-              </a>
-              <a
-                href="Courses/Options-Hedging-Online.html"
-                class="mobile-course-link"
-              >
-                <div class="mobile-course-icon">
-                  <i class="fas fa-chart-pie"></i>
-                </div>
-                <div class="mobile-course-text">
-                  <div class="course-name">
-                    Options Trading &amp; Unique Hedging Strategies
-                  </div>
-                  <div class="course-type">Online Interactive</div>
-                </div>
-              </a>
-              <a
-                href="Courses/Price-Action-SMC-Recordings.html"
-                class="mobile-course-link"
-              >
-                <div class="mobile-course-icon">
-                  <i class="fas fa-candlestick-chart"></i>
-                </div>
-                <div class="mobile-course-text">
-                  <div class="course-name">
-                    Price Action + Smart Money Concepts
-                  </div>
-                  <div class="course-type">Class Recordings</div>
-                </div>
-              </a>
-              <a
-                href="Courses/Python-Algo-Trading.html"
-                class="mobile-course-link"
-              >
-                <div class="mobile-course-icon">
-                  <i class="fab fa-python"></i>
-                </div>
-                <div class="mobile-course-text">
-                  <div class="course-name">Python Based Algo Trading Setup</div>
-                  <div class="course-type">Full Course</div>
-                </div>
-              </a>
-            </div>
-          </div>
-
-          <a href="Gallery.html" class="mobile-link">
-            <i class="fas fa-images"></i>Gallery
-          </a>
-          <a href="Testimonial.html" class="mobile-link">
-            <i class="fas fa-star"></i>Testimonial
-          </a>
-          <a href="Payment-Mode.html" class="mobile-link">
-            <i class="fas fa-credit-card"></i>Payment Mode
-          </a>
-          <a href="FAQ.html" class="mobile-link">
-            <i class="fas fa-question-circle"></i>FAQ
-          </a>
-          <a href="Webinar.html" class="mobile-link">
-            <i class="fas fa-video"></i>Webinar
-          </a>
-          <a href="Contact.html" class="mobile-link">
-            <i class="fas fa-envelope"></i>Contact Us
-          </a>
-
-          <div class="mobile-join-wrap">
-            <a href="https://t.me/EduStocksFx" class="btn-mobile-join"
-              >Join Us</a
-            >
-          </div>
-
-          <div class="mobile-social-wrap">
-            <p class="mobile-social-label">Follow Us</p>
-            <div class="mobile-social-icons">
-              <a
-                href="https://www.facebook.com/share/1CzT2inMuJ/"
-                class="mobile-social-icon"
-                aria-label="Facebook"
-              >
-                <i class="fab fa-facebook-f"></i>
-              </a>
-              <a href="#" class="mobile-social-icon" aria-label="YouTube">
-                <i class="fab fa-youtube"></i>
-              </a>
-              <a
-                href="https://www.instagram.com/edustocksfx?igsh=bGlhZzd2MW5nZGFz"
-                class="mobile-social-icon"
-                aria-label="Instagram"
-              >
-                <i class="fab fa-instagram"></i>
-              </a>
-              <a
-                href="https://t.me/edustockx"
-                class="mobile-social-icon"
-                aria-label="Telegram"
-              >
-                <i class="fab fa-telegram-plane"></i>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <script>
-      (function () {
-        "use strict";
-
-        // ---------- DOM refs ----------
-        var header = document.getElementById("siteHeader");
-        var megaParent = document.getElementById("megaParent");
-        var megaToggle = document.getElementById("megaToggle");
-        var megaChevron = document.getElementById("megaChevron");
-        var megaPanel = document.getElementById("megaPanel");
-        var megaOverlay = document.getElementById("megaOverlay");
-
-        var hamburgerBtn = document.getElementById("hamburgerBtn");
-        var mobileMenu = document.getElementById("mobileMenu");
-        var mobileCloseBtn = document.getElementById("mobileCloseBtn");
-        var mobileSubmenuToggle = document.getElementById(
-          "mobileSubmenuToggle",
-        );
-        var mobileSubmenuChevron = document.getElementById(
-          "mobileSubmenuChevron",
-        );
-        var mobileSubmenuContent = document.getElementById(
-          "mobileSubmenuContent",
-        );
-
-        var previewImg = document.getElementById("previewImg");
-        var previewTitle = document.getElementById("previewTitle");
-        var previewDesc = document.getElementById("previewDesc");
-        var previewMeta = document.getElementById("previewMeta");
-
-        // ---------- Course preview data ----------
-        var courseData = {
-          tech: {
-            img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&auto=format&fit=crop&q=60",
-            title: "Complete Technical Analysis + SMC",
-            desc: "Master technical analysis with smart money concepts in this online interactive course.",
-            meta: "Online Interactive",
-          },
-          cryptoRec: {
-            img: "https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=600&auto=format&fit=crop&q=60",
-            title: "Crypto & Commodities Trading",
-            desc: "Learn crypto and commodities trading at your own pace with recorded classes.",
-            meta: "Class Recordings",
-          },
-          cryptoLive: {
-            img: "https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=600&auto=format&fit=crop&q=60",
-            title: "Crypto & Commodities Trading",
-            desc: "Live interactive sessions with experts to trade crypto and commodities.",
-            meta: "Online Interactive",
-          },
-          optionsRec: {
-            img: "https://images.unsplash.com/photo-1633158829875-e5316a358c6f?w=600&auto=format&fit=crop&q=60",
-            title: "Options Trading & Unique Hedging Strategies",
-            desc: "Advanced options strategies and hedging techniques in recorded format.",
-            meta: "Class Recordings",
-          },
-          optionsLive: {
-            img: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=600&auto=format&fit=crop&q=60",
-            title: "Options Trading & Unique Hedging Strategies",
-            desc: "Live interactive options trading mastery with hedging strategies.",
-            meta: "Online Interactive",
-          },
-          priceAction: {
-            img: "https://images.unsplash.com/photo-1535320903710-d993d3d77d29?w=600&auto=format&fit=crop&q=60",
-            title: "Price Action + Smart Money Concepts",
-            desc: "Decode price action with SMC methodology through recorded classes.",
-            meta: "Class Recordings",
-          },
-          python: {
-            img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format&fit=crop&q=60",
-            title: "Python Based Algo Trading Setup",
-            desc: "Build and deploy automated trading systems using Python.",
-            meta: "Full Course",
-          },
-        };
-
-        // ---------- State ----------
-        var megaOpen = false;
-        var closeTimeout = null;
-        var mobileOpen = false;
-        var mobileSubmenuOpen = false;
-
-        // ---------- Header scroll ----------
-        function onScroll() {
-          if (window.scrollY > 20) {
-            header.classList.add("header-scrolled");
-          } else {
-            header.classList.remove("header-scrolled");
-          }
-        }
-        window.addEventListener("scroll", onScroll, { passive: true });
-        onScroll();
-
-        // ---------- Course preview ----------
-        function setCoursePreview(key) {
-          var data = courseData[key] || courseData.tech;
-          previewImg.src = data.img;
-          previewImg.alt = data.title;
-          previewTitle.textContent = data.title;
-          previewDesc.textContent = data.desc;
-          previewMeta.textContent = data.meta;
-        }
-
-        // Attach hover listeners to course items
-        var courseItems = megaPanel.querySelectorAll(".course-item");
-        courseItems.forEach(function (item) {
-          item.addEventListener("mouseenter", function () {
-            var key = item.getAttribute("data-course");
-            if (key) setCoursePreview(key);
-          });
-        });
-
-        // Initialize preview with first course
-        setCoursePreview("tech");
-
-        // ---------- Mega menu ----------
-        function openMega() {
-          cancelClose();
-          megaOpen = true;
-          megaPanel.classList.add("open");
-          megaOverlay.classList.add("open");
-          megaChevron.classList.add("rotate-180");
-          megaToggle.classList.add("active-mega");
-        }
-
-        function closeMega() {
-          megaOpen = false;
-          megaPanel.classList.remove("open");
-          megaOverlay.classList.remove("open");
-          megaChevron.classList.remove("rotate-180");
-          megaToggle.classList.remove("active-mega");
-        }
-
-        function closeMegaDelayed() {
-          closeTimeout = setTimeout(function () {
-            if (megaOpen) {
-              closeMega();
-            }
-          }, 100);
-        }
-
-        function cancelClose() {
-          if (closeTimeout) {
-            clearTimeout(closeTimeout);
-            closeTimeout = null;
-          }
-        }
-
-        // Toggle on click (for touch/accessibility)
-        megaToggle.addEventListener("click", function (e) {
-          e.stopPropagation();
-          if (megaOpen) {
-            closeMega();
-          } else {
-            openMega();
-          }
-        });
-
-        // Hover open / delayed close
-        megaParent.addEventListener("mouseenter", openMega);
-        megaParent.addEventListener("mouseleave", closeMegaDelayed);
-
-        // Keep open when hovering the panel itself
-        megaPanel.addEventListener("mouseenter", cancelClose);
-        megaPanel.addEventListener("mouseleave", closeMegaDelayed);
-
-        // Close on overlay click
-        megaOverlay.addEventListener("click", function () {
-          closeMega();
-        });
-
-        // Close on Escape
-        document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape") {
-            if (megaOpen) closeMega();
-            if (mobileOpen) closeMobile();
-          }
-        });
-
-        // Close on outside click
-        document.addEventListener("click", function (e) {
-          if (megaOpen && !megaParent.contains(e.target)) {
-            closeMega();
-          }
-        });
-
-        // Prevent panel clicks from bubbling to document
-        megaPanel.addEventListener("click", function (e) {
-          e.stopPropagation();
-        });
-
-        // ---------- Mobile menu ----------
-        function openMobile() {
-          mobileOpen = true;
-          mobileMenu.classList.add("open");
-          document.body.style.overflow = "hidden";
-          document.body.style.position = "fixed";
-          document.body.style.width = "100%";
-        }
-
-        function closeMobile() {
-          mobileOpen = false;
-          mobileMenu.classList.remove("open");
-          document.body.style.overflow = "";
-          document.body.style.position = "";
-          document.body.style.width = "";
-        }
-
-        hamburgerBtn.addEventListener("click", openMobile);
-        mobileCloseBtn.addEventListener("click", closeMobile);
-
-        // Close when clicking the backdrop (outside the body content)
-        mobileMenu.addEventListener("click", function (e) {
-          if (e.target === mobileMenu) closeMobile();
-        });
-
-        // ---------- Mobile submenu ----------
-        mobileSubmenuToggle.addEventListener("click", function () {
-          mobileSubmenuOpen = !mobileSubmenuOpen;
-          mobileSubmenuContent.classList.toggle("open", mobileSubmenuOpen);
-          mobileSubmenuChevron.classList.toggle(
-            "rotate-180",
-            mobileSubmenuOpen,
-          );
-        });
-
-        // ---------- Cleanup on page unload (optional, good practice) ----------
-        window.addEventListener("beforeunload", function () {
-          if (closeTimeout) clearTimeout(closeTimeout);
-        });
-
-        // Re-evaluate on window resize (close mobile menu if going desktop)
-        window.addEventListener("resize", function () {
-          if (window.innerWidth >= 1024 && mobileOpen) {
-            closeMobile();
-          }
-        });
-      })();
-    </script>
-  </body>
+  <body></body>
 </html>
+
+<!-- ------header------ -->
+<div id="header-container"></div>
 
 <!-- --- hero ---  -->
 <!doctype html>
@@ -1430,7 +22,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Forex Academy — Grid Flip</title>
+    <title>Market Academy — Grid Flip</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
@@ -1454,7 +46,7 @@
       /* ===== HERO ===== */
       .fx-hero {
         position: relative;
-        min-height: 700px;
+        min-height: 730px;
         width: 100%;
         display: flex;
         align-items: center;
@@ -1699,6 +291,46 @@
         }
       }
 
+      /* --- Additional responsive tweaks (no desktop change) --- */
+      @media (max-width: 480px) {
+        .fx-hero {
+          min-height: auto !important;
+          padding: 5rem 1rem 2rem;
+        }
+        .fx-content {
+          padding: 33px 20px 35px;
+          background: #000000a1;
+          border-radius: 8px;
+        }
+        .fx-heading {
+          font-size: clamp(28px, 8vw, 40px);
+          letter-spacing: -0.5px;
+        }
+        .fx-description {
+          font-size: 13px;
+          line-height: 1.7;
+        }
+        .fx-actions {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 16px;
+        }
+        .fx-primary {
+          padding: 13px 22px;
+          font-size: 12px;
+          width: 100%;
+          justify-content: center;
+        }
+        .fx-secondary {
+          font-size: 12px;
+          align-self: flex-start;
+        }
+        .fx-line {
+          width: 50px;
+          margin-bottom: 22px;
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         .fx-cell-inner {
           transition: none;
@@ -1721,7 +353,7 @@
             <span>BUILD YOUR KNOWLEDGE.</span>
           </h1>
           <p class="fx-description">
-            Develop a deeper understanding of Forex through structured
+            Develop a deeper understanding of Market through structured
             education, practical market knowledge and disciplined trading
             principles.
           </p>
@@ -1730,7 +362,7 @@
               EXPLORE COURSES
               <i class="fa-solid fa-arrow-right"></i>
             </a>
-            <a href="#academy" class="fx-secondary"> DISCOVER THE ACADEMY </a>
+            <a href="About.html" class="fx-secondary"> DISCOVER THE ACADEMY </a>
           </div>
         </div>
       </div>
@@ -1752,9 +384,9 @@
      IMAGES (complete photographs)
   ===================================== */
       const images = [
-        "https://images.unsplash.com/photo-1563387852576-964bc31b73af?w=1600&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1511300636408-a63a89df3482?w=1600&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600&auto=format&fit=crop&q=85",
+        "Photos/hero1.png",
+        "Photos/bgg.jfif",
+        "Photos/hero2.png",
       ];
 
       const imageArea = document.getElementById("fxImageArea");
@@ -2106,7 +738,7 @@
       }
 
       /* =========================================
-       MOBILE
+       MOBILE — strict 2x2 grid, session stays in row 2
     ========================================= */
 
       @media (max-width: 600px) {
@@ -2115,71 +747,123 @@
         }
 
         .impact-stats-inner {
+          /* 2 columns, no explicit row count needed */
           grid-template-columns: 1fr 1fr;
-          padding: 22px 12px;
+          padding: 16px 10px;
           border-radius: 18px;
-          row-gap: 12px;
+          row-gap: 8px;
+          column-gap: 0;
         }
 
-        .impact-stat {
-          flex-direction: column;
-          text-align: center;
-          gap: 5px;
-          padding: 12px 5px;
-        }
-
+        /* Hide all dividers on mobile */
         .impact-divider {
           display: none;
         }
 
-        .impact-icon {
-          width: 38px;
-          height: 38px;
-          font-size: 29px;
-          margin-bottom: 5px;
-        }
-
-        .impact-number {
-          font-size: 32px;
-          margin-bottom: 5px;
-        }
-
-        .impact-content p {
-          font-size: 11px;
-          line-height: 1.7;
-          white-space: normal;
-        }
-
+        /* Each stat — including the session stat — becomes a
+           normal 2x2 grid cell. No grid-column spanning. */
+        .impact-stat,
         .impact-stat-session {
-          grid-column: 1 / -1;
-          flex-direction: row;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
           justify-content: center;
-          gap: 12px;
-          padding-top: 17px;
-          border-top: 1px solid rgba(255, 255, 255, 0.16);
+          text-align: center;
+          gap: 3px;
+          padding: 10px 4px;
+          /* ensure no spanning */
+          grid-column: auto;
+          min-width: 0;
         }
 
-        .impact-stat-session .impact-content {
-          text-align: left;
-        }
-
+        .impact-icon,
         .impact-stat-session .impact-icon {
-          font-size: 32px;
+          width: 32px;
+          height: 32px;
+          font-size: 24px;
+          margin-bottom: 2px;
+        }
+
+        .impact-number,
+        .impact-stat-session .impact-number {
+          font-size: 28px;
+          margin-bottom: 2px;
+          letter-spacing: -0.5px;
+          white-space: nowrap;
+        }
+
+        .impact-content,
+        .impact-stat-session .impact-content {
+          text-align: center;
+          min-width: 0;
+          max-width: 100%;
+        }
+
+        .impact-content p,
+        .impact-stat-session .impact-content p {
+          font-size: 10px;
+          line-height: 1.45;
+          white-space: normal;
+          overflow-wrap: break-word;
+        }
+
+        /* Remove forced line break in session text on mobile */
+        .impact-stat-session .impact-content p br {
+          display: none;
+        }
+      }
+
+      /* --- Smaller phones --- */
+      @media (max-width: 480px) {
+        .impact-stats-inner {
+          padding: 12px 6px;
+          border-radius: 0px !important;
+          row-gap: 4px;
+        }
+
+        .impact-stat,
+        .impact-stat-session {
+          padding: 9px 3px;
+          gap: 2px;
+        }
+
+        .impact-icon,
+        .impact-stat-session .impact-icon {
+          width: 27px;
+          height: 27px;
+          font-size: 20px;
+          margin-bottom: 1px;
+        }
+
+        .impact-number,
+        .impact-stat-session .impact-number {
+          font-size: 24px;
+          letter-spacing: -0.3px;
+        }
+
+        .impact-content p,
+        .impact-stat-session .impact-content p {
+          font-size: 9px;
+          line-height: 1.4;
         }
       }
 
       @media (max-width: 360px) {
-        .impact-number {
-          font-size: 27px;
+        .impact-number,
+        .impact-stat-session .impact-number {
+          font-size: 21px;
         }
 
-        .impact-content p {
-          font-size: 10px;
+        .impact-content p,
+        .impact-stat-session .impact-content p {
+          font-size: 8px;
         }
 
-        .impact-stat {
-          padding-left: 2px;
-          padding-right: 2px;
+        .impact-icon,
+        .impact-stat-session .impact-icon {
+          font-size: 18px;
+          width: 24px;
+          height: 24px;
         }
       }
     </style>
@@ -2226,7 +910,7 @@
 
         <div class="impact-divider"></div>
 
-        <!-- Stat 4 -->
+        <!-- Stat 4 — session stat, stays in row 2 of the 2x2 grid -->
         <div class="impact-stat impact-stat-session">
           <div class="impact-icon">
             <i class="fa-regular fa-calendar-days"></i>
@@ -2318,7 +1002,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rajesh Academy — Master The Markets</title>
+    <title>Rajesh Academy — About Masterclass</title>
 
     <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2360,8 +1044,7 @@
         gap: 55px;
       }
 
-      /* LEFT IMAGE SECTION */
-
+      /* ---------- LEFT IMAGE SECTION ---------- */
       .masterclass-visual {
         position: relative;
         width: 100%;
@@ -2369,6 +1052,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        border-radius: 20px; /* subtle rounded corners for modern feel */
+        overflow: hidden; /* clip image to rounded corners */
       }
 
       .masterclass-image {
@@ -2376,13 +1061,12 @@
         inset: 0;
         width: 100%;
         height: 100%;
-        object-fit: fill;
+        object-fit: cover; /* was `fill` → cover looks better across ratios */
         object-position: center;
         display: block;
       }
 
-      /* RIGHT CONTENT */
-
+      /* ---------- RIGHT CONTENT ---------- */
       .masterclass-content {
         width: 100%;
         max-width: 750px;
@@ -2445,8 +1129,7 @@
         font-weight: 600;
       }
 
-      /* BUTTON */
-
+      /* ---------- BUTTON (kept for completeness) ---------- */
       .masterclass-btn {
         display: inline-flex;
         align-items: center;
@@ -2474,8 +1157,11 @@
         box-shadow: 0 10px 25px rgba(0, 13, 76, 0.25);
       }
 
-      /* RESPONSIVE */
+      /* ==========================================
+       RESPONSIVE BREAKPOINTS
+       ========================================== */
 
+      /* --- 1200px and below --- */
       @media (max-width: 1200px) {
         .masterclass-container {
           gap: 30px;
@@ -2508,6 +1194,7 @@
         }
       }
 
+      /* --- 991px and below (tablet) --- */
       @media (max-width: 991px) {
         .masterclass-section {
           padding: 45px 0;
@@ -2520,23 +1207,47 @@
 
         .masterclass-visual {
           max-width: 750px;
-          height: 570px;
+          width: 100%;
+          height: 520px; /* slightly reduced for stacked layout */
           margin: 0 auto;
+          border-radius: 18px;
         }
 
         .masterclass-content {
           max-width: 750px;
           margin: 0 auto;
+          padding: 0;
         }
 
         .masterclass-title {
           font-size: 46px;
+          letter-spacing: -1.2px;
+        }
+
+        .masterclass-btn {
+          margin-left: 0; /* remove offset when content is centered */
         }
       }
 
+      /* --- 700px and below (large phones) --- */
+      @media (max-width: 700px) {
+        .masterclass-visual {
+          height: 420px;
+        }
+
+        .masterclass-title {
+          font-size: 38px;
+        }
+
+        .masterclass-subtitle {
+          font-size: 18px;
+        }
+      }
+
+      /* --- 600px and below (standard phones) --- */
       @media (max-width: 600px) {
         .masterclass-section {
-          padding: 25px 0 45px;
+          padding: 40px 0px 11px;
         }
 
         .masterclass-container {
@@ -2547,6 +1258,8 @@
         .masterclass-visual {
           height: auto;
           aspect-ratio: 1 / 0.95;
+          max-width: 100%;
+          border-radius: 8px;
         }
 
         .masterclass-subtitle {
@@ -2589,12 +1302,34 @@
           padding: 15px 22px;
           font-size: 14px;
           border-radius: 9px;
+          margin-left: 0;
         }
       }
 
+      /* --- 480px and below (small phones) --- */
+      @media (max-width: 480px) {
+        .masterclass-container {
+          padding: 0 18px;
+        }
+
+        .masterclass-title {
+          font-size: 30px;
+        }
+
+        .masterclass-description {
+          font-size: 14.5px;
+        }
+
+        .masterclass-features li {
+          font-size: 13.5px;
+        }
+      }
+
+      /* --- 380px and below (extra small) --- */
       @media (max-width: 380px) {
         .masterclass-title {
-          font-size: 29px;
+          font-size: 27px;
+          letter-spacing: -0.4px;
         }
 
         .masterclass-description {
@@ -2602,7 +1337,18 @@
         }
 
         .masterclass-visual {
-          aspect-ratio: 1 / 1;
+          aspect-ratio: 1 / 0.85;
+        }
+
+        .masterclass-subtitle {
+          font-size: 15px;
+        }
+      }
+
+      /* ---------- REDUCED MOTION ---------- */
+      @media (prefers-reduced-motion: reduce) {
+        .masterclass-btn {
+          transition: none;
         }
       }
     </style>
@@ -2614,9 +1360,11 @@
         <!-- LEFT VISUAL -->
         <div class="masterclass-visual">
           <img
-            src="https://images.unsplash.com/photo-1455849318743-b2233052fcff?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-            alt="Forex trading application displayed on smartphones"
+            src="Photos/wuss.png"
+            alt="Market trading application displayed on smartphones"
             class="masterclass-image"
+            loading="lazy"
+            decoding="async"
           />
         </div>
 
@@ -2654,7 +1402,7 @@
             <li>
               <i class="fa-regular fa-circle-check"></i>
               <span
-                ><strong>Multiple Courses</strong> – Forex, SMC, Options,
+                ><strong>Multiple Courses</strong> – Market, SMC, Options,
                 Crypto, Commodities &amp; Algo Trading.</span
               >
             </li>
@@ -2684,7 +1432,7 @@
             </li>
           </ul>
 
-          <a href="#courses" class="masterclass-btn"> EXPLORE OUR COURSES </a>
+          <!-- <a href="#courses" class="masterclass-btn"> EXPLORE OUR COURSES </a> -->
         </div>
       </div>
     </section>
@@ -3238,8 +1986,7 @@
       /* ----- course data (refined details) ----- */
       const courses = [
         {
-          image:
-            "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=700&h=400&fit=crop",
+          image: "Photos/C1.png",
           category: "Technical Analysis + SMC",
           title: "Complete Technical Analysis + SMC (Online Interactive)",
           duration: "Live",
@@ -3249,15 +1996,14 @@
           mode: "Online Interactive",
           description:
             "Master institutional trading with price action, smart money concepts, and hedging. Identify market structure, liquidity traps, and trend shifts with precision to boost profitability and reduce risk.",
-          previewUrl: "",
+          previewUrl: "Course1.html",
           oldPrice: "",
           price: "₹5,000",
           badge: "SPECIAL",
           badgeType: "special",
         },
         {
-          image:
-            "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=700&h=400&fit=crop",
+          image: "Photos/C2.png",
           category: "Options Trading",
           title:
             "Options Trading & Unique Hedging Strategies (Online Interactive)",
@@ -3268,15 +2014,14 @@
           mode: "Online Interactive",
           description:
             "This course is tailored for traders who want to master options trading from the ground up. Whether you’re a beginner or already trading options, you will gain deep insights into strategy building, adjustments, and execution. The highlight of this course is learning high-probability strategies with minimal or zero risk, suitable for any market condition.",
-          previewUrl: "",
+          previewUrl: "Course3.html",
           oldPrice: "",
           price: "₹5,000",
           badge: "",
           badgeType: "",
         },
         {
-          image:
-            "https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=700&h=400&fit=crop",
+          image: "Photos/C3.png",
           category: "Crypto & Commodities",
           title: "Crypto & Commodities Trading (Online Interactive)",
           duration: "Live",
@@ -3286,15 +2031,14 @@
           mode: "Online Interactive",
           description:
             "This unique course focuses on building a strong foundation for crypto and commodity trading. You will learn how to use a combination of price action, technical indicators, and risk-free strategies that are tailor-made for volatile markets. Whether you’re interested in trading Bitcoin, Ethereum, Gold, or Silver, this course gives you structured guidance and proven methods.",
-          previewUrl: "",
+          previewUrl: "Course2.html",
           oldPrice: "",
           price: "₹5,000",
           badge: "",
           badgeType: "",
         },
         {
-          image:
-            "https://images.unsplash.com/photo-1642104704074-907c0698cbd9?w=700&h=400&fit=crop",
+          image: "Photos/C4.png",
           category: "Crypto & Commodities",
           title: "Crypto & Commodities Trading (Class Recordings)",
           duration: "Recorded",
@@ -3304,15 +2048,14 @@
           mode: "Recorded Videos",
           description:
             "Content same as interactive classes. It is recordings of interactive classes as it is.",
-          previewUrl: "",
+          previewUrl: "Course2.html#Recording",
           oldPrice: "",
           price: "₹3,000",
           badge: "",
           badgeType: "",
         },
         {
-          image:
-            "https://images.unsplash.com/photo-1535320903710-d993d3d77d29?w=700&h=400&fit=crop",
+          image: "Photos/C5.png",
           category: "Options Trading",
           title:
             "Options Trading & Unique Hedging Strategies (Class Recordings)",
@@ -3323,15 +2066,14 @@
           mode: "Recorded Videos",
           description:
             "Content same as interactive classes. It is recordings of interactive classes as it is.",
-          previewUrl: "",
+          previewUrl: "Course3.html#Recording",
           oldPrice: "",
           price: "₹3,000",
           badge: "",
           badgeType: "",
         },
         {
-          image:
-            "https://images.unsplash.com/photo-1543286386-713bdd548da4?w=700&h=400&fit=crop",
+          image: "Photos/C6.png",
           category: "Price Action + SMC",
           title: "Price Action + Smart Money Concepts (Class Recordings)",
           duration: "Recorded",
@@ -3341,15 +2083,14 @@
           mode: "Recorded Videos",
           description:
             "Content same as interactive classes. It is recordings of interactive classes as it is.",
-          previewUrl: "",
+          previewUrl: "Course1.html#Recording",
           oldPrice: "",
           price: "₹3,000",
           badge: "",
           badgeType: "",
         },
         {
-          image:
-            "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=700&h=400&fit=crop",
+          image: "Photos/C7.png",
           category: "Algo Trading",
           title: "Python Based Algo Trading setup",
           duration: "Live",
@@ -3359,7 +2100,7 @@
           mode: "Online Interactive",
           description:
             "Build automated trading systems with Python. Covers API integration, backtesting, live trading setup, and risk management.",
-          previewUrl: "",
+          previewUrl: "Course4.html",
           oldPrice: "",
           price: "₹5,000",
           badge: "",
@@ -3460,6 +2201,729 @@
           }
         });
       });
+    </script>
+  </body>
+</html>
+
+<!-- ---- roadmap ---- -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Market Roadmap – Step by Step</title>
+
+    <!-- FONT AWESOME -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <!-- GOOGLE FONT -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* =========================================
+         Market ROADMAP — updated content, larger text
+      ========================================= */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #fafafa;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .forex-roadmap {
+        width: 100%;
+        background: #ffffff;
+        padding: 48px 26px 56px;
+        overflow: hidden;
+        border: 2px solid #0000ff21;
+      }
+
+      .roadmap-container {
+        max-width: 1215px;
+        margin: 0 auto;
+      }
+
+      /* ----- HEADER ----- */
+      .roadmap-header {
+        text-align: center;
+        margin-bottom: 65px;
+      }
+
+      .roadmap-header h2 {
+        margin: 0;
+
+        line-height: 1.2;
+        color: #111827;
+        letter-spacing: -1px;
+        font-size: 2.6rem;
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        color: #171923;
+      }
+
+      /* .roadmap-header h2 span {
+          background: linear-gradient(90deg, #ff9800, #ff4d00);
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+        } */
+
+      .roadmap-subtitle {
+        margin: 8px 0 0;
+        font-size: 16px;
+        font-weight: 500;
+        color: #1e293b8f;
+      }
+
+      .roadmap-divider {
+        width: 140px;
+        height: 4px;
+        background: linear-gradient(90deg, #ff9800, #ff4d00);
+        border-radius: 10px;
+        margin: 14px auto;
+      }
+
+      .roadmap-description {
+        max-width: 1000px;
+        margin: 0 auto;
+        font-size: 15.5px;
+        line-height: 1.65;
+        color: #4b5563;
+      }
+
+      /* ----- TIMELINE CONTAINER ----- */
+      .roadmap-timeline {
+        position: relative;
+        width: 100%;
+        height: 400px;
+        margin: 0 auto;
+      }
+
+      .timeline-line {
+        position: absolute;
+        left: 30px;
+        right: 30px;
+        top: 194px;
+        height: 4px;
+        background: #e4efff;
+        border-radius: 10px;
+        z-index: 1;
+      }
+
+      /* ----- ARROWS ----- */
+      .timeline-arrow {
+        position: absolute;
+        top: 178px;
+        width: 38px;
+        height: 38px;
+        background: #ffffff;
+        border: none;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #1f2937;
+        font-size: 16px;
+        cursor: pointer;
+        z-index: 5;
+        box-shadow: 0 4px 14px rgb(0 0 0 / 5%);
+        transition: all 0.3s ease;
+      }
+
+      .timeline-arrow:hover {
+        color: #ff6900;
+        transform: scale(1.1);
+        box-shadow: 0 6px 18px rgba(255, 106, 0, 0.25);
+      }
+
+      .timeline-prev {
+        left: 0;
+      }
+      .timeline-next {
+        right: 0;
+      }
+
+      /* ----- GRID ----- */
+      .roadmap-grid {
+        position: relative;
+        height: 100%;
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 24px;
+        padding: 0 30px;
+      }
+
+      .roadmap-item {
+        position: relative;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+      }
+
+      /* ----- DOTS ----- */
+      .timeline-dot {
+        position: absolute;
+        left: 50%;
+        top: 189px;
+        transform: translateX(-50%);
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: #000d4c;
+        z-index: 3;
+        box-shadow: 0 0 0 3px rgb(0 51 255 / 20%);
+      }
+
+      /* ----- CARDS ----- */
+      .roadmap-card {
+        position: absolute;
+        width: 158%;
+        max-width: 320px;
+        height: 172px;
+        background: #f8f9ff;
+        border: 1px solid #cfcfcf;
+        border-radius: 12px;
+        overflow: visible;
+        box-shadow: 0 6px 16px rgb(0 0 0 / 0%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        z-index: 2;
+      }
+
+      .roadmap-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 30px rgba(255, 106, 0, 0.15);
+        z-index: 10;
+      }
+
+      /* gradient top strip */
+      .card-gradient {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 15px;
+        background: linear-gradient(90deg, #ff9800, #ff4d00);
+        border-radius: 12px 12px 0 0;
+        z-index: 2;
+      }
+
+      /* ===== NUMBER ON GRADIENT STRIP ===== */
+      .card-number {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 78px;
+        height: 38px;
+        background: #ffffff;
+        color: #000d4c;
+        font-size: 25px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0 0 45px 45px;
+        z-index: 5;
+      }
+
+      /* ----- top / bottom positioning ----- */
+      .top-item .roadmap-card {
+        top: -15px;
+      }
+      .bottom-item .roadmap-card {
+        bottom: -15px;
+      }
+
+      /* connector triangles */
+      .top-item .roadmap-card::after {
+        content: "";
+        position: absolute;
+        bottom: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 12px solid transparent;
+        border-right: 12px solid transparent;
+        border-top: 12px solid #ff6500;
+      }
+
+      .bottom-item .roadmap-card::before {
+        content: "";
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 12px solid transparent;
+        border-right: 12px solid transparent;
+        border-bottom: 12px solid #ff6500;
+      }
+
+      /* ----- CARD CONTENT ----- */
+      .card-content {
+        position: relative;
+        width: 100%;
+        padding: 43px 14px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 2;
+      }
+
+      .card-icon {
+        color: #ff7100;
+        font-size: 28px;
+        margin-bottom: 8px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .card-content h3 {
+        font-size: 16px;
+        font-weight: 600;
+        color: #111827;
+        line-height: 1.35;
+        margin: 0 0 5px;
+      }
+
+      .card-content p {
+        font-size: 12.5px;
+        line-height: 1.55;
+        color: #374151;
+        margin: 0;
+        padding: 0 6px;
+      }
+
+      /* ----- TAKEAWAY ----- */
+      .roadmap-takeaway {
+        display: grid;
+        align-items: center;
+        gap: 24px;
+        margin-top: 60px;
+        justify-content: center;
+        border-radius: 16px;
+      }
+
+      .takeaway-icon {
+        font-size: 38px;
+        color: #ff7300;
+        text-align: center;
+        border-right: 1px solid #ffa05c;
+        padding-right: 20px;
+      }
+
+      .takeaway-highlight {
+        font-size: 21px;
+        font-weight: 600;
+        font-style: italic;
+        color: #f45100;
+        line-height: 1.4;
+        text-transform: capitalize;
+      }
+
+      .takeaway-description {
+        font-size: 13px;
+        line-height: 1.65;
+        color: #374151;
+        border-left: 1px solid #ffa05c;
+        padding-left: 24px;
+      }
+
+      /* =========================================
+         TABLET
+      ========================================= */
+      @media (max-width: 1050px) {
+        .roadmap-grid {
+          gap: 14px;
+          padding: 0 22px;
+        }
+        .roadmap-card {
+          max-width: 170px;
+          height: 178px;
+        }
+        .card-content {
+          padding: 43px 8px 16px;
+        }
+        .card-content h3 {
+          font-size: 13.5px;
+        }
+        .card-content p {
+          font-size: 11.5px;
+          padding: 0 2px;
+        }
+        .card-number {
+          width: 74px;
+          font-size: 22px;
+        }
+        .roadmap-takeaway {
+          grid-template-columns: 68px 1.2fr 1fr;
+          gap: 18px;
+          padding: 18px 24px;
+        }
+        .takeaway-highlight {
+          font-size: 17px;
+        }
+        .takeaway-description {
+          font-size: 12px;
+        }
+      }
+
+      /* =========================================
+         MOBILE
+      ========================================= */
+      @media (max-width: 767px) {
+        .forex-roadmap {
+          padding: 45px 18px 32px;
+        }
+        .roadmap-header {
+          margin-bottom: 34px;
+        }
+        .roadmap-header h2 {
+          font-size: 32px;
+          letter-spacing: -0.6px;
+        }
+        .roadmap-subtitle {
+          font-size: 17px;
+        }
+        .roadmap-description {
+          font-size: 14px;
+          line-height: 1.7;
+        }
+        .roadmap-description br {
+          display: none;
+        }
+
+        /* vertical timeline */
+        .roadmap-timeline {
+          height: auto;
+          padding-left: 32px;
+        }
+        .timeline-line {
+          left: 12px;
+          top: 16px;
+          bottom: 16px;
+          width: 4px;
+          height: auto;
+          right: auto;
+        }
+        .timeline-arrow {
+          display: none;
+        }
+        .roadmap-grid {
+          display: flex;
+          flex-direction: column;
+          gap: 26px;
+          padding: 0;
+        }
+        .roadmap-item {
+          height: auto;
+          min-height: 195px;
+          display: block;
+        }
+        .timeline-dot {
+          left: -21px;
+          top: 32px;
+          width: 16px;
+          height: 16px;
+        }
+        .roadmap-card {
+          position: relative;
+          width: 100%;
+          max-width: none;
+          height: auto;
+          min-height: 195px;
+          padding-bottom: 17px;
+        }
+        .top-item .roadmap-card,
+        .bottom-item .roadmap-card {
+          top: auto;
+          bottom: auto;
+        }
+        .card-content {
+          padding: 43px 22px 24px;
+        }
+        .card-icon {
+          font-size: 34px;
+          margin-bottom: 10px;
+        }
+        .card-content h3 {
+          font-size: 18px;
+        }
+        .card-content p {
+          font-size: 14px;
+          max-width: 320px;
+          padding: 0;
+        }
+        .card-number {
+          width: 86px;
+          height: 38px;
+          font-size: 27px;
+        }
+
+        .roadmap-takeaway {
+          display: flex;
+          flex-direction: column;
+          text-align: center;
+          gap: 16px;
+          margin-top: 30px;
+          padding: 28px 22px;
+        }
+        .takeaway-icon {
+          border-right: none;
+          padding: 0;
+          font-size: 36px;
+        }
+        .takeaway-highlight {
+          font-size: 19px;
+        }
+        .takeaway-description {
+          border-left: none;
+          padding-left: 0;
+          font-size: 13.5px;
+        }
+        .bottom-item .roadmap-card::before,
+        .top-item .roadmap-card::after {
+          display: none;
+        }
+        .top-item .roadmap-card::after {
+          display: none;
+        }
+      }
+
+      /* =========================================
+         SMALL MOBILE
+      ========================================= */
+      @media (max-width: 420px) {
+        .roadmap-header h2 {
+          font-size: 28px;
+        }
+        .roadmap-subtitle {
+          font-size: 15px;
+        }
+        .roadmap-card {
+          min-height: 210px;
+        }
+        .card-content h3 {
+          font-size: 17px;
+        }
+        .card-content p {
+          font-size: 13px;
+        }
+        .takeaway-highlight {
+          font-size: 17px;
+        }
+      }
+
+      /* =========================================
+         HOVER ANIMATION (class)
+      ========================================= */
+      .roadmap-card.roadmap-animate {
+        transform: translateY(-5px);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ========== FOREX ROADMAP ========== -->
+    <section class="forex-roadmap">
+      <div class="roadmap-container">
+        <!-- HEADER -->
+        <div class="roadmap-header">
+          <h2>How to Become a <span>Better Trader</span></h2>
+          <p class="roadmap-subtitle">
+            Learn the ropes. Build a plan. Trade with confidence.
+          </p>
+          <!-- <div class="roadmap-divider"></div> -->
+          <!-- <p class="roadmap-description">
+            Becoming a successful trader goes far beyond charts — it’s about
+            knowledge, practice, discipline, and a proven strategy.
+            <br />
+            Follow this structured path to understand the markets, sharpen your
+            skills, manage risk, and grow into a confident trader.
+          </p> -->
+        </div>
+
+        <!-- TIMELINE -->
+        <div class="roadmap-timeline">
+          <div class="timeline-line"></div>
+
+          <!-- arrows (hidden on mobile) -->
+          <button class="timeline-arrow timeline-prev" aria-label="Previous">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button class="timeline-arrow timeline-next" aria-label="Next">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+
+          <div class="roadmap-grid">
+            <!-- 01 -->
+            <div class="roadmap-item bottom-item">
+              <div class="timeline-dot"></div>
+              <article class="roadmap-card">
+                <div class="card-gradient"></div>
+                <div class="card-number">01</div>
+                <div class="card-content">
+                  <div class="card-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                  </div>
+                  <h3>Learn the Fundamentals</h3>
+                  <p>Understand Market, currency pairs, and market basics.</p>
+                </div>
+              </article>
+            </div>
+
+            <!-- 02 -->
+            <div class="roadmap-item top-item">
+              <div class="timeline-dot"></div>
+              <article class="roadmap-card">
+                <div class="card-gradient"></div>
+                <div class="card-number">02</div>
+                <div class="card-content">
+                  <div class="card-icon">
+                    <i class="fa-brands fa-stack-overflow"></i>
+                  </div>
+                  <h3>Practice on Demo</h3>
+                  <p>Test your skills and strategies without risking money.</p>
+                </div>
+              </article>
+            </div>
+
+            <!-- 03 -->
+            <div class="roadmap-item bottom-item">
+              <div class="timeline-dot"></div>
+              <article class="roadmap-card">
+                <div class="card-gradient"></div>
+                <div class="card-number">03</div>
+                <div class="card-content">
+                  <div class="card-icon">
+                    <i class="fa-solid fa-bullseye"></i>
+                  </div>
+                  <h3>Develop Your Strategy</h3>
+                  <p>Find a trading approach that suits your style.</p>
+                </div>
+              </article>
+            </div>
+
+            <!-- 04 -->
+            <div class="roadmap-item top-item">
+              <div class="timeline-dot"></div>
+              <article class="roadmap-card">
+                <div class="card-gradient"></div>
+                <div class="card-number">04</div>
+                <div class="card-content">
+                  <div class="card-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                  </div>
+                  <h3>Master Risk Management</h3>
+                  <p>Protect your capital with proper risk control.</p>
+                </div>
+              </article>
+            </div>
+
+            <!-- 05 -->
+            <div class="roadmap-item bottom-item">
+              <div class="timeline-dot"></div>
+              <article class="roadmap-card">
+                <div class="card-gradient"></div>
+                <div class="card-number">05</div>
+                <div class="card-content">
+                  <div class="card-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                  </div>
+                  <h3>Build Discipline</h3>
+                  <p>Control emotions and follow your trading plan.</p>
+                </div>
+              </article>
+            </div>
+
+            <!-- 06 -->
+            <div class="roadmap-item top-item">
+              <div class="timeline-dot"></div>
+              <article class="roadmap-card">
+                <div class="card-gradient"></div>
+                <div class="card-number">06</div>
+                <div class="card-content">
+                  <div class="card-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                  </div>
+                  <h3>Keep Improving</h3>
+                  <p>
+                    Review trades, learn from mistakes, and grow consistently.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAKEAWAY -->
+        <div class="roadmap-takeaway">
+          <!-- <div class="takeaway-icon">
+            <i class="fa-solid fa-bullseye"></i>
+          </div> -->
+          <div class="takeaway-highlight">
+            Your journey starts with learning — not earning.
+          </div>
+          <!-- <div class="takeaway-description">
+            A structured learning path, consistent practice, and the right
+            guidance can help you become a more confident and disciplined
+            trader.
+          </div> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SCRIPT ========== -->
+    <script>
+      (function () {
+        const roadmap = document.querySelector(".forex-roadmap");
+        if (!roadmap) return;
+
+        const prevButton = roadmap.querySelector(".timeline-prev");
+        const nextButton = roadmap.querySelector(".timeline-next");
+        const cards = roadmap.querySelectorAll(".roadmap-card");
+
+        // hover z-index fix
+        cards.forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            this.style.zIndex = "10";
+          });
+          card.addEventListener("mouseleave", function () {
+            this.style.zIndex = "2";
+          });
+        });
+
+        // subtle click animation for arrows
+        function animateCards() {
+          cards.forEach((card) => card.classList.add("roadmap-animate"));
+          setTimeout(() => {
+            cards.forEach((card) => card.classList.remove("roadmap-animate"));
+          }, 320);
+        }
+
+        if (prevButton) prevButton.addEventListener("click", animateCards);
+        if (nextButton) nextButton.addEventListener("click", animateCards);
+      })();
     </script>
   </body>
 </html>
@@ -3918,12 +3382,8 @@
         width: 100%;
         min-height: auto;
         background:
-          linear-gradient(
-            90deg,
-            rgba(12, 43, 91, 0.92),
-            rgba(12, 43, 91, 0.85)
-          ),
-          url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85");
+          linear-gradient(90deg, rgb(0 14 36 / 92%), rgb(0 0 0 / 85%)),
+          url(https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85);
 
         background-size: cover;
         background-position: center;
@@ -4092,7 +3552,7 @@
 
       .register-features {
         background: #fff;
-        padding: 52px 0;
+        padding: 70px 0 110px;
       }
 
       .features-container {
@@ -4263,6 +3723,14 @@
           gap: 16px;
         }
 
+        .register-features {
+          background: #fff;
+          padding: 0px 26px 56px;
+        }
+        .feature-icon {
+          display: none;
+        }
+
         .feature-content h3 {
           font-size: 20px;
         }
@@ -4405,6 +3873,450 @@
         }, 1000);
       });
     </script>
+  </body>
+</html>
+
+<!-- --- key benefits ----  -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Key Advantages · Trading Program</title>
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <style>
+      /* ==========================
+         BRAND VARIABLES (DARK MODE)
+      ========================== */
+      :root {
+        --brand-orange: #ff781c;
+        --brand-orange-light: #ff9a52;
+        --brand-orange-dark: #e05e00;
+
+        /* Dark theme colors */
+        --tf-dark-bg: #0a0e1a;
+        --tf-white: #ffffff;
+        --tf-light-bg: #111827;
+        --tf-light-gray: #1f2937;
+        --tf-dark-text: #f1f5f9;
+        --tf-secondary-text: #94a3b8;
+
+        --gradient-orange: linear-gradient(135deg, #ff781c, #ff9a52);
+      }
+
+      /* ===== RESET & BASE ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", "Inter", system-ui, sans-serif;
+        background: #0a0e1a;
+        color: var(--tf-dark-text);
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      /* ===== SECTION WRAPPER ===== */
+      .advantages-section {
+        background: linear-gradient(90deg, rgb(0 14 36), rgb(0 0 0));
+        padding: 80px 0 60px;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Subtle orange glows adapted for dark bg */
+      .advantages-section::before {
+        content: "";
+        position: absolute;
+        top: -300px;
+        right: -300px;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 120, 28, 0.08),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .advantages-section::after {
+        content: "";
+        position: absolute;
+        bottom: -300px;
+        left: -300px;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 120, 28, 0.06),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .container-adv {
+        max-width: 1210px;
+        margin: 0 auto;
+        padding: 0 20px;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ===== MAIN LAYOUT: image left, content right ===== */
+      .adv-layout {
+        display: grid;
+        grid-template-columns: 0.7fr 1.1fr;
+        gap: 48px;
+        align-items: center;
+      }
+
+      /* LEFT: Image */
+      .adv-image-wrapper {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #111827;
+        border: 2px solid rgba(255, 120, 28, 0.25);
+        opacity: 0;
+        animation: fadeInLeft 1s ease forwards;
+        animation-delay: 0.2s;
+        transition:
+          border-color 0.3s,
+          box-shadow 0.3s;
+      }
+      .adv-image-wrapper:hover {
+        border-color: var(--brand-orange);
+        box-shadow: 0 0 30px rgba(255, 120, 28, 0.15);
+      }
+      .adv-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        min-height: 380px;
+        max-height: 560px;
+        display: block;
+        transition: transform 0.5s ease;
+      }
+      .adv-image-wrapper:hover img {
+        transform: scale(1.03);
+      }
+
+      /* RIGHT: Content */
+      .adv-content {
+        opacity: 0;
+        animation: fadeInRight 1s ease forwards;
+        animation-delay: 0.4s;
+      }
+
+      /* ===== HEADER ===== */
+      .adv-header {
+        text-align: left;
+        margin-bottom: 28px;
+      }
+      .adv-header .tag {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--brand-orange-light);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+        background: rgba(255, 120, 28, 0.12);
+        padding: 4px 14px;
+        border-radius: 50px;
+        border: 1px solid rgba(255, 120, 28, 0.3);
+      }
+      .adv-header h2 {
+        font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 8px;
+        color: var(--tf-white);
+      }
+      .adv-header h2 span {
+        color: var(--brand-orange);
+      }
+      .adv-header .subheadline {
+        color: var(--tf-secondary-text);
+        font-size: 0.92rem;
+        max-width: 520px;
+        line-height: 1.6;
+      }
+
+      /* ===== ADVANTAGES GRID ===== */
+      .adv-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .adv-card {
+        background: rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+        border-radius: 12px;
+        padding: 12px 16px 13px;
+        transition: all 0.3s ease;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease forwards;
+      }
+      .adv-card:nth-child(1) {
+        animation-delay: 0.2s;
+      }
+      .adv-card:nth-child(2) {
+        animation-delay: 0.4s;
+      }
+      .adv-card:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+      .adv-card:nth-child(4) {
+        animation-delay: 0.8s;
+      }
+      .adv-card:nth-child(5) {
+        animation-delay: 0.1s;
+      }
+      .adv-card:nth-child(6) {
+        animation-delay: 0.12s;
+      }
+
+      .adv-card:hover {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(255, 120, 28, 0.45);
+        transform: translateY(-3px);
+        box-shadow:
+          0 12px 30px rgba(0, 0, 0, 0.4),
+          0 0 20px rgba(255, 120, 28, 0.06);
+      }
+
+      .adv-card .card-icon {
+        width: 32px;
+        height: 32px;
+        background: #2d3748;
+        border-radius: 12%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--tf-white);
+        font-size: 14px;
+        margin-bottom: 10px;
+        transition: 0.3s;
+      }
+      .adv-card:hover .card-icon {
+        background: var(--gradient-orange);
+        transform: scale(1.06) rotate(4deg);
+      }
+
+      .adv-card h3 {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--tf-white);
+        margin-bottom: 5px;
+        transition: color 0.3s;
+      }
+      .adv-card:hover h3 {
+        color: var(--brand-orange-light);
+      }
+      .adv-card p {
+        color: var(--tf-secondary-text);
+        line-height: 1.5;
+        font-size: 0.8rem;
+      }
+
+      /* ===== ANIMATIONS ===== */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 992px) {
+        .adv-layout {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .adv-image-wrapper img {
+          min-height: 280px;
+          max-height: 400px;
+        }
+        .adv-header {
+          text-align: center;
+        }
+        .adv-header .subheadline {
+          margin: 0 auto;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .advantages-section {
+          padding: 60px 0 40px;
+        }
+        .adv-image-wrapper img {
+          min-height: 220px;
+        }
+        .adv-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .advantages-section {
+          padding: 40px 10px 30px;
+        }
+        .adv-image-wrapper img {
+          min-height: 180px;
+        }
+        .adv-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .adv-header h2 {
+          font-size: 1.6rem;
+        }
+        .adv-header .subheadline {
+          font-size: 0.88rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== KEY ADVANTAGES SECTION (DARK) ===== -->
+    <section class="advantages-section">
+      <div class="container-adv">
+        <div class="adv-layout">
+          <!-- LEFT: Image -->
+          <div class="adv-image-wrapper">
+            <img
+              src="Photos/wuss-2.png"
+              alt="Trading Program - Financial Growth"
+            />
+          </div>
+
+          <!-- RIGHT: Content -->
+          <div class="adv-content">
+            <!-- Header -->
+            <div class="adv-header">
+              <div class="tag">Key Advantages</div>
+              <h2>Benefits of Our <span>Trading Program</span></h2>
+              <p class="subheadline">
+                Discover what makes our approach to trading education
+                exceptional
+              </p>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="adv-grid">
+              <!-- Card 1: Valuable Trading Content -->
+              <div class="adv-card">
+                <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Valuable Trading Content</h3>
+                <p>
+                  Simple but unique and most valuable trading content designed
+                  for practical application in real market conditions.
+                </p>
+              </div>
+
+              <!-- Card 2: What students get -->
+              <div class="adv-card">
+                <div class="card-icon">
+                  <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3>What Students Get</h3>
+                <p>
+                  In addition to online interactive classes, students get class
+                  recordings, screeners, PDFs, and WhatsApp group membership
+                  with senior students.
+                </p>
+              </div>
+
+              <!-- Card 3: Consistent Profitability -->
+              <div class="adv-card">
+                <div class="card-icon">
+                  <i class="fas fa-arrow-trend-up"></i>
+                </div>
+                <h3>Consistent Profitability</h3>
+                <p>
+                  Unique strategies developed specifically for achieving
+                  consistent trading profits in various market conditions.
+                </p>
+              </div>
+
+              <!-- Card 4: Lifetime Access -->
+              <div class="adv-card">
+                <div class="card-icon"><i class="fas fa-infinity"></i></div>
+                <h3>Lifetime Access</h3>
+                <p>
+                  Permanent access to all class recordings for review and
+                  reinforcement at your convenience, anytime.
+                </p>
+              </div>
+
+              <!-- Card 5: Lifelong Support -->
+              <div class="adv-card">
+                <div class="card-icon"><i class="fas fa-headset"></i></div>
+                <h3>Lifelong Support</h3>
+                <p>
+                  Ongoing support through exclusive WhatsApp group membership
+                  for continued guidance and market insights.
+                </p>
+              </div>
+
+              <!-- Card 6: Affordable Fee -->
+              <div class="adv-card">
+                <div class="card-icon"><i class="fas fa-wallet"></i></div>
+                <h3>Affordable Fee</h3>
+                <p>
+                  Most nominal fee with flexible installment options and
+                  introductory discounts for new students.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </body>
 </html>
 
@@ -4653,7 +4565,7 @@
         .testimonial-card {
           flex-basis: 360px;
           padding: 38px 32px;
-          min-height: 560px;
+          min-height: 350px;
         }
 
         .testimonial-intro h2 {
@@ -4726,7 +4638,7 @@
 
         .testimonial-card {
           flex-basis: 300px;
-          min-height: 500px;
+          /* min-height: 500px;  */
           padding: 30px 24px;
         }
 
@@ -5111,3 +5023,377 @@
     </script>
   </body>
 </html>
+
+<!-- ------ CTA ---  -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CTA · Rajesh Academy (Smarter Trading)</title>
+    <!-- Font Awesome (for arrow icon) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Poppins font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* reset & base */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #ffffff;
+      }
+
+      /* ==============================
+       CTA SECTION — exactly as provided,
+       with added second button
+    ============================== */
+      .ra-cta-section {
+        width: 100%;
+        padding: 45px 20px;
+        background: #ffffff;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .ra-cta-card {
+        width: 100%;
+        max-width: 1160px;
+        min-height: 280px;
+        margin: auto;
+        position: relative;
+        overflow: hidden;
+        border-radius: 40px;
+        background-image:
+          linear-gradient(90deg, rgb(0 14 36 / 92%), rgb(0 0 0 / 85%)),
+          url(Photos/bgg.jfif);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(9, 200, 236, 0.12);
+      }
+
+      /* CONTENT */
+      .ra-cta-content {
+        width: 100%;
+        max-width: 1000px;
+        padding: 45px 30px;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* EYEBROW */
+      .ra-cta-eyebrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        color: #09c8ec;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        margin-bottom: 22px;
+      }
+
+      .ra-cta-eyebrow span {
+        width: 55px;
+        height: 1px;
+        background: #09c8ec;
+        opacity: 0.7;
+      }
+
+      /* HEADING */
+      .ra-cta-content h2 {
+        color: #ffffff;
+        font-size: clamp(28px, 3.5vw, 35px);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -1px;
+        margin: 0 auto 18px;
+        max-width: 1000px;
+        text-shadow: 5px 3px #000000;
+      }
+
+      .ra-cta-content h2 strong {
+        color: #09c8ec;
+        font-weight: 700;
+      }
+
+      /* DESCRIPTION */
+      .ra-cta-content p {
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.8;
+        max-width: 750px;
+        margin: 0 auto 28px;
+      }
+
+      /* BUTTON GROUP (new wrapper for two buttons) */
+      .ra-cta-button-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+      }
+
+      /* PRIMARY BUTTON (explore courses) */
+      .ra-cta-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 15px 30px;
+        background: #09c8ec;
+        color: #020b14;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+
+      .ra-cta-button i {
+        font-size: 15px;
+        transition: transform 0.3s ease;
+      }
+
+      .ra-cta-button:hover {
+        background: #ffffff;
+        color: #020b14;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(9, 200, 236, 0.2);
+      }
+
+      .ra-cta-button:hover i {
+        transform: translateX(5px);
+      }
+
+      /* SECONDARY BUTTON — join free webinar */
+      .ra-cta-button--webinar {
+        background: transparent;
+        color: #ffffff;
+        border: 2px solid rgba(9, 200, 236, 0.7);
+        gap: 10px;
+        padding: 15px 28px;
+      }
+
+      .ra-cta-button--webinar i {
+        font-size: 15px;
+        transition: transform 0.3s ease;
+      }
+
+      .ra-cta-button--webinar:hover {
+        background: #09c8ec;
+        color: #020b14;
+        border-color: #09c8ec;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(9, 200, 236, 0.2);
+      }
+
+      .ra-cta-button--webinar:hover i {
+        transform: translateX(4px) scale(1.05);
+      }
+
+      /* SUBTLE IMAGE OVERLAY EFFECT */
+      .ra-cta-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          transparent 60%,
+          rgba(9, 200, 236, 0.04)
+        );
+        pointer-events: none;
+      }
+
+      /* ==============================
+       RESPONSIVE
+    ============================== */
+      @media (max-width: 768px) {
+        .ra-cta-section {
+          padding: 30px 15px;
+        }
+
+        .ra-cta-card {
+          min-height: 280px;
+          border-radius: 8px;
+        }
+
+        .ra-cta-content {
+          padding: 40px 20px;
+        }
+
+        .ra-cta-eyebrow {
+          font-size: 11px;
+          letter-spacing: 1px;
+          gap: 10px;
+          margin-bottom: 18px;
+        }
+
+        .ra-cta-eyebrow span {
+          width: 30px;
+        }
+
+        .ra-cta-content h2 {
+          font-size: 30px;
+          line-height: 1.3;
+          letter-spacing: -0.5px;
+          margin-bottom: 15px;
+        }
+
+        .ra-cta-content p {
+          font-size: 13px;
+          line-height: 1.7;
+          margin-bottom: 23px;
+        }
+
+        .ra-cta-button {
+          padding: 13px 24px;
+          font-size: 12px;
+        }
+
+        /* button group adjustments */
+        .ra-cta-button-group {
+          gap: 14px;
+        }
+
+        .ra-cta-button--webinar {
+          padding: 13px 22px;
+          font-size: 12px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .ra-cta-card {
+          min-height: 270px;
+        }
+
+        .ra-cta-content {
+          padding: 35px 18px;
+        }
+
+        .ra-cta-content h2 {
+          font-size: 25px;
+        }
+
+        .ra-cta-content p {
+          font-size: 12px;
+        }
+
+        .ra-cta-eyebrow {
+          font-size: 10px;
+        }
+
+        .ra-cta-eyebrow span {
+          width: 22px;
+        }
+
+        /* stack buttons vertically on very small screens if needed */
+        .ra-cta-button-group {
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .ra-cta-button,
+        .ra-cta-button--webinar {
+          width: 100%;
+          max-width: 280px;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- CTA SECTION -->
+    <section class="ra-cta-section">
+      <div class="ra-cta-card">
+        <div class="ra-cta-content">
+          <div class="ra-cta-eyebrow">
+            <span></span>
+            YOUR NEXT STEP STARTS HERE
+            <span></span>
+          </div>
+
+          <h2>
+            TAKE THE FIRST STEP TOWARDS <br />
+            <strong>SMARTER TRADING.</strong>
+          </h2>
+
+          <p>
+            The right knowledge can change the way you understand the markets.
+            Start learning with Rajesh Academy.
+          </p>
+
+          <!-- BUTTON GROUP: original + join free webinar -->
+          <div class="ra-cta-button-group">
+            <a href="#courses" class="ra-cta-button">
+              EXPLORE COURSES
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a
+              href="FreeWebinar.html"
+              class="ra-cta-button ra-cta-button--webinar"
+            >
+              JOIN FREE WEBINAR
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- script (same as before, with observer) -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const ctaCard = document.querySelector(".ra-cta-card");
+
+        if (!ctaCard) return;
+
+        // Smooth reveal
+        ctaCard.style.opacity = "0";
+        ctaCard.style.transform = "translateY(20px)";
+        ctaCard.style.transition = "opacity 0.7s ease, transform 0.7s ease";
+
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                ctaCard.style.opacity = "1";
+                ctaCard.style.transform = "translateY(0)";
+
+                observer.unobserve(ctaCard);
+              }
+            });
+          },
+          {
+            threshold: 0.15,
+          },
+        );
+
+        observer.observe(ctaCard);
+      });
+    </script>
+  </body>
+</html>
+
+<!-- ----- Footer -----  -->
+<div id="footer-container"></div>
+<script src="/load-header.js"></script>

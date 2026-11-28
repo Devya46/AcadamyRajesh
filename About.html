@@ -1,0 +1,1805 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About | Rajesh Academy</title>
+    <link
+      rel="icon"
+      href="Photos/rajesh-logo-favicon.png"
+      type="image/x-icon"
+    />
+  </head>
+  <body></body>
+</html>
+
+<!-- ------header------ -->
+<div id="header-container"></div>
+<script src="/load-header.js"></script>
+
+<!-- ---- home ----  -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rajesh Academy · Vision Hero</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ----- minimal reset, isolated ----- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: #fff;
+      }
+
+      /* ----- ABOUT HERO (all classes prefixed with "about-") ----- */
+      .about-financial-hero {
+        position: relative;
+        width: 100%;
+        min-height: 450px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+
+        /* Replace with your background image */
+        background-image: url("Photos/bg-abt.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      /* Navy blue overlay */
+      .about-hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          110deg,
+          rgb(3 12 35 / 81%),
+          rgb(5 15 43 / 91%),
+          rgb(3 9 29 / 88%)
+        );
+      }
+
+      .about-hero-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        text-align: center;
+        padding: 100px 20px 58px;
+      }
+
+      .about-hero-content h1 {
+        color: #f5f1f0;
+        font-family: "Inter", sans-serif;
+        font-size: 66px;
+        font-weight: 400;
+        line-height: 1.07;
+        letter-spacing: -4px;
+        margin: 0 auto 33px;
+        text-shadow: 5px 2px #000000;
+      }
+
+      .about-hero-content p {
+        color: rgba(255, 255, 255, 0.78);
+        font-family: "Inter", sans-serif;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.55;
+        margin: 0 auto;
+        max-width: 820px; /* keeps subtext elegant */
+      }
+
+      /* bold lead-in inside the paragraph */
+      .about-hero-content p strong {
+        font-weight: 600;
+        color: #ffffff; /* slightly brighter, still harmonious */
+      }
+
+      /* responsive */
+      @media (max-width: 768px) {
+        .about-financial-hero {
+          min-height: 380px;
+        }
+
+        .about-hero-content {
+          padding: 40px 18px;
+        }
+
+        .about-hero-content h1 {
+          font-size: clamp(42px, 8vw, 65px);
+          letter-spacing: -2px;
+          line-height: 1.12;
+          margin-bottom: 20px;
+        }
+
+        .about-hero-content p {
+          font-size: 15px;
+        }
+
+        .about-desktop-break {
+          display: none;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .about-financial-hero {
+          min-height: 340px;
+        }
+
+        .about-hero-content h1 {
+          font-size: 42px;
+          letter-spacing: -1.8px;
+        }
+
+        .about-hero-content p {
+          font-size: 13px;
+          line-height: 1.6;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ========== ABOUT HERO SECTION ========== -->
+    <section class="about-financial-hero">
+      <div class="about-hero-overlay"></div>
+
+      <div class="about-hero-content">
+        <h1>Empower Your Financial Future</h1>
+
+        <p>
+          <strong>The Vision Behind Rajesh Academy</strong> <br />
+          We are committed to making trading education more practical,
+          structured and accessible through knowledge, strategy and disciplined
+          learning.
+        </p>
+      </div>
+    </section>
+  </body>
+</html>
+
+<!-- ---- mentor ----  -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Founders Section – Rajesh Kumar Pandey (Image Right)</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Cursive font for the quote -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ---- isolated wrapper ---- */
+      #founder-root {
+        background: #f3f9ff;
+        font-family: "Inter", sans-serif;
+        color: #1a1a1a;
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      #founder-root *,
+      #founder-root *::before,
+      #founder-root *::after {
+        box-sizing: border-box;
+      }
+
+      .founders-section {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 65px 20px;
+      }
+
+      /* --- flex row: content left, image right --- */
+      .founders-row {
+        display: flex;
+        align-items: center;
+        gap: 80px;
+      }
+
+      /* content column – now first in DOM, sits on the left */
+      .founder-content {
+        flex: 1;
+        transform: translateX(70px); /* slide in from right */
+        opacity: 0;
+        transition:
+          transform 1s ease,
+          opacity 1s ease;
+      }
+      .founder-content.show {
+        transform: translateX(0);
+        opacity: 1;
+      }
+
+      /* image column – now second in DOM, sits on the right */
+      .image-box {
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+        border-radius: 22px;
+        transform: translateX(70px); /* slide in from right */
+        opacity: 0;
+        transition:
+          transform 1s ease,
+          opacity 1s ease;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      }
+      .image-box.show {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      .image-box img {
+        width: 100%;
+        display: block;
+        border-radius: 22px;
+      }
+
+      /* typography */
+      .founder-tag {
+        color: #ff781c;
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        display: inline-block;
+        letter-spacing: 0.3px;
+      }
+
+      .founder-content h2 {
+        font-size: 38px;
+        font-weight: 500;
+        margin-bottom: 10px;
+        color: #1a1a1a;
+      }
+
+      .founder-content h4 {
+        color: #4a4a4a;
+        margin-bottom: 25px;
+        font-size: 18px;
+        font-weight: 500;
+      }
+
+      .founder-content p {
+        color: #4a4a4a;
+        line-height: 1.9;
+        font-size: 15px;
+      }
+
+      /* quote styling */
+      .quotee {
+        font-family: "Edu NSW ACT Cursive", cursive;
+        color: #323232;
+        font-weight: 600;
+        font-style: italic;
+        font-size: 18px;
+      }
+
+      /* ---- responsive: stack on small screens ---- */
+      @media (max-width: 900px) {
+        .founders-row {
+          flex-direction: column;
+          gap: 50px;
+          overflow: hidden;
+        }
+        .founder-content h2 {
+          font-size: 32px;
+        }
+        /* reset animation offsets for mobile */
+        .founder-content {
+          transform: translateX(0);
+          opacity: 1;
+          transition: none;
+        }
+        .image-box {
+          transform: translateX(0);
+          opacity: 1;
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body id="founder-root">
+    <!-- ===== FOUNDERS ROW: content left, image right ===== -->
+    <section class="founders-section">
+      <div class="founders-row">
+        <!-- CONTENT (left) -->
+        <div class="founder-content">
+          <span class="founder-tag">Meet the Mentor</span>
+          <h2>Rajesh Kumar Pandey</h2>
+          <h4>Trading Mentor &amp; Market Strategist</h4>
+          <p>
+            <strong>Rajesh Kumar Pandey</strong> is a dedicated
+            <strong>Trading Mentor</strong> who helps traders master
+            <strong>Price Action</strong>, <strong>Risk Management</strong>, and
+            <strong>Market Psychology</strong>. Having more than
+            <strong>15 years of trading and mentoring experience</strong>, his
+            structured <strong>Mentorship</strong> focuses on discipline,
+            consistency, and understanding <em>why</em> markets move — not just
+            <em>how</em>. <br /><br />
+            His core teaching is simple:
+            <br />
+            <strong class="quotee"
+              >The Market Rewards Patience and Process, Not Predictions or
+              Impulses.</strong
+            >
+            <br /><br />
+            Through his guidance, traders become
+            <strong>Confident</strong>, <strong>Disciplined</strong>, and
+            <strong>Self-Reliant</strong>.
+          </p>
+        </div>
+
+        <!-- IMAGE (right) -->
+        <div class="image-box">
+          <img src="Photos/Mentor11.png" alt="Rajesh Kumar Pandey" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SCROLL ANIMATION ===== -->
+    <script>
+      (function () {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+              }
+            });
+          },
+          { threshold: 0.2 },
+        );
+
+        document
+          .querySelectorAll(
+            ".founders-row .image-box, .founders-row .founder-content",
+          )
+          .forEach((el) => observer.observe(el));
+      })();
+    </script>
+  </body>
+</html>
+
+<!-- --- About ----  -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rajesh Academy — About Masterclass</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      .masterclass-section {
+        width: 100%;
+        background: #ffffff;
+        overflow: hidden;
+        font-family: "Poppins", sans-serif;
+        padding: 55px 0 60px;
+      }
+
+      .masterclass-container {
+        width: 100%;
+        max-width: 1150px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        align-items: center;
+        gap: 55px;
+      }
+
+      /* ---------- LEFT IMAGE SECTION ---------- */
+      .masterclass-visual {
+        position: relative;
+        width: 100%;
+        height: 630px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px; /* subtle rounded corners for modern feel */
+        overflow: hidden; /* clip image to rounded corners */
+      }
+
+      .masterclass-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* was `fill` → cover looks better across ratios */
+        object-position: center;
+        display: block;
+      }
+
+      /* ---------- RIGHT CONTENT ---------- */
+      .masterclass-content {
+        width: 100%;
+        max-width: 750px;
+        padding: 0 5px;
+      }
+
+      .masterclass-subtitle {
+        display: block;
+        color: #ff781c;
+        font-size: 21px;
+        font-weight: 400;
+        line-height: 1.5;
+        margin-bottom: 17px;
+      }
+
+      .masterclass-title {
+        font-size: clamp(30px, 3.35vw, 40px);
+        line-height: 1.19;
+        font-weight: 700;
+        letter-spacing: -1.8px;
+        color: #1c1d27;
+        margin-bottom: 30px;
+      }
+
+      .masterclass-description {
+        font-size: 17px;
+        font-weight: 400;
+        line-height: 1.9;
+        color: #777b87;
+        margin-bottom: 26px;
+      }
+
+      .masterclass-features {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 38px;
+        list-style: none;
+      }
+
+      .masterclass-features li {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 16px;
+        line-height: 1.4;
+        font-weight: 400;
+        color: #777b87;
+        padding: 0 8px;
+      }
+
+      .masterclass-features li i {
+        flex-shrink: 0;
+        color: #ff781c;
+        font-size: 20px;
+      }
+
+      .masterclass-features li span strong {
+        color: #1c1d27;
+        font-weight: 600;
+      }
+
+      /* ---------- BUTTON (kept for completeness) ---------- */
+      .masterclass-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 290px;
+        min-height: 55px;
+        padding: 12px 30px;
+        background: #000d4c;
+        border: 1px solid #000d4c;
+        border-radius: 12px;
+        color: #ffffff;
+        font-family: "Poppins", sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        margin-left: 12px;
+      }
+
+      .masterclass-btn:hover {
+        background: #001a7a;
+        border-color: #001a7a;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 13, 76, 0.25);
+      }
+
+      /* ==========================================
+       RESPONSIVE BREAKPOINTS
+       ========================================== */
+
+      /* --- 1200px and below --- */
+      @media (max-width: 1200px) {
+        .masterclass-container {
+          gap: 30px;
+        }
+
+        .masterclass-visual {
+          height: 570px;
+        }
+
+        .masterclass-title {
+          font-size: 43px;
+          letter-spacing: -1px;
+          margin-bottom: 30px;
+        }
+
+        .masterclass-description {
+          font-size: 16px;
+          line-height: 1.8;
+          margin-bottom: 30px;
+        }
+
+        .masterclass-features li {
+          font-size: 15px;
+          gap: 16px;
+        }
+
+        .masterclass-features {
+          gap: 14px;
+          margin-bottom: 32px;
+        }
+      }
+
+      /* --- 991px and below (tablet) --- */
+      @media (max-width: 991px) {
+        .masterclass-section {
+          padding: 45px 0;
+        }
+
+        .masterclass-container {
+          grid-template-columns: 1fr;
+          gap: 35px;
+        }
+
+        .masterclass-visual {
+          max-width: 750px;
+          width: 100%;
+          height: 520px; /* slightly reduced for stacked layout */
+          margin: 0 auto;
+          border-radius: 18px;
+        }
+
+        .masterclass-content {
+          max-width: 750px;
+          margin: 0 auto;
+          padding: 0;
+        }
+
+        .masterclass-title {
+          font-size: 46px;
+          letter-spacing: -1.2px;
+        }
+
+        .masterclass-btn {
+          margin-left: 0; /* remove offset when content is centered */
+        }
+      }
+
+      /* --- 700px and below (large phones) --- */
+      @media (max-width: 700px) {
+        .masterclass-visual {
+          height: 420px;
+        }
+
+        .masterclass-title {
+          font-size: 38px;
+        }
+
+        .masterclass-subtitle {
+          font-size: 18px;
+        }
+      }
+
+      /* --- 600px and below (standard phones) --- */
+      @media (max-width: 600px) {
+        .masterclass-section {
+          padding: 40px 0px 11px;
+        }
+
+        .masterclass-container {
+          padding: 0 23px;
+          gap: 25px;
+        }
+
+        .masterclass-visual {
+          height: auto;
+          aspect-ratio: 1 / 0.95;
+          max-width: 100%;
+          border-radius: 8px;
+        }
+
+        .masterclass-subtitle {
+          font-size: 16px;
+          margin-bottom: 10px;
+        }
+
+        .masterclass-title {
+          font-size: 34px;
+          line-height: 1.25;
+          letter-spacing: -0.8px;
+          margin-bottom: 22px;
+        }
+
+        .masterclass-description {
+          font-size: 15px;
+          line-height: 1.8;
+          margin-bottom: 25px;
+        }
+
+        .masterclass-features {
+          gap: 13px;
+          margin-bottom: 30px;
+        }
+
+        .masterclass-features li {
+          font-size: 14px;
+          gap: 12px;
+          align-items: flex-start;
+        }
+
+        .masterclass-features li i {
+          font-size: 17px;
+          margin-top: 3px;
+        }
+
+        .masterclass-btn {
+          min-width: 220px;
+          min-height: 57px;
+          padding: 15px 22px;
+          font-size: 14px;
+          border-radius: 9px;
+          margin-left: 0;
+        }
+      }
+
+      /* --- 480px and below (small phones) --- */
+      @media (max-width: 480px) {
+        .masterclass-container {
+          padding: 0 18px;
+        }
+
+        .masterclass-title {
+          font-size: 30px;
+        }
+
+        .masterclass-description {
+          font-size: 14.5px;
+        }
+
+        .masterclass-features li {
+          font-size: 13.5px;
+        }
+      }
+
+      /* --- 380px and below (extra small) --- */
+      @media (max-width: 380px) {
+        .masterclass-title {
+          font-size: 27px;
+          letter-spacing: -0.4px;
+        }
+
+        .masterclass-description {
+          font-size: 14px;
+        }
+
+        .masterclass-visual {
+          aspect-ratio: 1 / 0.85;
+        }
+
+        .masterclass-subtitle {
+          font-size: 15px;
+        }
+      }
+
+      /* ---------- REDUCED MOTION ---------- */
+      @media (prefers-reduced-motion: reduce) {
+        .masterclass-btn {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="masterclass-section">
+      <div class="masterclass-container">
+        <!-- LEFT VISUAL -->
+        <div class="masterclass-visual">
+          <img
+            src="Photos/wuss.png"
+            alt="Market trading application displayed on smartphones"
+            class="masterclass-image"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="masterclass-content">
+          <span class="masterclass-subtitle"> Learn To Trade Like A Pro. </span>
+
+          <h1 class="masterclass-title">About Rajesh Academy</h1>
+
+          <p class="masterclass-description">
+            Founded by <strong>Rajesh Sir</strong>, Rajesh Academy is dedicated
+            to making financial market education simple, practical, and
+            accessible to everyone. We help beginners and experienced traders
+            develop the knowledge, skills, and confidence to trade with
+            consistency through real-market learning and expert mentorship.
+          </p>
+
+          <ul class="masterclass-features">
+            <li>
+              <i class="fa-regular fa-circle-check"></i>
+              <span
+                ><strong>Expert Mentorship</strong> – Learn directly from Rajesh
+                Sir.</span
+              >
+            </li>
+
+            <li>
+              <i class="fa-regular fa-circle-check"></i>
+              <span
+                ><strong>Practical Learning</strong> – Real-market strategies
+                and live sessions.</span
+              >
+            </li>
+
+            <li>
+              <i class="fa-regular fa-circle-check"></i>
+              <span
+                ><strong>Multiple Courses</strong> – Market, SMC, Options,
+                Crypto, Commodities &amp; Algo Trading.</span
+              >
+            </li>
+
+            <li>
+              <i class="fa-regular fa-circle-check"></i>
+              <span
+                ><strong>Lifetime Access</strong> – Learn at your own
+                pace.</span
+              >
+            </li>
+
+            <li>
+              <i class="fa-regular fa-circle-check"></i>
+              <span
+                ><strong>Personal Support</strong> – Guidance throughout your
+                learning journey.</span
+              >
+            </li>
+
+            <li>
+              <i class="fa-regular fa-circle-check"></i>
+              <span
+                ><strong>Flexible Learning</strong> – Live interactive classes
+                and discounted recordings.</span
+              >
+            </li>
+          </ul>
+
+          <!-- <a href="#courses" class="masterclass-btn"> EXPLORE OUR COURSES </a> -->
+        </div>
+      </div>
+    </section>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const courseButton = document.querySelector(".masterclass-btn");
+
+        if (courseButton) {
+          courseButton.addEventListener("click", function (e) {
+            const target = document.querySelector("#courses");
+
+            if (target) {
+              e.preventDefault();
+
+              target.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<!-- ---- mission & vision ----  -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Mission & Vision</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      .mv-section {
+        width: 100%;
+        background: #ffffff;
+        padding: 100px 24px;
+        font-family: "DM Sans", sans-serif;
+        color: #17233b;
+        overflow: hidden;
+      }
+
+      .mv-container {
+        max-width: 1160px;
+        margin: 0 auto;
+      }
+
+      .mv-top {
+        text-align: center;
+        margin-bottom: 70px;
+      }
+
+      .mv-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2.8px;
+        color: #f36b0b;
+        margin-bottom: 18px;
+      }
+
+      .mv-label::before,
+      .mv-label::after {
+        content: "";
+        width: 28px;
+        height: 1px;
+        background: #f36b0b;
+        opacity: 0.55;
+      }
+
+      .mv-top h2 {
+        font-family: "Manrope", sans-serif;
+        font-size: clamp(32px, 4vw, 48px);
+        line-height: 1.2;
+        letter-spacing: -1.8px;
+        font-weight: 800;
+        color: #14213a;
+        margin: 0;
+      }
+
+      .mv-top h2 span {
+        color: #f36b0b;
+      }
+
+      .mv-top p {
+        max-width: 580px;
+        margin: 20px auto 0;
+        color: #718096;
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      .mv-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        position: relative;
+      }
+
+      .mv-item {
+        padding: 15px 65px 15px 20px;
+        position: relative;
+        opacity: 0;
+        transform: translateY(25px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+
+      .mv-item.mv-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .mv-item:nth-child(2) {
+        padding: 15px 20px 15px 65px;
+      }
+
+      .mv-divider {
+        position: absolute;
+        top: 10px;
+        bottom: 10px;
+        left: 50%;
+        width: 1px;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          #dce5f1 15%,
+          #dce5f1 85%,
+          transparent
+        );
+      }
+
+      .mv-icon-wrap {
+        width: 66px;
+        height: 66px;
+        border-radius: 18px;
+        background: #fff3eb;
+        border: 1px solid #fde0cc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 28px;
+        transition: all 0.35s ease;
+        overflow: hidden;
+      }
+
+      .mv-item:hover .mv-icon-wrap {
+        background: #000d4c;
+        border-color: #000d4c;
+        transform: translateY(-4px);
+      }
+
+      .mv-icon-img {
+        width: 34px;
+        height: 34px;
+        object-fit: contain;
+        transition: filter 0.35s ease;
+      }
+
+      .mv-item:hover .mv-icon-img {
+        filter: brightness(0) invert(1);
+      }
+
+      .mv-number {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: #f36b0b;
+        margin-bottom: 10px;
+      }
+
+      .mv-item h3 {
+        font-family: "Manrope", sans-serif;
+        font-size: 29px;
+        letter-spacing: -1px;
+        font-weight: 800;
+        margin: 0 0 22px;
+        color: #17233b;
+      }
+
+      .mv-item h3 span {
+        color: #f36b0b;
+      }
+
+      .mv-text {
+        font-size: 16px;
+        line-height: 2;
+        color: #64748b;
+        margin: 0;
+      }
+
+      .mv-bottom-line {
+        width: 48px;
+        height: 3px;
+        background: #f36b0b;
+        border-radius: 5px;
+        margin-top: 30px;
+        transition: width 0.4s ease;
+      }
+
+      .mv-item:hover .mv-bottom-line {
+        width: 80px;
+        background: #000d4c;
+      }
+
+      @media (max-width: 768px) {
+        .mv-section {
+          padding: 70px 22px;
+        }
+
+        .mv-top {
+          margin-bottom: 50px;
+        }
+
+        .mv-content {
+          grid-template-columns: 1fr;
+          gap: 45px;
+        }
+
+        .mv-divider {
+          display: none;
+        }
+
+        .mv-item,
+        .mv-item:nth-child(2) {
+          padding: 10px 5px;
+        }
+
+        .mv-item h3 {
+          font-size: 26px;
+        }
+
+        .mv-text {
+          font-size: 14px;
+          line-height: 1.9;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .mv-item,
+        .mv-icon-wrap,
+        .mv-icon-img,
+        .mv-bottom-line {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="mv-section">
+      <div class="mv-container">
+        <div class="mv-top">
+          <div class="mv-label">What Drives Us</div>
+          <h2>
+            Purpose That Drives Us.<br />
+            <span>Vision That Inspires.</span>
+          </h2>
+          <!-- <p>
+            Beyond teaching trading, we're committed to building knowledge,
+            confidence and a community that grows with purpose.
+          </p> -->
+        </div>
+
+        <div class="mv-content">
+          <!-- Mission -->
+          <div class="mv-item">
+            <div class="mv-icon-wrap">
+              <img
+                class="mv-icon-img"
+                src="https://cdn-icons-png.flaticon.com/128/1628/1628441.png"
+                alt="Mission icon"
+                loading="lazy"
+              />
+            </div>
+
+            <!-- <div class="mv-number">01 / OUR PURPOSE</div> -->
+            <h3>Our <span>Mission</span></h3>
+
+            <p class="mv-text">
+              To empower every aspiring and struggling trader with the
+              knowledge, practical strategies and lifelong support to navigate
+              financial markets with confidence. We simplify complex concepts
+              through quality live training, accessible learning and a
+              commitment to helping students develop disciplined, informed
+              trading habits.
+            </p>
+
+            <div class="mv-bottom-line"></div>
+          </div>
+
+          <div class="mv-divider"></div>
+
+          <!-- Vision -->
+          <div class="mv-item">
+            <div class="mv-icon-wrap">
+              <img
+                class="mv-icon-img"
+                src="https://cdn-icons-png.flaticon.com/128/1329/1329799.png"
+                alt="Vision icon"
+                loading="lazy"
+              />
+            </div>
+
+            <!-- <div class="mv-number">02 / OUR ASPIRATION</div> -->
+            <h3>Our <span>Vision</span></h3>
+
+            <p class="mv-text">
+              To become India's most trusted trading education platform, making
+              quality market education accessible to everyone, regardless of
+              background or experience. We aspire to nurture confident,
+              independent and knowledgeable traders while building a community
+              that learns, evolves and inspires one another.
+            </p>
+
+            <div class="mv-bottom-line"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      (function () {
+        const items = document.querySelectorAll(".mv-item");
+
+        if (!("IntersectionObserver" in window)) {
+          items.forEach((item) => item.classList.add("mv-visible"));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("mv-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.15,
+          },
+        );
+
+        items.forEach((item) => observer.observe(item));
+      })();
+    </script>
+  </body>
+</html>
+
+<!-- ---- webinar Images -----  -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What We Do · prefixed & scoped</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+      .web-what-we-do {
+        box-sizing: border-box;
+        width: 100%;
+        background: #fff;
+        padding: 65px 20px 75px;
+        font-family: "Inter", sans-serif;
+        overflow: hidden;
+        /* ensure no inherited margin/padding from outside */
+        margin: 0;
+      }
+
+      /* every direct child uses border-box */
+      .web-what-we-do *,
+      .web-what-we-do *::before,
+      .web-what-we-do *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      .web-what-container {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .web-what-heading {
+        text-align: center;
+        margin-bottom: 65px;
+      }
+
+      .web-what-heading h2 {
+        font-size: clamp(36px, 5vw, 43px);
+        font-weight: 700;
+        letter-spacing: -3px;
+        line-height: 1.1;
+        color: #102b4e;
+        margin: 0;
+        padding: 0;
+      }
+
+      .web-what-heading h2 span {
+        color: #0865ed;
+      }
+
+      .web-heading-line {
+        width: 180px;
+        height: 4px;
+        margin: 24px auto 0;
+        border-radius: 20px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          #0870f9 25%,
+          #0870f9 75%,
+          transparent
+        );
+        position: relative;
+      }
+
+      .web-heading-line::after {
+        content: "";
+        position: absolute;
+        width: 48px;
+        height: 8px;
+        background: #0870f9;
+        border-radius: 20px;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 2px 8px rgba(8, 112, 249, 0.2);
+      }
+
+      .web-webinar-grid {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 28px;
+        width: 100%;
+      }
+
+      .web-webinar-card {
+        grid-column: span 3;
+        width: 100%;
+        overflow: hidden;
+        border-radius: 17px;
+        box-shadow: 0 12px 25px rgba(16, 43, 78, 0.15);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .web-webinar-card.web-small {
+        grid-column: span 2;
+      }
+
+      .web-webinar-card img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 1.85 / 1;
+        object-fit: cover;
+        border-radius: 6px;
+        transition: transform 0.45s ease;
+      }
+
+      .web-webinar-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 18px 32px rgba(16, 43, 78, 0.19);
+      }
+
+      .web-webinar-card:hover img {
+        transform: scale(1.025);
+      }
+
+      /* ---------- responsive ---------- */
+      @media (max-width: 900px) {
+        .web-what-we-do {
+          padding: 45px 18px 55px;
+        }
+
+        .web-what-heading {
+          margin-bottom: 40px;
+        }
+
+        .web-webinar-grid {
+          gap: 17px;
+        }
+
+        .web-webinar-card,
+        .web-webinar-card.web-small {
+          border-radius: 12px;
+        }
+
+        .web-webinar-card img {
+          border-radius: 12px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .web-what-we-do {
+          padding: 35px 12px 40px;
+        }
+
+        .web-what-heading {
+          margin-bottom: 28px;
+        }
+
+        .web-what-heading h2 {
+          letter-spacing: -1.5px;
+        }
+
+        .web-heading-line {
+          margin-top: 18px;
+          width: 220px;
+        }
+
+        .web-heading-line::after {
+          width: 75px;
+          height: 9px;
+        }
+
+        .web-webinar-grid {
+          gap: 9px;
+        }
+
+        .web-webinar-card,
+        .web-webinar-card.web-small {
+          border-radius: 8px;
+        }
+
+        .web-webinar-card img {
+          border-radius: 8px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .web-webinar-card,
+        .web-webinar-card img {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <section class="web-what-we-do">
+      <div class="web-what-container">
+        <div class="web-what-heading">
+          <h2>What <span>We Do</span></h2>
+          <div class="web-heading-line"></div>
+        </div>
+
+        <div class="web-webinar-grid">
+          <!-- First Row -->
+          <div class="web-webinar-card">
+            <img
+              src="https://images.unsplash.com/photo-1758691736548-073bc97cdff4?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+              alt="Webinar Session 1"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="web-webinar-card">
+            <img
+              src="https://images.unsplash.com/photo-1616531770192-6eaea74c2456?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+              alt="Webinar Session 2"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- Second Row -->
+          <div class="web-webinar-card web-small">
+            <img
+              src="https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+              alt="Webinar Session 3"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="web-webinar-card web-small">
+            <img
+              src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+              alt="Webinar Session 4"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="web-webinar-card web-small">
+            <img
+              src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+              alt="Webinar Session 5"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
+
+<!-- ------ CTA ---  -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CTA · Rajesh Academy (Smarter Trading)</title>
+    <!-- Font Awesome (for arrow icon) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Poppins font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* reset & base */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #ffffff;
+      }
+
+      /* ==============================
+       CTA SECTION — exactly as provided,
+       with added second button
+    ============================== */
+      .ra-cta-section {
+        width: 100%;
+        padding: 45px 20px;
+        background: #ffffff;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .ra-cta-card {
+        width: 100%;
+        max-width: 1160px;
+        min-height: 280px;
+        margin: auto;
+        position: relative;
+        overflow: hidden;
+        border-radius: 40px;
+        background-image:
+          linear-gradient(90deg, rgb(0 14 36 / 92%), rgb(0 0 0 / 85%)),
+          url(Photos/bgg.jfif);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(9, 200, 236, 0.12);
+      }
+
+      /* CONTENT */
+      .ra-cta-content {
+        width: 100%;
+        max-width: 1000px;
+        padding: 45px 30px;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* EYEBROW */
+      .ra-cta-eyebrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        color: #09c8ec;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        margin-bottom: 22px;
+      }
+
+      .ra-cta-eyebrow span {
+        width: 55px;
+        height: 1px;
+        background: #09c8ec;
+        opacity: 0.7;
+      }
+
+      /* HEADING */
+      .ra-cta-content h2 {
+        color: #ffffff;
+        font-size: clamp(28px, 3.5vw, 35px);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -1px;
+        margin: 0 auto 18px;
+        max-width: 1000px;
+        text-shadow: 5px 3px #000000;
+      }
+
+      .ra-cta-content h2 strong {
+        color: #09c8ec;
+        font-weight: 700;
+      }
+
+      /* DESCRIPTION */
+      .ra-cta-content p {
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.8;
+        max-width: 750px;
+        margin: 0 auto 28px;
+      }
+
+      /* BUTTON GROUP (new wrapper for two buttons) */
+      .ra-cta-button-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+      }
+
+      /* PRIMARY BUTTON (explore courses) */
+      .ra-cta-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 15px 30px;
+        background: #09c8ec;
+        color: #020b14;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+
+      .ra-cta-button i {
+        font-size: 15px;
+        transition: transform 0.3s ease;
+      }
+
+      .ra-cta-button:hover {
+        background: #ffffff;
+        color: #020b14;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(9, 200, 236, 0.2);
+      }
+
+      .ra-cta-button:hover i {
+        transform: translateX(5px);
+      }
+
+      /* SECONDARY BUTTON — join free webinar */
+      .ra-cta-button--webinar {
+        background: transparent;
+        color: #ffffff;
+        border: 2px solid rgba(9, 200, 236, 0.7);
+        gap: 10px;
+        padding: 15px 28px;
+      }
+
+      .ra-cta-button--webinar i {
+        font-size: 15px;
+        transition: transform 0.3s ease;
+      }
+
+      .ra-cta-button--webinar:hover {
+        background: #09c8ec;
+        color: #020b14;
+        border-color: #09c8ec;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(9, 200, 236, 0.2);
+      }
+
+      .ra-cta-button--webinar:hover i {
+        transform: translateX(4px) scale(1.05);
+      }
+
+      /* SUBTLE IMAGE OVERLAY EFFECT */
+      .ra-cta-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          transparent 60%,
+          rgba(9, 200, 236, 0.04)
+        );
+        pointer-events: none;
+      }
+
+      /* ==============================
+       RESPONSIVE
+    ============================== */
+      @media (max-width: 768px) {
+        .ra-cta-section {
+          padding: 30px 15px;
+        }
+
+        .ra-cta-card {
+          min-height: 280px;
+          border-radius: 8px;
+        }
+
+        .ra-cta-content {
+          padding: 40px 20px;
+        }
+
+        .ra-cta-eyebrow {
+          font-size: 11px;
+          letter-spacing: 1px;
+          gap: 10px;
+          margin-bottom: 18px;
+        }
+
+        .ra-cta-eyebrow span {
+          width: 30px;
+        }
+
+        .ra-cta-content h2 {
+          font-size: 30px;
+          line-height: 1.3;
+          letter-spacing: -0.5px;
+          margin-bottom: 15px;
+        }
+
+        .ra-cta-content p {
+          font-size: 13px;
+          line-height: 1.7;
+          margin-bottom: 23px;
+        }
+
+        .ra-cta-button {
+          padding: 13px 24px;
+          font-size: 12px;
+        }
+
+        /* button group adjustments */
+        .ra-cta-button-group {
+          gap: 14px;
+        }
+
+        .ra-cta-button--webinar {
+          padding: 13px 22px;
+          font-size: 12px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .ra-cta-card {
+          min-height: 270px;
+        }
+
+        .ra-cta-content {
+          padding: 35px 18px;
+        }
+
+        .ra-cta-content h2 {
+          font-size: 25px;
+        }
+
+        .ra-cta-content p {
+          font-size: 12px;
+        }
+
+        .ra-cta-eyebrow {
+          font-size: 10px;
+        }
+
+        .ra-cta-eyebrow span {
+          width: 22px;
+        }
+
+        /* stack buttons vertically on very small screens if needed */
+        .ra-cta-button-group {
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .ra-cta-button,
+        .ra-cta-button--webinar {
+          width: 100%;
+          max-width: 280px;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- CTA SECTION -->
+    <section class="ra-cta-section">
+      <div class="ra-cta-card">
+        <div class="ra-cta-content">
+          <div class="ra-cta-eyebrow">
+            <span></span>
+            YOUR NEXT STEP STARTS HERE
+            <span></span>
+          </div>
+
+          <h2>
+            TAKE THE FIRST STEP TOWARDS <br />
+            <strong>SMARTER TRADING.</strong>
+          </h2>
+
+          <p>
+            The right knowledge can change the way you understand the markets.
+            Start learning with Rajesh Academy.
+          </p>
+
+          <!-- BUTTON GROUP: original + join free webinar -->
+          <div class="ra-cta-button-group">
+            <a href="#courses" class="ra-cta-button">
+              EXPLORE COURSES
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a
+              href="FreeWebinar.html"
+              class="ra-cta-button ra-cta-button--webinar"
+            >
+              JOIN FREE WEBINAR
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- script (same as before, with observer) -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const ctaCard = document.querySelector(".ra-cta-card");
+
+        if (!ctaCard) return;
+
+        // Smooth reveal
+        ctaCard.style.opacity = "0";
+        ctaCard.style.transform = "translateY(20px)";
+        ctaCard.style.transition = "opacity 0.7s ease, transform 0.7s ease";
+
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                ctaCard.style.opacity = "1";
+                ctaCard.style.transform = "translateY(0)";
+
+                observer.unobserve(ctaCard);
+              }
+            });
+          },
+          {
+            threshold: 0.15,
+          },
+        );
+
+        observer.observe(ctaCard);
+      });
+    </script>
+  </body>
+</html>
+
+<!-- ----- Footer -----  -->
+<div id="footer-container"></div>
